@@ -9,7 +9,7 @@ const PORTFOLIO_DATA = {
   personal: {
     name: "Md. Mehedi Hasan Shuvo",
     shortName: "MH Shuvo",
-    title: "AI Engineer & Researcher",
+    title: "AI Agent Developer · n8n Expert · Researcher",
     email: "mdmehedihasanshuvo994@gmail.com",
     phone: "+8801954-596854",
     location: "Kuratoli, Khilkhet, Dhaka 1229, Bangladesh",
@@ -27,11 +27,41 @@ const PORTFOLIO_DATA = {
   // ── Skills ─────────────────────────────────────────────────
   skills: [
     {
+      icon: "🤖",
+      cat: "ai",
+      category: "LLMs & Agents",
+      title: "AI Agents & Chatbots",
+      tags: ["LangChain", "LangGraph", "n8n Workflow Automation", "AI Chatbots", "Multi-Agent Systems", "CrewAI", "LlamaIndex", "Tool Calling", "ReAct Agents", "Memory Management", "Prompt Engineering", "OpenAI API", "Gemini API", "Groq", "Anthropic API", "Ollama"]
+    },
+    {
       icon: "🧠",
       cat: "ai",
       category: "Deep Learning & CV",
       title: "Computer Vision",
-      tags: ["YOLO Models", "CNN", "Transformers", "Object Detection", "Image Classification", "Transfer Learning", "Model Optimization"]
+      tags: ["YOLO Models (v8/v11/v12)", "Object Detection", "Image Classification", "CNN", "Vision Transformers (ViT)", "Transfer Learning", "Model Optimization", "OpenCV"]
+    },
+    {
+      icon: "⚡",
+      cat: "eng",
+      category: "Automation & Backend",
+      title: "n8n & Backend Engineering",
+      tags: ["n8n Automation", "FastAPI", "Webhook Architecture", "Docker", "Docker Compose", "Redis", "REST APIs", "Azure Container Apps", "API Orchestration", "Microservices"]
+    },
+    {
+      icon: "💬",
+      cat: "ai",
+      category: "NLP & Text AI",
+      title: "NLP & RAG Systems",
+      tags: [
+        "Retrieval-Augmented Generation (RAG)",
+        "Semantic Search & Embeddings",
+        "BERT & Transformer Fine-tuning",
+        "Sentiment Analysis",
+        "Named Entity Recognition (NER)",
+        "Question Answering Systems",
+        "Tokenization & Text Preprocessing",
+        "Language Model Evaluation (BLEU · ROUGE)"
+      ]
     },
     {
       icon: "🕹️",
@@ -50,40 +80,9 @@ const PORTFOLIO_DATA = {
         "Variational Autoencoders (VAE)",
         "Graph Neural Networks (GNN)",
         "Attention Mechanisms & Self-Attention",
-        "Batch Normalization & Dropout",
         "Residual Networks (ResNet)",
-        "Backpropagation & Gradient Descent",
-        "Multi-Task Learning"
+        "Backpropagation & Gradient Descent"
       ]
-    },
-    {
-      icon: "💬",
-      cat: "ai",
-      category: "NLP & Text AI",
-      title: "Natural Language Processing",
-      tags: [
-        "Tokenization & Text Preprocessing",
-        "Word Embeddings (Word2Vec · GloVe · FastText)",
-        "BERT & Transformer Fine-tuning",
-        "Sentiment Analysis",
-        "Named Entity Recognition (NER)",
-        "Text Classification",
-        "Question Answering Systems",
-        "Sequence-to-Sequence Models",
-        "Retrieval-Augmented Generation (RAG)",
-        "Semantic Search & Embeddings",
-        "Topic Modeling (LDA)",
-        "Text Summarization",
-        "Language Model Evaluation (BLEU · ROUGE)",
-        "Multilingual NLP"
-      ]
-    },
-    {
-      icon: "🤖",
-      cat: "ai",
-      category: "LLMs & Agents",
-      title: "LLM & Agent Systems",
-      tags: ["LangChain", "LangGraph", "CrewAI", "LlamaIndex", "Prompt Engineering", "OpenAI API", "Gemini API", "Groq", "Anthropic API", "Ollama", "Multi-Agent Systems", "Tool Calling", "ReAct Agents", "Memory Management"]
     },
     {
       icon: "📊",
@@ -102,8 +101,7 @@ const PORTFOLIO_DATA = {
         "Cross-Validation & Regularization",
         "Feature Engineering & Selection",
         "Time Series Forecasting (LSTM · ARIMA)",
-        "Class Imbalance Handling (SMOTE)",
-        "AutoML Pipelines"
+        "Class Imbalance Handling (SMOTE)"
       ]
     },
     {
@@ -114,32 +112,25 @@ const PORTFOLIO_DATA = {
       tags: ["PyTorch", "TensorFlow", "Keras", "HuggingFace Transformers", "OpenCV", "Scikit-learn", "Pandas", "NumPy", "Matplotlib"]
     },
     {
-      icon: "🌐",
-      cat: "eng",
-      category: "Web & Backend",
-      title: "Engineering",
-      tags: ["FastAPI", "n8n", "Docker", "Docker Compose", "Redis", "REST APIs", "Azure Container Apps", "API Orchestration", "PHP", "MVC Architecture", "AJAX/JSON", "RBAC"]
-    },
-    {
       icon: "🗄️",
       cat: "eng",
       category: "Databases",
       title: "Data & Storage",
-      tags: ["PostgreSQL", "Supabase", "pgvector", "MongoDB", "ChromaDB", "MySQL", "SQLite", "FAISS", "Pinecone", "Relational Schema Design", "Query Optimization"]
+      tags: ["Supabase", "pgvector", "PostgreSQL", "MongoDB", "ChromaDB", "FAISS", "Pinecone", "MySQL", "SQLite", "Relational Schema Design", "Query Optimization"]
     },
     {
       icon: "💻",
       cat: "lang",
       category: "Programming",
       title: "Languages",
-      tags: ["Python (Primary)", "C#", "Java", "R", "C++", "C", "HTML5", "CSS3", "JavaScript", "LaTeX"]
+      tags: ["Python (Primary)", "JavaScript", "C#", "Java", "R", "C++", "C", "HTML5", "CSS3", "LaTeX"]
     },
     {
       icon: "🛠️",
       cat: "tools",
       category: "Dev Tools",
       title: "Tools & Platforms",
-      tags: ["Jupyter Notebook", "Google Colab", "Git", "GitHub", "Docker", "Supabase", "VS Code", "Kaggle", "R Studio", "Matlab", "LaTeX"]
+      tags: ["n8n", "Docker", "Git", "GitHub", "Supabase", "VS Code", "Jupyter Notebook", "Google Colab", "Kaggle", "LaTeX"]
     },
     {
       icon: "🔬",
@@ -160,14 +151,9 @@ const PORTFOLIO_DATA = {
         "Online & In-Person",
         "Physics · Chemistry · Biology",
         "Mathematics & Higher Maths",
-        "Additional Mathematics",
         "Computer Science & ICT",
-        "English & Bangla Literature",
         "O Level & A Level Preparation",
         "SSC & HSC Coaching",
-        "Class 6–12 All Subjects",
-        "Disciplined Study Habit Building",
-        "Goal Setting & Student Motivation",
         "Coaching Center Co-Management (500+ Students)",
         "Long-Term Student Mentorship"
       ]
@@ -176,14 +162,14 @@ const PORTFOLIO_DATA = {
 
   // ── Skill Proficiency Bars ─────────────────────────────────
   proficiency: [
-    { name: "Computer Vision", pct: 92 },
-    { name: "Machine Learning", pct: 91 },
+    { name: "AI Agents & LangGraph", pct: 95 },
+    { name: "n8n Automation & Chatbots", pct: 94 },
+    { name: "Computer Vision (YOLO)", pct: 92 },
     { name: "Python & PyTorch", pct: 90 },
-    { name: "LangChain / LangGraph", pct: 82 },
-    { name: "BERT & NLP", pct: 80 },
-    { name: "FastAPI & Docker", pct: 75 },
-    { name: "Research Skills",       pct: 88 },
-    { name: "Tutoring & Mentorship",  pct: 95 },
+    { name: "Multi-Tenant RAG & NLP", pct: 88 },
+    { name: "FastAPI & Docker", pct: 85 },
+    { name: "Academic Research & Review", pct: 90 },
+    { name: "Tutoring & Mentorship", pct: 95 },
   ],
 
   // ── Publications ────────────────────────────────────────────
