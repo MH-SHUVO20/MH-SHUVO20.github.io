@@ -263,16 +263,12 @@ const PORTFOLIO_DATA = {
   doi={10.1109/ICCIT68739.2025.11491805}
 }`,
     },
-  ],
-
-  upcomingResearch: [
     {
       num: "06",
       title: "Proactive AI and Machine Learning Strategies for Network Threat Detection with Adaptive Explainable Intelligence",
-      venue: "Target Venue: IEEE FET'26",
-      status: "accepted",
-      badges: ["Presented", "Accepted"],
-      ctaLabel: "Accepted Paper",
+      venue: "IEEE FET 2026 — Int'l Conference on Frontier of Engineering and Technology",
+      badges: ["Published", "IEEE"],
+      link: "https://ieeexplore.ieee.org/author/621212562613368",
       bibtex: `@inproceedings{shuvo2026proactive,
   author={Shuvo, Md. Mehedi Hasan and others},
   booktitle={2026 IEEE International Conference on Frontier of Engineering and Technology (FET)},
@@ -283,10 +279,9 @@ const PORTFOLIO_DATA = {
     {
       num: "07",
       title: "MS-YOLOv12: An Enhanced Real-Time Recyclable Waste Detection and Classification Framework",
-      venue: "Target Venue: IEEE FET'26",
-      status: "accepted",
-      badges: ["Presented", "Accepted"],
-      ctaLabel: "Accepted Paper",
+      venue: "IEEE FET 2026 — Int'l Conference on Frontier of Engineering and Technology",
+      badges: ["Published", "IEEE"],
+      link: "https://ieeexplore.ieee.org/author/621212562613368",
       bibtex: `@inproceedings{shuvo2026msyolo,
   author={Shuvo, Md. Mehedi Hasan and others},
   booktitle={2026 IEEE International Conference on Frontier of Engineering and Technology (FET)},
@@ -294,6 +289,9 @@ const PORTFOLIO_DATA = {
   year={2026}
 }`,
     },
+  ],
+
+  upcomingResearch: [
     {
       num: "08",
       title: "SoftSense-HFS: An Explainable Hybrid Ensemble Soft Sensor with Hybrid Feature Selection for SCADA Time-Series Phosphate Estimation",
@@ -849,9 +847,9 @@ const PORTFOLIO_DATA = {
       colorClass: "exp-color-blue",
       desc: "Conducting independent and collaborative research in Computer Vision, Deep Learning, and applied AI at AIUB. Authored 9 papers across CORE-ranked and international venues, including work on YOLO-based systems, medical imaging, driver behavior analysis, explainable AI for healthcare, and industrial SCADA analytics.",
       highlights: [
-        "9 papers: 5 published and 4 accepted",
-        "First author of both newly accepted papers",
-        "Presented or accepted at AICCSA 2025, ECCE 2025, RAAICON 2025, ICCIT 2025, and FET 2026",
+        "9 papers: 7 published and 2 accepted",
+        "First author of both accepted book chapters (Taylor & Francis)",
+        "Published across IEEE venues: AICCSA 2025, ECCE 2025, RAAICON 2025, ICCIT 2025, FET 2026",
         "Research areas: YOLO, LLMs, RAG, Medical AI, Driver AI, Explainable AI",
         "Collaborated with faculty advisors on deep learning projects",
       ],
