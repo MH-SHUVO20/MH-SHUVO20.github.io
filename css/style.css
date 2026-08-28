@@ -5,25 +5,25 @@
 
 :root {
   --bg: #0a0f1a;
-  --bg2: #101722;
-  --surface: #151e2b;
-  --surface2: #1d2938;
-  --border: rgba(148, 163, 184, 0.14);
-  --border-hover: rgba(45, 212, 191, 0.32);
+  --bg2: #0f172a;
+  --surface: #1e293b;
+  --surface2: #334155;
+  --border: rgba(51, 65, 85, 0.55);
+  --border-hover: rgba(45, 212, 191, 0.35);
   --accent: #2dd4bf;
-  --accent2: #fbbf24;
+  --accent2: #38bdf8;
   --accent3: #10b981;
-  --accent4: #fb7185;
+  --accent4: #38bdf8;
   --accent-rgb: 45, 212, 191;
-  --text: #edf4fb;
-  --text2: #9fb0c3;
+  --text: #f8fafc;
+  --text2: #94a3b8;
   --muted: #64748b;
-  --font-display: 'Bebas Neue', cursive;
+  --font-display: 'Outfit', sans-serif;
   --font-body: 'Outfit', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --radius: 12px;
-  --glow: 0 0 36px rgba(45, 212, 191, 0.12);
-  --shadow: 0 24px 60px rgba(2, 6, 23, 0.42);
+  --glow: 0 0 32px rgba(45, 212, 191, 0.14);
+  --shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
   /* Dynamic vars set by viewport.js */
   --navbar-h: 70px;
   --topbar-h: 34px;
@@ -31,18 +31,18 @@
 }
 
 [data-theme="light"] {
-  --bg: #f6f8fb;
+  --bg: #f8fafc;
   --bg2: #ffffff;
   --surface: #ffffff;
-  --surface2: #eef2f7;
-  --border: rgba(148, 163, 184, 0.22);
-  --border-hover: rgba(15, 118, 110, 0.3);
+  --surface2: #f1f5f9;
+  --border: rgba(148, 163, 184, 0.25);
+  --border-hover: rgba(15, 118, 110, 0.35);
   --accent: #0f766e;
-  --accent2: #b45309;
+  --accent2: #0284c7;
   --accent3: #059669;
-  --accent4: #be123c;
-  --text: #111827;
-  --text2: #526072;
+  --accent4: #0284c7;
+  --text: #0f172a;
+  --text2: #475569;
   --muted: #94a3b8;
   --glow: 0 0 22px rgba(15, 118, 110, 0.12);
 }
@@ -305,7 +305,7 @@ select:focus-visible {
   background: radial-gradient(circle, rgba(194,65,12,0.035) 0%, transparent 65%);
 }
 
-/* â”€â”€ Preloader â”€â”€ */
+/* ── Preloader ── */
 #preloader {
   position: fixed; inset: 0;
   background: var(--bg);
@@ -358,7 +358,7 @@ select:focus-visible {
   color: var(--text2);
 }
 
-/* â”€â”€ Custom cursor â”€â”€ */
+/* ── Custom cursor ── */
 .cursor-dot,
 .cursor-outline {
   pointer-events: none;
@@ -389,7 +389,7 @@ select:focus-visible {
   background: rgba(var(--accent-rgb),0.05);
 }
 
-/* â”€â”€ Top Bar (live time/date) â”€â”€ */
+/* ── Top Bar (live time/date) ── */
 #topbar {
   position: fixed; top: 0; left: 0; right: 0;
   height: var(--topbar-h, 34px);
@@ -593,7 +593,7 @@ select:focus-visible {
   transition: width 0.1s linear;
 }
 
-/* â”€â”€ Container / Layout â”€â”€ */
+/* ── Container / Layout ── */
 .container { max-width: 1300px; margin: 0 auto; padding: 0 60px; }
 section { padding: 120px 0; position: relative; z-index: 10; }
 .dark-section {
@@ -608,14 +608,15 @@ section { padding: 120px 0; position: relative; z-index: 10; }
   background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb),0.18), transparent);
 }
 
-/* â”€â”€ Section header â”€â”€ */
+/* ── Section header ── */
 .section-header { margin-bottom: 64px; }
 .section-tag { display: none; }
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(48px, 5vw, 72px);
-  letter-spacing: 2px;
-  line-height: 1;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   color: var(--text);
 }
 .section-title span {
@@ -632,7 +633,7 @@ section { padding: 120px 0; position: relative; z-index: 10; }
   max-width: 600px;
 }
 
-/* â”€â”€ Hero â”€â”€ */
+/* ── Hero ── */
 #hero {
   min-height: 100vh;
   min-height: var(--vvh, 100vh);
@@ -678,10 +679,11 @@ section { padding: 120px 0; position: relative; z-index: 10; }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  letter-spacing: 1px;
-  line-height: 1.08;
-  margin-bottom: 16px;
+  font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 20px;
   overflow: visible;
 }
 .title-line {
@@ -797,8 +799,8 @@ section { padding: 120px 0; position: relative; z-index: 10; }
 .cta-collab {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 20px;
-  border: 2px solid rgba(251, 191, 36, 0.4);
-  color: var(--accent2);
+  border: 2px solid rgba(var(--accent-rgb), 0.35);
+  color: var(--accent);
   font-size: 0.875rem;
   font-weight: 600;
   border-radius: 50px;
@@ -808,8 +810,8 @@ section { padding: 120px 0; position: relative; z-index: 10; }
   white-space: nowrap;
 }
 .cta-collab:hover {
-  border-color: var(--accent2);
-  background: rgba(251, 191, 36, 0.08);
+  border-color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.08);
   transform: translateY(-1px);
 }
 .cta-resume {

@@ -35,7 +35,7 @@
       this.vy = Math.sin(angle) * speed;
       this.pulse = Math.random() * Math.PI * 2;
       this.pulseSpeed = Math.random() * 0.03 + 0.015;
-      this.colorType = Math.random() > 0.3 ? 'teal' : 'amber';
+      this.colorType = Math.random() > 0.3 ? 'teal' : 'cyan';
     }
 
     update() {
@@ -77,16 +77,16 @@
           fillStyle = 'rgba(45, 212, 191, 0.85)';
           glowColor = 'rgba(45, 212, 191, 0.4)';
         } else {
-          fillStyle = 'rgba(251, 191, 36, 0.85)';
-          glowColor = 'rgba(251, 191, 36, 0.35)';
+          fillStyle = 'rgba(56, 189, 248, 0.85)';
+          glowColor = 'rgba(56, 189, 248, 0.35)';
         }
       } else {
         if (this.colorType === 'teal') {
           fillStyle = 'rgba(15, 118, 110, 0.75)';
           glowColor = 'rgba(15, 118, 110, 0.2)';
         } else {
-          fillStyle = 'rgba(180, 83, 9, 0.75)';
-          glowColor = 'rgba(180, 83, 9, 0.2)';
+          fillStyle = 'rgba(2, 132, 199, 0.75)';
+          glowColor = 'rgba(2, 132, 199, 0.2)';
         }
       }
 

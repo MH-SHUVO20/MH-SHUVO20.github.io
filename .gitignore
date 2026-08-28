@@ -7,3 +7,4 @@ yarn-error.log*
 *-check.png
 playwright-report/
 test-results/
+.agents/
