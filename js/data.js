@@ -9,7 +9,7 @@ const PORTFOLIO_DATA = {
   personal: {
     name: "Md. Mehedi Hasan Shuvo",
     shortName: "MH Shuvo",
-    title: "AI Agent Developer · n8n Expert · Researcher",
+    title: "AI Engineer & Researcher",
     email: "mdmehedihasanshuvo994@gmail.com",
     phone: "+8801954-596854",
     location: "Dhaka, Bangladesh",
