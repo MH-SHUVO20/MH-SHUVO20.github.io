@@ -282,7 +282,7 @@ const PORTFOLIO_DATA = {
     },
     {
       num: "07",
-      title: "MS-YOLO: An Enhanced Real-Time Recyclable Waste Detection and Classification Framework",
+      title: "MS-YOLOv12: An Enhanced Real-Time Recyclable Waste Detection and Classification Framework",
       venue: "Target Venue: IEEE FET'26",
       status: "accepted",
       badges: ["Presented", "Accepted"],
@@ -290,7 +290,7 @@ const PORTFOLIO_DATA = {
       bibtex: `@inproceedings{shuvo2026msyolo,
   author={Shuvo, Md. Mehedi Hasan and others},
   booktitle={2026 IEEE International Conference on Frontier of Engineering and Technology (FET)},
-  title={MS-YOLO: An Enhanced Real-Time Recyclable Waste Detection and Classification Framework},
+  title={MS-YOLOv12: An Enhanced Real-Time Recyclable Waste Detection and Classification Framework},
   year={2026}
 }`,
     },
@@ -813,13 +813,27 @@ const PORTFOLIO_DATA = {
   // ── Experience ────────────────────────────────────────────
   experience: [
     {
+      role: "IT Intern",
+      org: "Sonali Life Insurance PLC · Core IT Department · Dhaka, Bangladesh",
+      period: "Jun 2026 — Present",
+      type: "Internship",
+      icon: "fas fa-building-shield",
+      colorClass: "exp-color-cyan",
+      desc: "Building and maintaining AI/ML pipelines, RAG systems, and LLM-based workflows within the Core IT Department to support internal and operational systems.",
+      highlights: [
+        "Develop and test backend services using FastAPI and REST APIs integrated with relevant databases",
+        "Support computer vision, NLP, and automation tasks using PyTorch, LangChain, and related frameworks",
+        "Participate in code reviews, technical documentation, and team collaboration using Git/GitHub",
+      ],
+    },
+    {
       role: "AI Automation Intern",
       org: "Infinoz.com · Remote, Bangladesh",
-      period: "Mar 2026 — Present",
+      period: "Mar 2026 — May 2026",
       type: "Internship",
       icon: "fas fa-robot",
-      colorClass: "exp-color-cyan",
-      desc: "Working on production-grade AI automation systems with n8n, Supabase, pgvector, and LLM APIs. Building multi-domain chatbot workflows and retrieval pipelines for client-facing use cases across e-commerce, education, and service platforms.",
+      colorClass: "exp-color-blue",
+      desc: "Worked on production-grade AI automation systems with n8n, Supabase, pgvector, and LLM APIs. Built multi-domain chatbot workflows and retrieval pipelines for client-facing use cases across e-commerce, education, and service platforms.",
       highlights: [
         "Built multi-domain n8n chatbot workflows with intent routing and confidence-based fallback",
         "Engineered multi-tenant RAG pipelines with Supabase and pgvector for isolated client knowledge bases",
@@ -989,6 +1003,4 @@ const PORTFOLIO_DATA = {
   ],
 };
 
-
-
-
+window.PORTFOLIO_DATA = PORTFOLIO_DATA;
