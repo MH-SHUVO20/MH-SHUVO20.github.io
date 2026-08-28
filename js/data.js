@@ -770,7 +770,7 @@ const PORTFOLIO_DATA = {
       degree: "B.Sc. in Computer Science & Engineering",
       major: "Major: Information Systems",
       institution: "American International University–Bangladesh (AIUB), Dhaka",
-      gpa: "CGPA: 3.75 / 4.00",
+      gpa: "CGPA: 3.76 / 4.00",
       desc: "Pursuing undergraduate studies with a focus on AI, Machine Learning, Computer Vision, and Deep Learning. Active researcher and IEEE student member throughout the program.",
       courses: ["Data Structures & Algorithms", "Machine Learning", "NLP", "Computer Vision", "Software Engineering", "Database Systems", "Data Warehousing & Mining", "OOP", "Operating Systems"],
     },
