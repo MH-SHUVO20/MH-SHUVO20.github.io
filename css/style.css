@@ -3308,3 +3308,15 @@ section { padding: 120px 0; position: relative; z-index: 10; }
     display: none !important;
   }
 }
+
+/* ── Performance optimizations: Offscreen rendering ──────────── */
+#coursework,
+#research,
+#projects,
+#education,
+#experience,
+#certifications {
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
+}
+

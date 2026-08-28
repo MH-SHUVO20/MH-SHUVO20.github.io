@@ -15,7 +15,7 @@ const PORTFOLIO_DATA = {
     location: "Kuratoli, Khilkhet, Dhaka 1229, Bangladesh",
     github: "https://github.com/MH-SHUVO20",
     linkedin: "https://www.linkedin.com/in/mh-shuvo-aiub/",
-    portfolio: "http://mhshuvo.tech/",
+    portfolio: "https://mhshuvo.me/",
     facebook: "https://www.facebook.com/mh.shuvo.7370",
     // Place your photo at assets/img/avatar.jpg
     avatar: "assets/img/mehedi.jpg",
@@ -202,6 +202,13 @@ const PORTFOLIO_DATA = {
       badges: ["CORE RANKED", "Published"],
       link: "https://ieeexplore.ieee.org/document/11315447",
       doi: "10.1109/AICCSA66935.2025.11315447",
+      bibtex: `@inproceedings{shuvo2025deep,
+  author={Shuvo, Md. Mehedi Hasan and others},
+  booktitle={2025 IEEE/ACS 22nd International Conference on Computer Systems and Applications (AICCSA)},
+  title={Deep Learning Based Real-Time Hand Detection Using First-Person Egocentric Perspectives},
+  year={2025},
+  doi={10.1109/AICCSA66935.2025.11315447}
+}`,
     },
     {
       num: "02",
@@ -210,6 +217,13 @@ const PORTFOLIO_DATA = {
       badges: ["Published"],
       link: "https://ieeexplore.ieee.org/document/11013964",
       doi: "10.1109/ECCE64574.2025.11013964",
+      bibtex: `@inproceedings{shuvo2025framework,
+  author={Shuvo, Md. Mehedi Hasan and others},
+  booktitle={2025 International Conference on Electrical, Computer and Communication Engineering (ECCE)},
+  title={A Deep Learning-Based Framework for Accurate Detection and Classification of On-Road Vehicles Using Improved YOLOv11},
+  year={2025},
+  doi={10.1109/ECCE64574.2025.11013964}
+}`,
     },
     {
       num: "03",
@@ -218,6 +232,13 @@ const PORTFOLIO_DATA = {
       badges: ["First Author", "Published"],
       link: "https://ieeexplore.ieee.org/abstract/document/11502532",
       doi: "10.1109/RAAICON69033.2025.11502532",
+      bibtex: `@inproceedings{shuvo2025dbnet,
+  author={Shuvo, Md. Mehedi Hasan and others},
+  booktitle={2025 4th International Conference on Robotics, Automation, AI and IoT (RAAICON)},
+  title={DBNet: Automated Driver Behavior Analysis for Road Safety Using Vision-Based Systems},
+  year={2025},
+  doi={10.1109/RAAICON69033.2025.11502532}
+}`,
     },
     {
       num: "04",
@@ -226,6 +247,13 @@ const PORTFOLIO_DATA = {
       badges: ["Published"],
       link: "https://ieeexplore.ieee.org/abstract/document/11502039",
       doi: "10.1109/RAAICON69033.2025.11502039",
+      bibtex: `@inproceedings{shuvo2025tomyolo,
+  author={Shuvo, Md. Mehedi Hasan and others},
+  booktitle={2025 4th International Conference on Robotics, Automation, AI and IoT (RAAICON)},
+  title={TOM-YOLO: Tomato Leaf Disease Detection Using Enhanced YOLOv12 Framework},
+  year={2025},
+  doi={10.1109/RAAICON69033.2025.11502039}
+}`,
     },
     {
       num: "05",
@@ -234,6 +262,13 @@ const PORTFOLIO_DATA = {
       badges: ["Published"],
       link: "https://ieeexplore.ieee.org/abstract/document/11491805",
       doi: "10.1109/ICCIT68739.2025.11491805",
+      bibtex: `@inproceedings{shuvo2025lumbar,
+  author={Shuvo, Md. Mehedi Hasan and others},
+  booktitle={2025 28th International Conference on Computer and Information Technology (ICCIT)},
+  title={An Enhanced YOLOv11 Framework for Automatic Lumbar Spine Level Detection},
+  year={2025},
+  doi={10.1109/ICCIT68739.2025.11491805}
+}`,
     },
   ],
 
@@ -243,16 +278,28 @@ const PORTFOLIO_DATA = {
       title: "Proactive AI and Machine Learning Strategies for Network Threat Detection with Adaptive Explainable Intelligence",
       venue: "Target Venue: IEEE FET'26",
       status: "accepted",
-      badges: ["Presented"],
+      badges: ["Presented", "Accepted"],
       ctaLabel: "Accepted Paper",
+      bibtex: `@inproceedings{shuvo2026proactive,
+  author={Shuvo, Md. Mehedi Hasan and others},
+  booktitle={2026 IEEE International Conference on Frontier of Engineering and Technology (FET)},
+  title={Proactive AI and Machine Learning Strategies for Network Threat Detection with Adaptive Explainable Intelligence},
+  year={2026}
+}`,
     },
     {
       num: "07",
       title: "MS-YOLO: An Enhanced Real-Time Recyclable Waste Detection and Classification Framework",
       venue: "Target Venue: IEEE FET'26",
       status: "accepted",
-      badges: ["Presented"],
+      badges: ["Presented", "Accepted"],
       ctaLabel: "Accepted Paper",
+      bibtex: `@inproceedings{shuvo2026msyolo,
+  author={Shuvo, Md. Mehedi Hasan and others},
+  booktitle={2026 IEEE International Conference on Frontier of Engineering and Technology (FET)},
+  title={MS-YOLO: An Enhanced Real-Time Recyclable Waste Detection and Classification Framework},
+  year={2026}
+}`,
     },
     {
       num: "08",
@@ -261,6 +308,13 @@ const PORTFOLIO_DATA = {
       status: "accepted",
       badges: ["First Author", "Taylor & Francis Consideration"],
       ctaLabel: "Accepted Paper",
+      bibtex: `@incollection{shuvo2026softsense,
+  author={Shuvo, Md. Mehedi Hasan and others},
+  booktitle={Advances in Intelligent Systems and SCADA Optimization},
+  publisher={Taylor & Francis},
+  title={SoftSense-HFS: An Explainable Hybrid Ensemble Soft Sensor with Hybrid Feature Selection for SCADA Time-Series Phosphate Estimation},
+  year={2026}
+}`,
     },
     {
       num: "09",
@@ -269,6 +323,13 @@ const PORTFOLIO_DATA = {
       status: "accepted",
       badges: ["First Author", "Taylor & Francis Consideration"],
       ctaLabel: "Accepted Paper",
+      bibtex: `@incollection{shuvo2026breastcancer,
+  author={Shuvo, Md. Mehedi Hasan and others},
+  booktitle={Computational Intelligence in Clinical Oncology and Diagnostics},
+  publisher={Taylor & Francis},
+  title={Explainable Hybrid Ensemble for Breast Cancer Malignancy Prediction Using Clinically-Motivated Feature Engineering and Nested Cross-Validation},
+  year={2026}
+}`,
     },
   ],
 
@@ -926,7 +987,7 @@ const PORTFOLIO_DATA = {
     { icon: "fas fa-envelope", label: "Email", value: "mdmehedihasanshuvo994@gmail.com", href: "mailto:mdmehedihasanshuvo994@gmail.com" },
     { icon: "fab fa-linkedin", label: "LinkedIn", value: "linkedin.com/in/mh-shuvo-aiub", href: "https://linkedin.com/in/mh-shuvo-aiub/" },
     { icon: "fab fa-github", label: "GitHub", value: "github.com/MH-SHUVO20", href: "https://github.com/MH-SHUVO20" },
-    { icon: "fas fa-globe", label: "Portfolio", value: "mhshuvo.tech", href: "http://mhshuvo.tech/" },
+    { icon: "fas fa-globe", label: "Portfolio", value: "mhshuvo.me", href: "https://mhshuvo.me/" },
     { icon: "fas fa-phone", label: "Phone", value: "+8801954-596854", href: "tel:+8801954596854" },
     { icon: "fas fa-graduation-cap", label: "Google Scholar", value: "scholar.google.com", href: "https://scholar.google.com/citations?user=yZ4wglYAAAAJ&hl=en" },
     { icon: "fas fa-flask", label: "ResearchGate", value: "researchgate.net/profile/Mehedi-Hasan-Shuvo-5", href: "https://www.researchgate.net/profile/Mehedi-Hasan-Shuvo-5" },

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -38,7 +38,7 @@
   ">
   <!-- ─────────────────────────────────────────────────────── -->
   <title>Md. Mehedi Hasan Shuvo | AI Engineer & Researcher</title>
-  <link rel="canonical" href="http://mhshuvo.tech/">
+  <link rel="canonical" href="https://mhshuvo.me/">
   <meta name="description" content="Md. Mehedi Hasan Shuvo - AI Researcher, Computer Vision Engineer, Deep Learning Specialist, IEEE Published Author">
   <meta name="keywords" content="AI Engineer, Computer Vision, Deep Learning, YOLO, LLM, AIUB, IEEE, Bangladesh">
   <meta name="author" content="Md. Mehedi Hasan Shuvo">
@@ -53,16 +53,16 @@
   <!-- Open Graph -->
   <meta property="og:title" content="Md. Mehedi Hasan Shuvo - AI Engineer & Researcher">
   <meta property="og:description" content="IEEE published AI researcher specializing in Computer Vision, Deep Learning & LLMs">
-  <meta property="og:url" content="http://mhshuvo.tech/">
+  <meta property="og:url" content="https://mhshuvo.me/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="http://mhshuvo.tech/assets/img/mehedi.jpg">
+  <meta property="og:image" content="https://mhshuvo.me/assets/img/mehedi.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Md. Mehedi Hasan Shuvo — AI Engineer & Researcher">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Md. Mehedi Hasan Shuvo - AI Engineer & Researcher">
   <meta name="twitter:description" content="IEEE published AI researcher specializing in Computer Vision, Deep Learning & LLMs">
-  <meta name="twitter:image" content="http://mhshuvo.tech/assets/img/mehedi.jpg">
+  <meta name="twitter:image" content="https://mhshuvo.me/assets/img/mehedi.jpg">
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="shortcut icon" href="assets/img/favicon.svg">
@@ -81,7 +81,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Md. Mehedi Hasan Shuvo",
-    "url": "http://mhshuvo.tech/",
+    "url": "https://mhshuvo.me/",
     "jobTitle": "AI Engineer & Researcher",
     "affiliation": {
       "@type": "CollegeOrUniversity",
@@ -95,7 +95,7 @@
       "https://www.researchgate.net/profile/Mehedi-Hasan-Shuvo-5"
     ],
     "knowsAbout": ["Computer Vision", "Deep Learning", "YOLO", "LLMs", "IEEE Research"],
-    "image": "http://mhshuvo.tech/assets/img/mehedi.jpg",
+    "image": "https://mhshuvo.me/assets/img/mehedi.jpg",
     "email": "mdmehedihasanshuvo994@gmail.com"
   }
   </script>
@@ -165,11 +165,12 @@
   <!-- Noise overlay -->
   <div class="noise-overlay"></div>
 
-  <!-- CSS Aurora background -->
+  <!-- CSS Aurora background & Interactive Neural Canvas -->
   <div id="bg-orbs" aria-hidden="true">
     <div class="bg-orb orb-1"></div>
     <div class="bg-orb orb-2"></div>
     <div class="bg-orb orb-3"></div>
+    <canvas id="neuralCanvas" class="neural-canvas"></canvas>
   </div>
 
   <!-- Live Top Bar -->
@@ -179,6 +180,9 @@
       <span class="topbar-date" id="topbarDate"></span>
     </div>
     <div class="topbar-right">
+      <button class="topbar-sound-btn" id="soundToggle" title="Toggle Sound FX" aria-label="Toggle sound effects">
+        <i class="fas fa-volume-xmark"></i>
+      </button>
       <span class="topbar-status">
         <span class="topbar-dot"></span>
         <span>Open to AI roles</span>
@@ -232,6 +236,10 @@
         <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
       </ul>
       <div class="nav-right">
+        <button class="nav-cmd-btn" id="cmdPaletteTrigger" title="Search & Commands (Cmd+K / Ctrl+K)" aria-label="Open Command Palette">
+          <i class="fas fa-search"></i>
+          <span class="cmd-key-badge"><kbd>⌘K</kbd></span>
+        </button>
         <a href="#contact" class="nav-cta-btn">Let's Collaborate <i class="fas fa-arrow-right"></i></a>
         <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle color theme"><i class="fas fa-moon"></i></button>
         <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-controls="navMenu" aria-expanded="false">
@@ -616,6 +624,7 @@
         <h2 class="section-title">Research &amp; <span>Publications</span></h2>
         <p class="section-desc">Published and accepted research in Computer Vision, Deep Learning, Explainable AI, and Applied AI</p>
       </div>
+
       <!-- Academic Profiles -->
       <div class="acad-profiles" data-aos="fade-up" data-aos-delay="80">
         <h3 class="acad-profiles-heading">Find Me <span>On</span></h3>
@@ -623,7 +632,6 @@
 
           <a class="acad-card" href="https://www.researchgate.net/profile/Mehedi-Hasan-Shuvo-5" target="_blank" rel="noopener noreferrer">
             <div class="acad-icon acad-icon--rg">
-              <!-- ResearchGate SVG -->
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zm-7.07 4.432c1.973 0 3.395.995 3.395 2.913 0 1.426-.755 2.399-1.895 2.83l2.303 3.702h-1.973l-2.034-3.373h-.876v3.373H9.674V4.432zm-.003 1.48H10.43v3.12h2.06c1.007 0 1.61-.545 1.61-1.57 0-1.013-.618-1.55-1.587-1.55zm5.458 5.283c1.55 0 2.674 1.051 2.674 2.634v.057h-4.032c.072.904.663 1.469 1.499 1.469.62 0 1.079-.257 1.365-.77h1.083c-.343 1.04-1.264 1.737-2.462 1.737-1.555 0-2.674-1.08-2.674-2.564 0-1.483 1.12-2.563 2.547-2.563zm-.014 1.007c-.72 0-1.25.45-1.39 1.152h2.78c-.143-.71-.676-1.152-1.39-1.152z"/></svg>
             </div>
             <div class="acad-body">
@@ -642,9 +650,8 @@
             </div>
           </a>
 
-          <a class="acad-card" href="https://scholar.google.com/citations?user=yZ4wglYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
+          <a class="acad-card" href="https://scholar.google.com/citations?user=yZ4wglYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
             <div class="acad-icon acad-icon--gs">
-              <!-- Google Scholar graduation cap -->
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
             </div>
             <div class="acad-body">
@@ -655,7 +662,6 @@
 
           <a class="acad-card" href="https://orcid.org/0009-0002-9979-106X" target="_blank" rel="noopener noreferrer">
             <div class="acad-icon acad-icon--orcid">
-              <!-- ORCID svg -->
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.516.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.881-1.303 3.881-3.722 0-2.184-1.522-3.722-3.881-3.722h-2.297z"/></svg>
             </div>
             <div class="acad-body">
@@ -667,119 +673,19 @@
         </div>
       </div>
 
-      <div class="research-list" id="researchList">
-        <!-- Static fallback for SEO; cleared and replaced by renderResearch() -->
-        <div class="paper-card seo-static">
-          <div class="paper-idx">01</div>
-          <div class="paper-body">
-            <h3>Deep Learning Based Real-Time Hand Detection Using First-Person Egocentric Perspectives</h3>
-            <div class="paper-meta">
-              <span class="paper-venue">IEEE/ACS AICCSA 2025 — 22nd Int'l Conference on Computer Systems and Applications</span>
-              <span class="paper-badge">CORE RANKED</span>
-              <span class="paper-badge">Published</span>
-              <span class="paper-badge review">DOI: 10.1109/AICCSA66935.2025.11315447</span>
-            </div>
-          </div>
-          <a href="https://ieeexplore.ieee.org/document/11315447" target="_blank" rel="noopener noreferrer" class="paper-link">IEEE Xplore</a>
-        </div>
-        <div class="paper-card seo-static">
-          <div class="paper-idx">02</div>
-          <div class="paper-body">
-            <h3>A Deep Learning-Based Framework for Accurate Detection and Classification of On-Road Vehicles Using Improved YOLOv11</h3>
-            <div class="paper-meta">
-              <span class="paper-venue">IEEE ECCE 2025 — Int'l Conference on Electrical, Computer and Communication Engineering</span>
-              <span class="paper-badge">Published</span>
-              <span class="paper-badge review">DOI: 10.1109/ECCE64574.2025.11013964</span>
-            </div>
-          </div>
-          <a href="https://ieeexplore.ieee.org/document/11013964" target="_blank" rel="noopener noreferrer" class="paper-link">IEEE Xplore</a>
-        </div>
-        <div class="paper-card seo-static">
-          <div class="paper-idx">03</div>
-          <div class="paper-body">
-            <h3>DBNet: Automated Driver Behavior Analysis for Road Safety Using Vision-Based Systems</h3>
-            <div class="paper-meta">
-              <span class="paper-venue">IEEE RAAICON 2025 — 4th Int'l Conference on Robotics, Automation, AI and IoT</span>
-              <span class="paper-badge">First Author</span>
-              <span class="paper-badge">Published</span>
-            </div>
-          </div>
-          <a href="https://ieeexplore.ieee.org/abstract/document/11502532" target="_blank" rel="noopener noreferrer" class="paper-link">IEEE Xplore</a>
-        </div>
-        <div class="paper-card seo-static">
-          <div class="paper-idx">04</div>
-          <div class="paper-body">
-            <h3>TOM-YOLO: Tomato Leaf Disease Detection Using Enhanced YOLOv12 Framework</h3>
-            <div class="paper-meta">
-              <span class="paper-venue">IEEE RAAICON 2025 — 4th Int'l Conference on Robotics, Automation, AI and IoT</span>
-              <span class="paper-badge">Published</span>
-            </div>
-          </div>
-          <a href="https://ieeexplore.ieee.org/abstract/document/11502039" target="_blank" rel="noopener noreferrer" class="paper-link">IEEE Xplore</a>
-        </div>
-        <div class="paper-card seo-static">
-          <div class="paper-idx">05</div>
-          <div class="paper-body">
-            <h3>An Enhanced YOLOv11 Framework for Automatic Lumbar Spine Level Detection</h3>
-            <div class="paper-meta">
-              <span class="paper-venue">IEEE ICCIT 2025 — 28th Int'l Conference on Computer and Information Technology</span>
-              <span class="paper-badge">Presented</span>
-            </div>
-          </div>
-          <span class="paper-link disabled">Pending DOI</span>
+      <!-- Interactive Research Search Bar -->
+      <div class="research-search-wrap" data-aos="fade-up">
+        <div class="research-search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" id="researchSearchInput" placeholder="Filter research by keyword, conference, or model (e.g. YOLO, IEEE, Hand Detection)..." aria-label="Search research papers">
         </div>
       </div>
+
+      <div class="research-list" id="researchList"></div>
+
       <div class="coming-soon-section" data-aos="fade-up" data-aos-delay="100">
         <h3 class="coming-soon-heading">Accepted <span>&amp;</span> Upcoming</h3>
-        <div class="research-list" id="upcomingResearchList">
-          <!-- Static fallback for SEO; cleared and replaced by renderUpcomingResearch() -->
-          <div class="paper-card paper-card--upcoming seo-static">
-            <div class="paper-idx">06</div>
-            <div class="paper-body">
-              <h3>Proactive AI and Machine Learning Strategies for Network Threat Detection with Adaptive Explainable Intelligence</h3>
-              <div class="paper-meta">
-                <span class="paper-venue">Target Venue: IEEE FET'26</span>
-                <span class="badge-upcoming badge-upcoming--inline">Accepted</span>
-                <span class="paper-badge">Presented</span>
-              </div>
-          <div class="paper-card paper-card--upcoming seo-static">
-            <div class="paper-idx">07</div>
-            <div class="paper-body">
-              <h3>MS-YOLO: An Enhanced Real-Time Recyclable Waste Detection and Classification Framework</h3>
-              <div class="paper-meta">
-                <span class="paper-venue">Target Venue: IEEE FET'26</span>
-                <span class="badge-upcoming badge-upcoming--inline">Accepted</span>
-                <span class="paper-badge">Presented</span>
-              </div>
-      <!-- Under Review / Coming Soon -->
-      
-          <div class="paper-card paper-card--upcoming seo-static">
-            <div class="paper-idx">08</div>
-            <div class="paper-body">
-              <h3>SoftSense-HFS: An Explainable Hybrid Ensemble Soft Sensor with Hybrid Feature Selection for SCADA Time-Series Phosphate Estimation</h3>
-              <div class="paper-meta">
-                <span class="paper-venue">Accepted paper · Under consideration for inclusion in a Taylor &amp; Francis book</span>
-                <span class="badge-upcoming badge-upcoming--inline">Accepted</span>
-                <span class="paper-badge">First Author</span>
-                <span class="paper-badge">Taylor &amp; Francis Consideration</span>
-              </div>
-            </div>
-            <span class="coming-soon-btn" aria-disabled="true">Accepted Paper</span>
-          </div>
-          <div class="paper-card paper-card--upcoming seo-static">
-            <div class="paper-idx">09</div>
-            <div class="paper-body">
-              <h3>Explainable Hybrid Ensemble for Breast Cancer Malignancy Prediction Using Clinically-Motivated Feature Engineering and Nested Cross-Validation</h3>
-              <div class="paper-meta">
-                <span class="paper-venue">Accepted paper · Under consideration for inclusion in a Taylor &amp; Francis book</span>
-                <span class="badge-upcoming badge-upcoming--inline">Accepted</span>
-                <span class="paper-badge">First Author</span>
-                <span class="paper-badge">Taylor &amp; Francis Consideration</span>
-              </div>
-            </div>
-            <span class="coming-soon-btn" aria-disabled="true">Accepted Paper</span>
-          </div>
-        </div>
+        <div class="research-list" id="upcomingResearchList"></div>
       </div>
 
     </div>
@@ -793,6 +699,16 @@
         <p class="section-desc">A focused selection of systems that show how I turn research ideas into usable AI products, tools, and experiments.</p>
       </div>
 
+      <!-- Interactive Project Search & Category Filters -->
+      <div class="projects-ctrl-row" data-aos="fade-up">
+        <div class="project-search-box">
+          <i class="fas fa-magnifying-glass"></i>
+          <input type="text" id="projectSearchInput" placeholder="Search projects by keyword, tech stack (e.g. PyTorch, YOLO, LangChain, React)..." aria-label="Search projects">
+          <button type="button" class="clear-search-btn" id="clearProjectSearch" aria-label="Clear search"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="project-result-count" id="projectResultCount">All 20+ projects</div>
+      </div>
+
       <div class="project-filters" data-aos="fade-up">
         <button type="button" class="proj-filter active" data-cat="all" aria-pressed="true">All</button>
         <button type="button" class="proj-filter" data-cat="cv" aria-pressed="false">Computer Vision</button>
@@ -802,6 +718,12 @@
       </div>
 
       <div class="projects-grid" id="projectsGrid">
+        <div class="projects-empty-state hidden" id="projectsEmptyState">
+          <i class="fas fa-robot"></i>
+          <h3>No matching projects found</h3>
+          <p>Try searching for a different keyword or switch to the "All" category filter.</p>
+        </div>
+      </div>
         <!-- Static fallback for SEO; cleared and replaced by renderProjects() -->
         <!-- NIROVAAI FEATURED PROJECT -->
         <article class="project-card seo-static project-nirovaai" data-cat="ml ai llm web" style="border: 2px solid #2dd4bf; background: #151e2b; box-shadow: 0 4px 32px rgba(45, 212, 191, 0.2);">
@@ -1118,10 +1040,10 @@
         <div class="footer-logo">MH&nbsp;<span>SHUVO</span></div>
         <p>AI Engineer & Researcher. Building the future one model at a time.</p>
         <div class="footer-socials">
-          <a href="https://github.com/MH-SHUVO20" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
-          <a href="https://linkedin.com/in/mh-shuvo-aiub/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
-          <a href="mailto:mdmehedihasanshuvo994@gmail.com"><i class="fas fa-envelope"></i></a>
-          <a href="http://mhshuvo.tech/" target="_blank" rel="noopener noreferrer"><i class="fas fa-globe"></i></a>
+          <a href="https://github.com/MH-SHUVO20" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/mh-shuvo-aiub/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          <a href="mailto:mdmehedihasanshuvo994@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+          <a href="https://mhshuvo.me/" target="_blank" rel="noopener noreferrer" title="Website"><i class="fas fa-globe"></i></a>
         </div>
       </div>
       <div class="footer-links-col">
@@ -1173,7 +1095,7 @@
   <!-- CERTIFICATE MODAL -->
   <div class="modal-overlay" id="certModal">
     <div class="modal-box modal-cert" id="certModalBox">
-      <button class="modal-close" id="closeCertModal"><i class="fas fa-times"></i></button>
+      <button class="modal-close" id="closeCertModal" aria-label="Close certificate modal"><i class="fas fa-times"></i></button>
       <div class="cert-modal-header" id="certModalHeader"></div>
       <div class="cert-modal-body">
         <iframe id="certModalFrame" src="" title="Certificate Viewer" allowfullscreen></iframe>
@@ -1184,8 +1106,53 @@
   <!-- PROJECT MODAL -->
   <div class="modal-overlay" id="projectModal">
     <div class="modal-box" id="projectModalBox">
-      <button class="modal-close" id="closeProjectModal"><i class="fas fa-times"></i></button>
+      <button class="modal-close" id="closeProjectModal" aria-label="Close project modal"><i class="fas fa-times"></i></button>
       <div class="modal-content" id="projectModalContent"></div>
+    </div>
+  </div>
+
+  <!-- BIBTEX CITATION MODAL -->
+  <div class="modal-overlay" id="bibtexModal" role="dialog" aria-modal="true" aria-labelledby="bibtexTitle">
+    <div class="modal-box modal-bibtex" id="bibtexModalBox">
+      <button class="modal-close" id="closeBibtexModal" aria-label="Close BibTeX modal"><i class="fas fa-times"></i></button>
+      <div class="bibtex-modal-header">
+        <div class="bibtex-icon"><i class="fas fa-quote-left"></i></div>
+        <div class="bibtex-header-text">
+          <span class="bibtex-modal-badge">BibTeX Citation</span>
+          <h3 class="bibtex-modal-title" id="bibtexTitle">Paper Citation</h3>
+        </div>
+      </div>
+      <div class="bibtex-modal-body">
+        <pre class="bibtex-code-wrap"><code id="bibtexCode"></code></pre>
+      </div>
+      <div class="bibtex-modal-footer">
+        <button type="button" class="cta-primary btn-copy-bibtex" id="copyBibtexBtn">
+          <i class="fas fa-copy"></i>
+          <span>Copy BibTeX</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL (Cmd+K / Ctrl+K) -->
+  <div class="modal-overlay cmd-modal-overlay" id="commandPaletteModal" role="dialog" aria-modal="true" aria-labelledby="cmdInput">
+    <div class="cmd-modal-box" id="cmdPaletteBox">
+      <div class="cmd-header">
+        <i class="fas fa-search cmd-search-icon"></i>
+        <input type="text" id="cmdInput" class="cmd-input" placeholder="Search papers, projects, skills, or navigate..." aria-label="Command search input" autocomplete="off" spellcheck="false">
+        <button class="cmd-close-btn" id="closeCmdPalette" aria-label="Close command palette"><kbd>ESC</kbd></button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+      <div class="cmd-footer">
+        <div class="cmd-footer-keys">
+          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+          <span><kbd>↵</kbd> Select</span>
+          <span><kbd>ESC</kbd> Close</span>
+        </div>
+        <div class="cmd-footer-brand">
+          <span>MH Shuvo · mhshuvo.me</span>
+        </div>
+      </div>
     </div>
   </div>
 
