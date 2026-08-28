@@ -221,6 +221,24 @@ function applyProjectFilters() {
   }
 }
 
+function getProjectSlug(p) {
+  if (p.demo) {
+    try {
+      const url = new URL(p.demo);
+      return url.hostname + (url.pathname !== '/' && url.pathname.length < 24 ? url.pathname : '');
+    } catch {
+      return p.demo.replace(/^https?:\/\//, '');
+    }
+  }
+  if (p.github) {
+    return p.github.replace('https://github.com/', 'github.com/');
+  }
+  if (p.cat === 'cv') return `${p.id}.py [yolov11-cv]`;
+  if (p.cat === 'llm') return `${p.id}.py [rag-pipeline]`;
+  if (p.cat === 'ml') return `${p.id}.ipynb [ml-model]`;
+  return `${p.id}.app [system]`;
+}
+
 function renderProjects() {
   const grid = document.getElementById('projectsGrid');
   if (!grid || !window.PORTFOLIO_DATA) return;
@@ -240,85 +258,110 @@ function renderProjects() {
     const catLabel = escapeHTML(p.catLabel);
     const emoji = escapeHTML(p.emoji || 'AI');
     const badge = getProjectBadge(p);
+    const slug = getProjectSlug(p);
     const availBadge = `
       <div class="proj-avail-badge ${badge.cls}">
         <i class="${badge.icon}"></i>
         <span>${escapeHTML(badge.label)}</span>
       </div>`;
 
-    let mediaHTML;
+    const windowChrome = `
+      <div class="project-window-chrome" aria-hidden="true">
+        <div class="pwc-dots">
+          <span class="pwc-dot pwc-dot--red"></span>
+          <span class="pwc-dot pwc-dot--yellow"></span>
+          <span class="pwc-dot pwc-dot--green"></span>
+        </div>
+        <div class="pwc-slug" title="${escapeHTML(slug)}">${escapeHTML(slug)}</div>
+        <div class="pwc-badge">${badge.cls.includes('live') || p.featured ? '<span class="pwc-pulse"></span>' : ''}${escapeHTML(badge.label)}</div>
+      </div>`;
+
+    let mediaInner;
     if (p.video) {
       const youtubeId = getYouTubeId(p.video);
       if (youtubeId) {
-        mediaHTML = `
-          <div class="project-media" role="button" tabindex="0" aria-label="Open ${title} project details">
-            <img src="https://img.youtube.com/vi/${escapeHTML(youtubeId)}/hqdefault.jpg" alt="${title}" class="project-thumb" loading="lazy" decoding="async">
-            <div class="project-media-placeholder" hidden>${emoji}</div>
-            <div class="project-play-btn">
-              <div class="play-icon"><i class="fas fa-play"></i></div>
-            </div>
-            <div class="project-overlay"></div>
-            <span class="project-cat-chip">${catLabel}</span>
-            ${availBadge}
-          </div>`;
+        mediaInner = `
+          <img src="https://img.youtube.com/vi/${escapeHTML(youtubeId)}/hqdefault.jpg" alt="${title}" class="project-thumb" loading="lazy" decoding="async">
+          <div class="project-media-placeholder" hidden>${emoji}</div>
+          <div class="project-play-btn">
+            <div class="play-icon"><i class="fas fa-play"></i></div>
+          </div>
+          <div class="project-overlay"></div>
+          <span class="project-cat-chip">${catLabel}</span>`;
       } else if (p.video.includes('drive.google.com')) {
         const thumbInner = p.image
           ? `<img src="${escapeHTML(p.image)}" alt="${title}" class="project-thumb" loading="lazy" decoding="async"><div class="project-media-placeholder" hidden>${emoji}</div>`
           : `<div class="project-media-placeholder">${emoji}</div>`;
-        mediaHTML = `
-          <div class="project-media" role="button" tabindex="0" aria-label="Open ${title} project details">
-            ${thumbInner}
-            <div class="project-play-btn">
-              <div class="play-icon"><i class="fas fa-play"></i></div>
-            </div>
-            <div class="project-overlay"></div>
-            <span class="project-cat-chip">${catLabel}</span>
-            ${availBadge}
-          </div>`;
+        mediaInner = `
+          ${thumbInner}
+          <div class="project-play-btn">
+            <div class="play-icon"><i class="fas fa-play"></i></div>
+          </div>
+          <div class="project-overlay"></div>
+          <span class="project-cat-chip">${catLabel}</span>`;
       } else {
-        mediaHTML = `
-          <div class="project-media" role="button" tabindex="0" aria-label="Open ${title} project details">
-            <video class="project-thumb" muted loop playsinline preload="none" data-src="${escapeHTML(p.video)}"></video>
-            <div class="project-play-btn">
-              <div class="play-icon"><i class="fas fa-play"></i></div>
-            </div>
-            <div class="project-overlay"></div>
-            <span class="project-cat-chip">${catLabel}</span>
-            ${availBadge}
-          </div>`;
+        mediaInner = `
+          <video class="project-thumb" muted loop playsinline preload="none" data-src="${escapeHTML(p.video)}"></video>
+          <div class="project-play-btn">
+            <div class="play-icon"><i class="fas fa-play"></i></div>
+          </div>
+          <div class="project-overlay"></div>
+          <span class="project-cat-chip">${catLabel}</span>`;
       }
     } else if (p.image) {
-      mediaHTML = `
-        <div class="project-media" role="button" tabindex="0" aria-label="Open ${title} project details">
-          <img src="${escapeHTML(p.image)}" alt="${title}" class="project-thumb" loading="lazy" decoding="async">
-          <div class="project-media-placeholder" hidden>${emoji}</div>
-          <div class="project-overlay"></div>
-          <span class="project-cat-chip">${catLabel}</span>
-          ${availBadge}
-        </div>`;
+      mediaInner = `
+        <img src="${escapeHTML(p.image)}" alt="${title}" class="project-thumb" loading="lazy" decoding="async">
+        <div class="project-media-placeholder" hidden>${emoji}</div>
+        <div class="project-overlay"></div>
+        <span class="project-cat-chip">${catLabel}</span>`;
     } else {
-      mediaHTML = `
-        <div class="project-media" role="button" tabindex="0" aria-label="Open ${title} project details">
-          <div class="project-media-placeholder">${emoji}</div>
-          <div class="project-overlay"></div>
-          <span class="project-cat-chip">${catLabel}</span>
-          ${availBadge}
-        </div>`;
+      mediaInner = `
+        <div class="project-media-placeholder">${emoji}</div>
+        <div class="project-overlay"></div>
+        <span class="project-cat-chip">${catLabel}</span>`;
     }
+
+    const mediaHTML = `
+      <div class="project-media" role="button" tabindex="0" aria-label="Open ${title} project details">
+        ${windowChrome}
+        <div class="project-media-content">
+          ${mediaInner}
+        </div>
+      </div>`;
 
     const stackHTML = (p.stack || []).map(s => `<span class="stack-tag">${escapeHTML(s)}</span>`).join('');
     const kickerHTML = p.kicker ? `<div class="project-kicker">${escapeHTML(p.kicker)}</div>` : '';
     const impactHTML = p.impact ? `<div class="project-impact">${escapeHTML(p.impact)}</div>` : '';
+    
+    let metricsHTML = '';
+    if (p.featured && p.id === 'nirovaai') {
+      metricsHTML = `
+        <div class="project-metric-strip">
+          <div class="pm-metric"><i class="fas fa-stethoscope"></i> <span><strong>41+</strong> Conditions Triage</span></div>
+          <div class="pm-metric"><i class="fas fa-brain"></i> <span><strong>RAG + Vision</strong> AI</span></div>
+          <div class="pm-metric"><i class="fas fa-cloud"></i> <span><strong>Azure Container</strong> Live</span></div>
+        </div>`;
+    }
+
     const docsHTML = p.docs && p.docs !== p.github
       ? `<a href="${escapeHTML(p.docs)}" target="_blank" rel="noopener noreferrer" class="proj-btn"><i class="fas fa-book-open"></i> Docs</a>`
       : '';
+    const demoHTML = p.demo
+      ? `<a href="${escapeHTML(p.demo)}" target="_blank" rel="noopener noreferrer" class="proj-btn ${p.featured ? 'primary glow-btn' : ''}"><i class="fas fa-external-link-alt"></i> ${p.featured ? 'Launch Live App' : 'Live Demo'}</a>`
+      : '';
+    const detailsBtn = `
+      <button type="button" class="proj-btn ${!p.demo && !p.featured ? 'primary' : ''} open-project-modal" data-id="${escapeHTML(p.id)}">
+        <i class="fas fa-expand-alt"></i> Details
+      </button>`;
+    const githubHTML = p.github
+      ? `<a href="${escapeHTML(p.github)}" target="_blank" rel="noopener noreferrer" class="proj-btn"><i class="fab fa-github"></i> Code</a>`
+      : '';
+
     const footerHTML = `
       <div class="project-footer">
-        <button type="button" class="proj-btn primary open-project-modal" data-id="${escapeHTML(p.id)}">
-          <i class="fas fa-expand-alt"></i> Details
-        </button>
-        ${p.github ? `<a href="${escapeHTML(p.github)}" target="_blank" rel="noopener noreferrer" class="proj-btn"><i class="fab fa-github"></i> Code</a>` : ''}
-        ${p.demo ? `<a href="${escapeHTML(p.demo)}" target="_blank" rel="noopener noreferrer" class="proj-btn"><i class="fas fa-external-link-alt"></i> Demo</a>` : ''}
+        ${demoHTML}
+        ${detailsBtn}
+        ${githubHTML}
         ${docsHTML}
       </div>`;
 
@@ -328,6 +371,7 @@ function renderProjects() {
         ${kickerHTML}
         <h3>${title}</h3>
         <p>${escapeHTML(p.description)}</p>
+        ${metricsHTML}
         ${impactHTML}
         <div class="project-stack">${stackHTML}</div>
         ${footerHTML}
