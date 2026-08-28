@@ -2,31 +2,6 @@
    animations.js — GSAP + scroll animations + typing effect
    ============================================================ */
 
-// ── Typing effect ────────────────────────────────────────────
-(function initTyping() {
-  const el = document.getElementById('typedText');
-  if (!el || !PORTFOLIO_DATA) return;
-  const strings = PORTFOLIO_DATA.personal.typedStrings;
-  let si = 0, ci = 0, deleting = false;
-
-  function type() {
-    const current = strings[si];
-    el.textContent = deleting
-      ? current.substring(0, ci--)
-      : current.substring(0, ci++);
-
-    let delay = deleting ? 40 : 80;
-    if (!deleting && ci > current.length) { deleting = true; delay = 1800; }
-    else if (deleting && ci < 0) {
-      deleting = false; ci = 0;
-      si = (si + 1) % strings.length;
-      delay = 400;
-    }
-    setTimeout(type, delay);
-  }
-  setTimeout(type, 1200);
-})();
-
 // ── Navbar scroll effects ────────────────────────────────────
 (function initNavbar() {
   const nav = document.getElementById('navbar');

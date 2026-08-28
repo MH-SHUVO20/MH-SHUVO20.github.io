@@ -21,14 +21,7 @@ const PORTFOLIO_DATA = {
     avatar: "assets/img/mehedi.jpg",
     // Place your resume PDF at assets/resume/
     resumePDF: "assets/resume/Md_Mehedi_Hasan_Shuvo_AI_Engineer_Resume.pdf",
-    typedStrings: [
-      "Computer Vision Engineer",
-      "LLM, RAG, and Agent Systems Engineer",
-      "AI Automation and Workflow Builder",
-      "IEEE Published Author",
-      "Computer Vision and YOLO Specialist",
-      "Open to Internship & Full-time Roles",
-    ],
+    // Note: typedStrings deprecated in favor of static hero value proposition
   },
 
   // ── Skills ─────────────────────────────────────────────────
