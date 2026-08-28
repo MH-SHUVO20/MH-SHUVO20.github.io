@@ -12,7 +12,7 @@ const PORTFOLIO_DATA = {
     title: "AI Agent Developer · n8n Expert · Researcher",
     email: "mdmehedihasanshuvo994@gmail.com",
     phone: "+8801954-596854",
-    location: "Kuratoli, Khilkhet, Dhaka 1229, Bangladesh",
+    location: "Dhaka, Bangladesh",
     github: "https://github.com/MH-SHUVO20",
     linkedin: "https://www.linkedin.com/in/mh-shuvo-aiub/",
     portfolio: "https://mhshuvo.me/",
