@@ -47,10 +47,9 @@ function animateCounter(el, target, duration = 1200) {
   requestAnimationFrame(step);
 }
 
-// ── Skill proficiency bars ────────────────────────────────────
-// ── Counter chips ────────────────────────────────────────────
-function initCounterChips() {
-  const chips = document.querySelectorAll('.chip-num[data-count]');
+// ── Dynamic counters ─────────────────────────────────────────
+function initCounters() {
+  const counters = document.querySelectorAll('[data-count]');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -59,7 +58,7 @@ function initCounterChips() {
       }
     });
   }, { threshold: 0.5 });
-  chips.forEach(c => observer.observe(c));
+  counters.forEach(c => observer.observe(c));
 }
 
 // ── GSAP scroll animations ────────────────────────────────────
@@ -105,6 +104,6 @@ function initGSAP() {
 
 // Init all when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
-  initCounterChips();
+  initCounters();
   initGSAP();
 });
