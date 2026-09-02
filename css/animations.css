@@ -1,9 +1,10 @@
 /* ============================================================
-   animations.css â€” Keyframes & transition classes
+   animations.css — Keyframes & transition classes
+   Agent: design-system (motion choreography) + accessibility-compliance
    ============================================================ */
 
 /* Scroll reveal via AOS overrides */
-[data-aos] { transition-duration: 0.7s !important; }
+[data-aos] { transition-duration: 0.75s !important; transition-timing-function: cubic-bezier(0.16,1,0.3,1) !important; }
 
 /* Glitch text effect */
 .glitch {
@@ -19,13 +20,13 @@
   color: var(--accent);
   clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
   transform: translateX(-2px);
-  animation: glitch-top 4s infinite linear;
+  animation: glitch-top 5s infinite linear;
 }
 .glitch::after {
   color: var(--accent2);
   clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
   transform: translateX(2px);
-  animation: glitch-bottom 4s infinite linear;
+  animation: glitch-bottom 5s infinite linear;
 }
 @keyframes glitch-top {
   0%,90%,100% { transform: translateX(-2px); opacity: 1; }
@@ -40,23 +41,7 @@
   97% { transform: translateX(0); opacity: 1; }
 }
 
-/* Shimmer on skill cards */
-.skill-card::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg, transparent 40%, rgba(129, 140, 248,0.04) 50%, transparent 60%);
-  background-size: 200% 200%;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.skill-card:hover::after {
-  opacity: 1;
-  animation: shimmer 1.5s ease infinite;
-}
-@keyframes shimmer {
-  0% { background-position: 200% 200%; }
-  100% { background-position: -200% -200%; }
-}
+/* Shimmer on skill cards — removed to prevent conflict with style.css ::after */
 
 /* Fade in up */
 @keyframes fadeInUp {
@@ -89,13 +74,14 @@
   display: flex !important;
   position: fixed;
   top: 70px; left: 0; right: 0;
-  background: rgba(3, 9, 26,0.97);
+  background: rgba(5, 8, 18, 0.97);
   backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   flex-direction: column;
   padding: 24px;
   gap: 4px;
-  border-bottom: 1px solid var(--border);
-  animation: slideDown 0.3s ease;
+  border-bottom: 1px solid rgba(45,212,191,0.1);
+  animation: slideDown 0.3s cubic-bezier(0.16,1,0.3,1);
 }
 @keyframes slideDown {
   from { opacity: 0; transform: translateY(-10px); }
@@ -119,18 +105,18 @@
   perspective: 1000px;
 }
 
-/* Blob bg effect */
+/* Blob bg effect — slightly stronger */
 .blob {
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
   pointer-events: none;
-  opacity: 0.08;
+  opacity: 0.1;
   animation: blobMove 8s ease-in-out infinite;
 }
 @keyframes blobMove {
   0%,100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -20px) scale(1.05); }
+  33% { transform: translate(30px, -20px) scale(1.06); }
   66% { transform: translate(-20px, 15px) scale(0.97); }
 }
 
@@ -146,7 +132,7 @@
 /* Command Palette Glow Pulse */
 @keyframes cmdGlow {
   0%, 100% { box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.15); }
-  50% { box-shadow: 0 0 35px rgba(var(--accent-rgb), 0.3); }
+  50% { box-shadow: 0 0 40px rgba(var(--accent-rgb), 0.3); }
 }
 
 /* Modal Fade Scale */
@@ -155,4 +141,44 @@
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
+/* ── Premium entrance stagger for hero children ──────────────── */
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Gradient border pulse for featured elements ─────────────── */
+@keyframes gradientPulse {
+  0%, 100% { opacity: 0.6; }
+  50%       { opacity: 1; }
+}
+
+/* ── Scan-line shimmer for hero eyebrow ─────────────────────── */
+@keyframes scanLine {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Aurora glow for stats strip ─────────────────────────────── */
+@keyframes auroraShift {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+/* ── Accessibility: Respect user's motion preference ─────────── */
+/* design-system agent: always honor prefers-reduced-motion for public builds */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .dossier-card { animation: none !important; }
+  .glitch::before, .glitch::after { animation: none !important; }
+  .marquee-track { animation-duration: 120s !important; }
+  .blob { animation: none !important; }
+}
 

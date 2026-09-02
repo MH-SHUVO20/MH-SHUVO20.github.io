@@ -1,13 +1,9 @@
-/* ============================================================
-   components.css — reusable UI components
-   ============================================================ */
-
 /* ── Marquee Ticker ─────────────────────────────────────────── */
 .marquee-ticker {
   width: 100%;
-  background: linear-gradient(90deg, rgba(var(--accent-rgb),0.06) 0%, rgba(251, 191, 36,0.06) 100%);
-  border-top: 1px solid rgba(var(--accent-rgb),0.12);
-  border-bottom: 1px solid rgba(var(--accent-rgb),0.12);
+  background: linear-gradient(90deg, rgba(var(--accent-rgb),0.05) 0%, rgba(56,189,248,0.05) 50%, rgba(var(--accent-rgb),0.05) 100%);
+  border-top: 1px solid rgba(var(--accent-rgb),0.1);
+  border-bottom: 1px solid rgba(var(--accent-rgb),0.1);
   overflow: hidden;
   white-space: nowrap;
   height: 34px;
@@ -57,14 +53,16 @@
   border-radius: 999px;
   text-decoration: none;
   letter-spacing: 0.3px;
-  transition: all 0.25s;
+  transition: all 0.28s cubic-bezier(0.16,1,0.3,1);
   white-space: nowrap;
   margin-right: 6px;
+  box-shadow: 0 2px 12px rgba(45,212,191,0.2);
 }
 .nav-cta-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(var(--accent-rgb),0.35);
-  opacity: 0.92;
+  box-shadow: 0 8px 28px rgba(var(--accent-rgb),0.4), 0 0 0 4px rgba(45,212,191,0.12);
+  opacity: 0.95;
+  filter: brightness(1.05);
 }
 .nav-cta-btn i {
   font-size: 11px;
@@ -128,10 +126,11 @@
 
 /* ── Stats Strip ─────────────────────────────────────────────── */
 .stats-strip {
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(30,44,66,0.5) 0%, rgba(17,24,39,0.8) 50%, rgba(30,44,66,0.5) 100%);
+  border-top: 1px solid rgba(45,212,191,0.1);
+  border-bottom: 1px solid rgba(45,212,191,0.1);
   padding: 32px 0;
+  backdrop-filter: blur(8px);
 }
 .stats-strip-inner {
   max-width: 1280px;
@@ -152,14 +151,15 @@
 }
 .sstat-num {
   font-family: var(--font-display);
-  font-size: 38px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
   line-height: 1;
-  background: linear-gradient(135deg, var(--accent) 0%, #38bdf8 100%);
+  background: linear-gradient(125deg, var(--accent) 0%, var(--accent2) 55%, #818cf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  filter: drop-shadow(0 0 12px rgba(45,212,191,0.2));
 }
 .sstat-label {
   font-family: var(--font-mono);
@@ -178,63 +178,66 @@
   }
   .sstat { padding: 10px 16px; }
   .sstat-divider { display: none; }
-  .sstat-num { font-size: 32px; }
+  .sstat-num { font-size: 36px; }
 }
 
-/* Toast notification */
+/* Toast notification — glassmorphism */
 .toast {
   position: fixed;
   bottom: 24px; right: 24px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background: rgba(17,24,39,0.85);
+  border: 1px solid rgba(45,212,191,0.15);
+  border-radius: 12px;
   padding: 14px 20px;
   display: flex; align-items: center; gap: 12px;
   font-size: 14px;
   z-index: 5000;
   transform: translateY(20px);
   opacity: 0;
-  transition: all 0.3s;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
   max-width: 340px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  backdrop-filter: blur(16px);
 }
 .toast.show {
   transform: translateY(0);
   opacity: 1;
 }
-.toast.success { border-color: rgba(16,185,129,0.3); }
+.toast.success { border-color: rgba(16,185,129,0.25); }
 .toast.success .toast-icon { color: var(--accent3); }
-.toast.error { border-color: rgba(239,68,68,0.3); }
+.toast.error { border-color: rgba(239,68,68,0.25); }
 .toast.error .toast-icon { color: #ef4444; }
-.toast.info { border-color: rgba(var(--accent-rgb),0.3); }
+.toast.info { border-color: rgba(var(--accent-rgb),0.25); }
 .toast.info .toast-icon { color: var(--accent); }
 .toast-icon { font-size: 18px; flex-shrink: 0; }
 .toast-msg { font-size: 13px; color: var(--text); line-height: 1.4; }
 
-/* Back to top */
+/* Back to top — gradient glow button */
 .back-top {
   position: fixed;
   bottom: 24px; left: 24px;
-  width: 42px; height: 42px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, rgba(45,212,191,0.12) 0%, rgba(56,189,248,0.1) 100%);
+  border: 1px solid rgba(45,212,191,0.25);
+  border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
-  color: var(--text2);
+  color: var(--accent);
   font-size: 14px;
   text-decoration: none;
   z-index: 100;
   opacity: 0; pointer-events: none;
-  transition: all 0.3s;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
   cursor: none;
+  backdrop-filter: blur(8px);
 }
 .back-top.visible {
   opacity: 1; pointer-events: all;
 }
 .back-top:hover {
-  border-color: var(--accent);
+  border-color: rgba(45,212,191,0.5);
   color: var(--accent);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(45,212,191,0.25);
 }
 
 /* Tooltip */
