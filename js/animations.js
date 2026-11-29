@@ -66,12 +66,21 @@ function initCounters() {
 }
 
 function initScrollReveals() {
-  const targets = document.querySelectorAll('.skill-card, .paper-card, .project-card, .blog-card, .exp-card, .cert-card, .edu-item, .about-now-card');
+  const targets = Array.from(document.querySelectorAll('.skill-card, .paper-card, .project-card, .blog-card, .exp-card, .cert-card, .edu-item, .about-now-card'));
   if (!targets.length) return;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
     targets.forEach(el => el.classList.add('is-visible'));
     return;
+  }
+
+  function sweepVisible() {
+    const thresholdY = window.innerHeight + 160;
+    targets.forEach(el => {
+      if (el.classList.contains('is-visible')) return;
+      const r = el.getBoundingClientRect();
+      if (r.top <= thresholdY) el.classList.add('is-visible');
+    });
   }
 
   const observer = new IntersectionObserver(entries => {
@@ -81,12 +90,18 @@ function initScrollReveals() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
 
   targets.forEach(el => {
-    el.classList.add('reveal');
-    observer.observe(el);
+    if (!el.classList.contains('is-visible')) {
+      el.classList.add('reveal');
+      observer.observe(el);
+    }
   });
+
+  sweepVisible();
+  window.addEventListener('scroll', sweepVisible, { passive: true });
+  window.addEventListener('hashchange', sweepVisible);
 }
 
 window.initScrollReveals = initScrollReveals;

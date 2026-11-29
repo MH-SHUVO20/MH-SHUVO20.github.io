@@ -290,24 +290,42 @@ function getProjectBadge(project) {
 
 let activeProjectCategory = 'all';
 let currentProjectSearch = '';
+let showAllProjects = false;
 
 function applyProjectFilters() {
   const cards = document.querySelectorAll('.project-card');
   const emptyState = document.getElementById('projectsEmptyState');
   const countEl = document.getElementById('projectResultCount');
+  const toggleWrap = document.getElementById('projectsToggleWrap');
+  const toggleBtn = document.getElementById('toggleAllProjectsBtn');
+  const isUnfiltered = activeProjectCategory === 'all' && !currentProjectSearch;
+  const limit = isUnfiltered && !showAllProjects ? 7 : cards.length;
   let visibleCount = 0;
+  let matchingCount = 0;
 
   cards.forEach(card => {
     const catMatch = activeProjectCategory === 'all' || card.dataset.cat === activeProjectCategory;
     const textData = (card.dataset.search || '').toLowerCase();
     const searchMatch = !currentProjectSearch || textData.includes(currentProjectSearch);
-    const show = catMatch && searchMatch;
+    const match = catMatch && searchMatch;
+    if (match) matchingCount++;
+    const show = match && (!isUnfiltered || visibleCount < limit);
     card.classList.toggle('hidden', !show);
     if (show) visibleCount++;
   });
 
-  if (countEl) countEl.textContent = `${visibleCount} of ${cards.length} projects`;
-  if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
+  if (countEl) {
+    countEl.textContent = isUnfiltered && !showAllProjects && cards.length > limit
+      ? `Showing ${visibleCount} of ${cards.length} projects`
+      : `${visibleCount} of ${cards.length} projects`;
+  }
+  if (emptyState) emptyState.classList.toggle('hidden', matchingCount > 0);
+  if (toggleWrap && toggleBtn) {
+    const canToggle = isUnfiltered && cards.length > 7;
+    toggleWrap.classList.toggle('hidden', !canToggle);
+    toggleBtn.textContent = showAllProjects ? 'Show fewer projects' : `Show all ${cards.length} projects`;
+    toggleBtn.setAttribute('aria-expanded', String(showAllProjects));
+  }
 }
 
 function renderProjects() {
@@ -380,8 +398,7 @@ function renderProjects() {
       ? `<a href="${escapeHTML(p.github)}" target="_blank" rel="noopener noreferrer" class="proj-btn"><i class="fab fa-github" aria-hidden="true"></i> Source</a>`
       : '';
 
-    card.innerHTML = `
-      ${mediaHTML}
+    const contentBlock = `
       ${headHTML}
       <div class="project-body">
         ${kickerHTML}
@@ -398,6 +415,10 @@ function renderProjects() {
         </div>
       </div>
     `;
+
+    card.innerHTML = p.featured
+      ? `${mediaHTML}<div class="project-featured-main">${contentBlock}</div>`
+      : `${mediaHTML}${contentBlock}`;
     grid.appendChild(card);
 
     card.querySelectorAll('img.project-thumb').forEach(img => {
@@ -406,6 +427,12 @@ function renderProjects() {
         if (btn) btn.remove();
       }, { once: true });
     });
+  });
+
+  document.getElementById('toggleAllProjectsBtn')?.addEventListener('click', () => {
+    showAllProjects = !showAllProjects;
+    applyProjectFilters();
+    if (typeof window.initScrollReveals === 'function') window.initScrollReveals();
   });
 
   document.querySelectorAll('.proj-filter').forEach(btn => {
@@ -429,6 +456,7 @@ function renderProjects() {
     if (searchInput) searchInput.value = '';
     currentProjectSearch = '';
     activeProjectCategory = 'all';
+    showAllProjects = false;
     if (clearSearchBtn) clearSearchBtn.classList.remove('visible');
     document.querySelectorAll('.proj-filter').forEach(b => {
       const isAll = b.dataset.cat === 'all';
@@ -525,9 +553,16 @@ function renderCerts() {
   if (!grid || !window.PORTFOLIO_DATA?.certs) return;
   grid.innerHTML = '';
 
-  PORTFOLIO_DATA.certs.forEach(c => {
+  const sorted = [...PORTFOLIO_DATA.certs].sort(
+    (a, b) => Number(b.title === 'IEEE Member Certificate') - Number(a.title === 'IEEE Member Certificate')
+  );
+
+  sorted.forEach((c, idx) => {
     const card = document.createElement('div');
-    card.className = 'cert-card';
+    const isFeatured = idx === 0 && sorted.length % 2 === 1;
+    const isImage = /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(c.file);
+    const btnLabel = isImage ? 'View Image' : 'Open PDF';
+    card.className = `cert-card${isFeatured ? ' cert-card--featured' : ''}`;
     card.innerHTML = `
       <div class="cert-icon-wrap ${escapeHTML(c.color)}" aria-hidden="true">
         <i class="${escapeHTML(c.icon)}"></i>
@@ -535,11 +570,13 @@ function renderCerts() {
       <div class="cert-body">
         <span class="cert-category">${escapeHTML(c.category)}</span>
         <h3 class="cert-title">${escapeHTML(c.title)}</h3>
-        <p class="cert-issuer"><i class="fas fa-building" aria-hidden="true"></i> ${escapeHTML(c.issuer)}</p>
-        <p class="cert-year"><i class="fas fa-calendar-alt" aria-hidden="true"></i> ${escapeHTML(c.year)}</p>
+        <div class="cert-meta-row">
+          <span class="cert-issuer"><i class="fas fa-building" aria-hidden="true"></i> ${escapeHTML(c.issuer)}</span>
+          <span class="cert-year"><i class="fas fa-calendar-alt" aria-hidden="true"></i> ${escapeHTML(c.year)}</span>
+        </div>
       </div>
-      <button type="button" class="cert-view-btn open-cert-modal" data-file="${escapeHTML(c.file)}" data-title="${escapeHTML(c.title)}" data-issuer="${escapeHTML(c.issuer)}" data-year="${escapeHTML(c.year)}">
-        <i class="fas fa-file-lines" aria-hidden="true"></i> View Certificate
+      <button type="button" class="cert-view-btn open-cert-modal" data-file="${escapeHTML(c.file)}" data-title="${escapeHTML(c.title)}" data-issuer="${escapeHTML(c.issuer)}" data-year="${escapeHTML(c.year)}" aria-label="${btnLabel}: ${escapeHTML(c.title)}">
+        <i class="fas fa-file-lines" aria-hidden="true"></i> ${btnLabel}
       </button>
     `;
     grid.appendChild(card);
@@ -551,7 +588,10 @@ function renderContact() {
   if (!linksContainer || !window.PORTFOLIO_DATA?.contactLinks) return;
   linksContainer.innerHTML = '';
 
-  PORTFOLIO_DATA.contactLinks.forEach(c => {
+  const primary = PORTFOLIO_DATA.contactLinks.slice(0, 5);
+  const academic = PORTFOLIO_DATA.contactLinks.slice(5);
+
+  const buildRow = c => {
     const item = document.createElement('div');
     item.className = 'contact-link-item';
     const externalAttrs = c.href.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : '';
@@ -563,12 +603,21 @@ function renderContact() {
           <span>${escapeHTML(c.value)}</span>
         </div>
       </a>
-      <button type="button" class="copy-btn" data-copy="${escapeHTML(c.value)}" title="Copy ${escapeHTML(c.label)}" aria-label="Copy ${escapeHTML(c.label)}">
+      <button type="button" class="copy-btn" data-copy="${escapeHTML(c.copy || c.value)}" title="Copy ${escapeHTML(c.label)}" aria-label="Copy ${escapeHTML(c.label)}">
         <i class="fas fa-copy" aria-hidden="true"></i>
       </button>
     `;
-    linksContainer.appendChild(item);
-  });
+    return item;
+  };
+
+  primary.forEach(c => linksContainer.appendChild(buildRow(c)));
+
+  if (academic.length) {
+    const acadWrap = document.createElement('div');
+    acadWrap.className = 'contact-acad-grid';
+    academic.forEach(c => acadWrap.appendChild(buildRow(c)));
+    linksContainer.appendChild(acadWrap);
+  }
 }
 
 function renderVideoFacade(videoUrl, projectTitle) {

@@ -198,13 +198,10 @@
           <div class="hero-bottom-row">
             <div class="hero-actions">
               <a href="#projects" class="cta-primary">
-                <span>Browse 21 Projects</span>
+                <span>Browse Projects</span>
               </a>
               <a href="#blog" class="cta-secondary">
-                <span>Read Blog Notes</span>
-              </a>
-              <a href="#research" class="cta-secondary">
-                <span>IEEE Papers</span>
+                <span>Read Blog</span>
               </a>
             </div>
             <div class="hero-socials">
@@ -337,7 +334,7 @@
             <label for="projectSearchInput" class="sr-only">Search projects</label>
             <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
             <input type="text" id="projectSearchInput"
-              placeholder="Search projects by keyword or tech stack (e.g. PyTorch, YOLO, LangChain, React)...">
+              placeholder="Search projects (YOLO, LangGraph, FastAPI...)">
             <button type="button" class="clear-search-btn" id="clearProjectSearch" aria-label="Clear project search"><i
                 class="fas fa-times" aria-hidden="true"></i></button>
           </div>
@@ -371,6 +368,9 @@
                   class="stack-tag">Docker</span><span class="stack-tag">RAG</span></div>
             </div>
           </article>
+        </div>
+        <div class="grid-toggle-wrap hidden" id="projectsToggleWrap">
+          <button type="button" class="btn-view" id="toggleAllProjectsBtn" aria-expanded="false">Show all 21 projects</button>
         </div>
       </div>
     </section>
@@ -446,7 +446,7 @@
             <label for="researchSearchInput" class="sr-only">Filter research papers</label>
             <i class="fas fa-search" aria-hidden="true"></i>
             <input type="text" id="researchSearchInput"
-              placeholder="Filter papers by keyword, conference, or model (e.g. YOLO, IEEE, Hand Detection)...">
+              placeholder="Filter papers (YOLO, AICCSA, ECCE...)">
           </div>
         </div>
 
@@ -485,7 +485,7 @@
             <label for="blogSearchInput" class="sr-only">Search blog articles</label>
             <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
             <input type="text" id="blogSearchInput"
-              placeholder="Search articles by topic, stack, or paper (e.g. NirovaAI, RAG, YOLO, CNN)...">
+              placeholder="Search articles (NirovaAI, RAG, YOLO, CNN...)">
             <button type="button" class="clear-search-btn" id="clearBlogSearch" aria-label="Clear article search"><i
                 class="fas fa-times" aria-hidden="true"></i></button>
           </div>
@@ -783,7 +783,7 @@
               <div class="form-field">
                 <label for="cSubject">Subject</label>
                 <input type="text" id="cSubject" name="subject"
-                  placeholder="Role inquiry, research collaboration, project question...">
+                  placeholder="Role inquiry, research collaboration...">
               </div>
               <div class="form-field">
                 <label for="cMsg">Message <span aria-hidden="true">*</span></label>
