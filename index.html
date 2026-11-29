@@ -1,22 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <!-- ── Security Headers ───────────────────────────────────── -->
-  <!-- Prevent MIME-type sniffing -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <!-- Only send origin (no path) on cross-origin requests -->
   <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-  <!-- Disable access to sensitive browser APIs -->
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
-  <!-- Content Security Policy: restrict resource origins to prevent XSS/injection -->
   <meta http-equiv="Content-Security-Policy" content="
     default-src 'self';
-    script-src  'self' 'unsafe-inline'
-                https://cdn.tailwindcss.com
-                https://unpkg.com
-                https://cdnjs.cloudflare.com
+    script-src  'self'
                 https://www.youtube.com;
     style-src   'self' 'unsafe-inline'
                 https://fonts.googleapis.com
@@ -32,58 +25,51 @@
                 https://www.youtube.com
                 https://www.youtube-nocookie.com
                 https://drive.google.com;
-    object-src  'none';
+    object-src  'self';
     base-uri    'self';
     form-action 'self' https://api.web3forms.com;
   ">
-  <!-- ─────────────────────────────────────────────────────── -->
-  <title>Md. Mehedi Hasan Shuvo | AI Engineer & Researcher | Computer Vision | IEEE Published</title>
+  <title>Md. Mehedi Hasan Shuvo | AI Engineer &amp; Researcher</title>
   <link rel="canonical" href="https://mhshuvo.me/">
-  <meta name="description" content="Md. Mehedi Hasan Shuvo — AI Researcher & Engineer specializing in Computer Vision, Deep Learning, YOLO object detection, and Large Language Models (LLMs). IEEE published author at AIUB, Bangladesh. Available for research collaboration and AI/ML roles.">
-  <meta name="keywords" content="AI Engineer, Computer Vision, Deep Learning, YOLO, LLM, Machine Learning, AIUB, IEEE, Bangladesh, Object Detection, Neural Networks, ResNet, Transformer, Research, MH Shuvo">
+  <link rel="alternate" type="application/rss+xml" title="MH Shuvo Engineering Blog" href="https://mhshuvo.me/rss.xml">
+  <meta name="description"
+    content="Md. Mehedi Hasan Shuvo: AI Engineer and Researcher specializing in Computer Vision, Deep Learning, YOLO object detection, and LLM/RAG systems. IEEE published author, B.Sc. CSE graduate from AIUB, Bangladesh.">
+  <meta name="keywords"
+    content="AI Engineer, Computer Vision, Deep Learning, YOLO, LLM, RAG, LangGraph, n8n, Machine Learning, AIUB, IEEE, Bangladesh, MH Shuvo, Engineering Blog">
   <meta name="author" content="Md. Mehedi Hasan Shuvo">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <!-- Mobile browser chrome color -->
-  <meta name="theme-color" content="#040608" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
-  <!-- PWA / home screen -->
+  <meta name="theme-color" content="#07090f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="MH Shuvo">
-  <!-- Open Graph -->
-  <meta property="og:site_name" content="MH Shuvo — AI Researcher Portfolio">
+  <meta property="og:site_name" content="MH Shuvo | AI Engineer &amp; Researcher">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Md. Mehedi Hasan Shuvo — AI Engineer & Researcher">
-  <meta property="og:description" content="IEEE published AI researcher specializing in Computer Vision, Deep Learning & LLMs. Explore projects, research papers, and skills.">
+  <meta property="og:title" content="Md. Mehedi Hasan Shuvo | AI Engineer &amp; Researcher">
+  <meta property="og:description"
+    content="IEEE published AI researcher and engineer specializing in Computer Vision, Deep Learning, LangGraph agents, RAG pipelines, and engineering writing.">
   <meta property="og:url" content="https://mhshuvo.me/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://mhshuvo.me/assets/img/mehedi.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Md. Mehedi Hasan Shuvo — AI Engineer & Researcher Portfolio">
-  <!-- Twitter / X -->
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="1523">
+  <meta property="og:image:alt" content="Md. Mehedi Hasan Shuvo, AI Engineer and Researcher">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@MHShuvo">
   <meta name="twitter:creator" content="@MHShuvo">
-  <meta name="twitter:title" content="Md. Mehedi Hasan Shuvo — AI Engineer & Researcher">
-  <meta name="twitter:description" content="IEEE published AI researcher specializing in Computer Vision, Deep Learning & LLMs.">
+  <meta name="twitter:title" content="Md. Mehedi Hasan Shuvo | AI Engineer &amp; Researcher">
+  <meta name="twitter:description"
+    content="IEEE published AI researcher and engineer specializing in Computer Vision, Deep Learning, and LLM systems.">
   <meta name="twitter:image" content="https://mhshuvo.me/assets/img/mehedi.jpg">
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="shortcut icon" href="assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="assets/img/favicon.svg">
-  <!-- DNS prefetch + preconnect for faster CDN lookups -->
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="preconnect" href="https://unpkg.com" crossorigin>
-  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
-  <!-- Preload hero image for LCP (web-performance-optimization agent) -->
   <link rel="preload" as="image" href="assets/img/mehedi.jpg" fetchpriority="high">
 
-  <!-- Tailwind config — defined on window BEFORE async CDN script executes -->
-  <!-- Schema.org Structured Data — Person + WebSite -->
   <script type="application/ld+json">
   [
     {
@@ -93,8 +79,8 @@
       "alternateName": "MH Shuvo",
       "url": "https://mhshuvo.me/",
       "jobTitle": "AI Engineer & Researcher",
-      "description": "IEEE published AI researcher specializing in Computer Vision, Deep Learning, YOLO, and LLMs at American International University-Bangladesh.",
-      "affiliation": {
+      "description": "IEEE published AI researcher and B.Sc. CSE graduate specializing in Computer Vision, Deep Learning, YOLO, and LLM systems at American International University-Bangladesh.",
+      "alumniOf": {
         "@type": "CollegeOrUniversity",
         "name": "American International University-Bangladesh (AIUB)"
       },
@@ -105,1099 +91,824 @@
         "https://orcid.org/0009-0002-9979-106X",
         "https://www.researchgate.net/profile/Mehedi-Hasan-Shuvo-5"
       ],
-      "knowsAbout": ["Computer Vision", "Deep Learning", "YOLO", "LLMs", "IEEE Research", "Object Detection", "Neural Networks", "Machine Learning"],
+      "knowsAbout": ["Computer Vision", "Deep Learning", "YOLO", "LLMs", "RAG", "LangGraph", "n8n", "IEEE Research", "Object Detection"],
       "image": "https://mhshuvo.me/assets/img/mehedi.jpg",
       "email": "mdmehedihasanshuvo994@gmail.com"
     },
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "MH Shuvo — AI Researcher Portfolio",
+      "name": "MH Shuvo | AI Engineer & Researcher",
       "url": "https://mhshuvo.me/",
-      "description": "Portfolio of Md. Mehedi Hasan Shuvo — AI Engineer, Researcher, IEEE Published Author",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://mhshuvo.me/#projects"
-      }
+      "description": "Personal website, research archive, project showcase, and engineering blog of Md. Mehedi Hasan Shuvo."
     }
   ]
   </script>
 
-  <script>
-    window.tailwind = {
-      config: {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              accent:  '#2dd4bf',
-              accent2: '#38bdf8',
-              accent3: '#10b981',
-              accent4: '#38bdf8',
-              bg:      '#0a0f1a',
-              bg2:     '#0f172a',
-              surface: '#1e293b',
-            },
-            fontFamily: {
-              display: ['Outfit', 'sans-serif'],
-              body:    ['Outfit', 'sans-serif'],
-              mono:    ['JetBrains Mono', 'monospace'],
-            },
-          }
-        }
-      }
-    };
-  </script>
-  <!-- Tailwind CSS (async = non-render-blocking) -->
-  <script async src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Alpine.js for lightweight interactions -->
-  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
-  <!-- Fonts — non-blocking (print trick), font-display=swap via URL param already set -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet"></noscript>
-
-  <!-- External CSS libs — loaded non-blocking via print trick -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
-
-  <!-- Our CSS -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/components.css">
 </head>
-<body class="loading">
 
-  <!-- Preloader -->
-  <div id="preloader">
-    <div class="preloader-inner">
-      <div class="preloader-name">MEHEDI <span>HASAN</span> SHUVO</div>
-      <div class="preloader-role">AI ENGINEER &amp; RESEARCHER</div>
-      <div class="preloader-bar"><div class="preloader-fill" id="preloaderFill"></div></div>
-      <div class="preloader-text" id="preloaderText">INITIALIZING...</div>
-    </div>
-  </div>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Custom cursor -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-outline" id="cursorOutline"></div>
+  <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
 
-  <!-- Noise overlay -->
-  <div class="noise-overlay"></div>
-
-  <!-- CSS Aurora background & Interactive Neural Canvas -->
-  <div id="bg-orbs" aria-hidden="true">
-    <div class="bg-orb orb-1"></div>
-    <div class="bg-orb orb-2"></div>
-    <div class="bg-orb orb-3"></div>
-    <canvas id="neuralCanvas" class="neural-canvas"></canvas>
-  </div>
-
-  <!-- Live Top Bar -->
-  <div id="topbar">
-    <div class="topbar-left">
-      <span class="topbar-greeting" id="topbarGreeting"></span>
-      <span class="topbar-date" id="topbarDate"></span>
-    </div>
-    <div class="topbar-right">
-      <button class="topbar-sound-btn" id="soundToggle" title="Toggle Sound FX" aria-label="Toggle sound effects">
-        <i class="fas fa-volume-xmark"></i>
-      </button>
-      <span class="topbar-status">
-        <span class="topbar-dot"></span>
-        <span>Open to AI roles</span>
-      </span>
-      <span class="topbar-time" id="topbarTime">--:--:-- --</span>
-    </div>
-  </div>
-
-  <!-- Marquee Ticker -->
-  <div class="marquee-ticker" aria-hidden="true">
-    <div class="marquee-track">
-      <span>AI ENGINEER &amp; RESEARCHER</span><span class="tsep">✦</span>
-      <span>AI AGENT DEVELOPMENT</span><span class="tsep">✦</span>
-      <span>N8N AUTOMATION EXPERT</span><span class="tsep">✦</span>
-      <span>CHATBOT SPECIALIST</span><span class="tsep">✦</span>
-      <span>LANGCHAIN &amp; LANGGRAPH</span><span class="tsep">✦</span>
-      <span>COMPUTER VISION &amp; YOLO</span><span class="tsep">✦</span>
-      <span>9 PAPERS (7 PUBLISHED IEEE)</span><span class="tsep">✦</span>
-      <span>MULTI-TENANT RAG &amp; FASTAPI</span><span class="tsep">✦</span>
-      <span>20+ PROJECTS SHIPPED</span><span class="tsep">✦</span>
-      <!-- Duplicate for seamless loop -->
-      <span>AI ENGINEER &amp; RESEARCHER</span><span class="tsep">✦</span>
-      <span>AI AGENT DEVELOPMENT</span><span class="tsep">✦</span>
-      <span>N8N AUTOMATION EXPERT</span><span class="tsep">✦</span>
-      <span>CHATBOT SPECIALIST</span><span class="tsep">✦</span>
-      <span>LANGCHAIN &amp; LANGGRAPH</span><span class="tsep">✦</span>
-      <span>COMPUTER VISION &amp; YOLO</span><span class="tsep">✦</span>
-      <span>9 PAPERS (7 PUBLISHED IEEE)</span><span class="tsep">✦</span>
-      <span>MULTI-TENANT RAG &amp; FASTAPI</span><span class="tsep">✦</span>
-      <span>20+ PROJECTS SHIPPED</span><span class="tsep">✦</span>
-    </div>
-  </div>
-
-  <!-- Navigation -->
-  <nav id="navbar">
-    <div class="nav-container">
-      <a href="#hero" class="nav-brand" aria-label="MH SHUVO Homepage">
-        <span class="brand-text">MH</span><span class="brand-name">SHUVO</span>
-      </a>
-      <ul class="nav-menu" id="navMenu">
-        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
-        <li><a href="#research" class="nav-link" data-section="research">Research</a></li>
-        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
-        <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
-        <li><a href="#certifications" class="nav-link" data-section="certifications">Certifications</a></li>
-        <li><a href="#resume" class="nav-link" data-section="resume">Resume</a></li>
-        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-      </ul>
-      <div class="nav-right">
-        <button class="nav-cmd-btn" id="cmdPaletteTrigger" title="Search & Commands (Cmd+K / Ctrl+K)" aria-label="Open Command Palette">
-          <i class="fas fa-search"></i>
-          <span class="cmd-key-badge"><kbd>⌘K</kbd></span>
-        </button>
-        <a href="#contact" class="nav-cta-btn">Let's Collaborate <i class="fas fa-arrow-right"></i></a>
-        <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle color theme"><i class="fas fa-moon"></i></button>
-        <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-controls="navMenu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-    <div class="nav-progress" id="navProgress"></div>
-  </nav>
-
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-container">
-      <div class="hero-left">
-        <div class="hero-eyebrow">
-          <span class="eyebrow-pill">
-            <span class="eyebrow-dot blink"></span>
-            <span class="eyebrow-text">AI ENGINEER &amp; RESEARCHER</span>
-          </span>
-          <span class="hero-status-pill"><i class="fas fa-bolt"></i> Open to AI Roles</span>
-        </div>
-        <h1 class="hero-title">
-          <span class="title-line" data-text="MD. MEHEDI">MD. MEHEDI</span>
-          <span class="title-line" data-text="HASAN SHUVO">HASAN <span class="accent-line" data-text="SHUVO">SHUVO</span></span>
-        </h1>
-        <p class="hero-tagline">
-          Engineering intelligent systems that <span class="tagline-highlight">think</span>, <span class="tagline-highlight">automate</span>, and <span class="tagline-highlight">see</span>.
-        </p>
-        <p class="hero-bio">
-          I design and build production-grade autonomous <strong>AI Agents</strong>, enterprise <strong>n8n workflows</strong>, conversational <strong>RAG &amp; Chatbots</strong> (LangGraph/LangChain), and real-time <strong>Computer Vision</strong> pipelines (YOLO).
-        </p>
-        <div class="hero-creds-grid">
-          <div class="hero-cred-card">
-            <div class="hcc-icon hcc-icon--teal"><i class="fas fa-file-signature"></i></div>
-            <div class="hcc-info">
-              <span class="hcc-title"><strong>9</strong> Research Papers</span>
-              <span class="hcc-sub">7 IEEE &bull; 2 Taylor &amp; Francis</span>
-            </div>
-          </div>
-          <div class="hero-cred-card">
-            <div class="hcc-icon hcc-icon--blue"><i class="fas fa-shield-alt"></i></div>
-            <div class="hcc-info">
-              <span class="hcc-title">Active <strong>IEEE Reviewer</strong></span>
-              <span class="hcc-sub">Peer Reviewer &bull; IEEE Conf.</span>
-            </div>
-          </div>
-          <div class="hero-cred-card">
-            <div class="hcc-icon hcc-icon--amber"><i class="fas fa-briefcase"></i></div>
-            <div class="hcc-info">
-              <span class="hcc-title"><strong>IT Intern</strong></span>
-              <span class="hcc-sub">Sonali Life Insurance PLC</span>
-            </div>
-          </div>
-          <div class="hero-cred-card">
-            <div class="hcc-icon hcc-icon--purple"><i class="fas fa-brain"></i></div>
-            <div class="hcc-info">
-              <span class="hcc-title"><strong>AI Systems Focus</strong></span>
-              <span class="hcc-sub">LangGraph &bull; n8n &bull; YOLO</span>
-            </div>
-          </div>
-        </div>
-        <div class="hero-bottom-row">
-          <div class="hero-actions">
-            <a href="#research" class="cta-primary">
-              <span>Explore Research</span>
-              <i class="fas fa-arrow-right"></i>
-            </a>
-            <a href="#projects" class="cta-secondary">
-              <span>View Projects</span>
-            </a>
-          </div>
-          <div class="hero-socials">
-            <a href="https://github.com/MH-SHUVO20" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://linkedin.com/in/mh-shuvo-aiub/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="mailto:mdmehedihasanshuvo994@gmail.com" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            <a href="https://scholar.google.com/citations?user=yZ4wglYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-          </div>
+  <header class="site-header">
+    <nav id="navbar" aria-label="Primary navigation">
+      <div class="nav-container">
+        <a href="#hero" class="nav-brand" aria-label="MH Shuvo Home">
+          <span class="brand-text">MH</span><span class="brand-name">SHUVO</span>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#research" class="nav-link" data-section="research">Research</a></li>
+          <li><a href="#blog" class="nav-link" data-section="blog">Blog</a></li>
+          <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+          <li class="nav-mobile-only"><a href="#resume" class="nav-link" data-section="resume">Resume</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <button type="button" class="nav-cmd-btn" id="cmdPaletteTrigger" title="Search site and posts (Cmd+K / Ctrl+K)"
+            aria-label="Open search and command palette">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <span class="cmd-key-badge"><kbd>Cmd+K</kbd></span>
+          </button>
+          <button type="button" class="nav-icon-btn" id="motionToggle" title="Pause background network"
+            aria-label="Pause background network animation" aria-pressed="false">
+            <i class="fas fa-pause" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="theme-toggle" id="themeToggle" title="Toggle color theme"
+            aria-label="Toggle color theme" aria-pressed="false">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+          </button>
+          <a href="#resume" class="nav-cta-btn">Resume</a>
+          <button type="button" class="hamburger" id="hamburger" aria-label="Open navigation menu"
+            aria-controls="navMenu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
         </div>
       </div>
+      <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
+    </nav>
+  </header>
 
-      <!-- AI Research Dossier Card (Hero Right) -->
-      <div class="hero-right" id="heroRight" data-aos="fade-left" data-aos-delay="150">
-        <div class="dossier-card">
-          <!-- Photo in rounded-rectangle frame with overlaid live status & specialty -->
-          <div class="dossier-photo-wrap">
-            <img 
-              src="assets/img/mehedi.jpg" 
-              alt="Md. Mehedi Hasan Shuvo - AI Engineer &amp; Researcher" 
-              class="dossier-img" 
-              width="360" height="414"
-              loading="eager" 
-              fetchpriority="high"
-              decoding="async" 
-              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
-            >
-            <div class="dossier-placeholder"><span>MH</span></div>
-            
-            <!-- Overlaid Live Status Pill -->
-            <div class="dossier-status-pill">
-              <span class="dossier-status-dot"></span>
-              <span>Open for AI Roles</span>
+  <main id="main-content" tabindex="-1">
+    <!-- HERO -->
+    <section id="hero">
+      <div class="hero-stage-bg" aria-hidden="true"></div>
+      <div class="hero-container">
+        <div class="hero-left">
+          <p class="hero-kicker">AI Engineer &amp; Researcher · Dhaka, Bangladesh</p>
+          <h1 class="hero-title">
+            <span class="title-line">Md. Mehedi Hasan</span>
+            <span class="title-line"><span class="accent-line">Shuvo</span></span>
+          </h1>
+          <p class="hero-tagline">
+            Building LLM agents, grounded RAG pipelines, and real-time computer vision systems.
+          </p>
+          <p class="hero-bio">
+            Computer Science &amp; Engineering graduate (AIUB, 2026) and <strong>IT Intern at Sonali Life Insurance
+              PLC</strong>. I work across multi-agent orchestration with <strong>LangGraph</strong> and
+            <strong>n8n</strong>, retrieval systems on <strong>pgvector</strong>, and <strong>YOLO</strong> detection
+            services built in <strong>FastAPI</strong>.
+          </p>
+
+          <dl class="hero-proof-strip" aria-label="Key milestones">
+            <div class="hero-proof-item">
+              <dt>Publications</dt>
+              <dd><strong>9</strong> Papers (7 IEEE · 2 ECCT)</dd>
             </div>
-
-            <!-- Overlaid Specialty Badge -->
-            <div class="dossier-specialty-badge">
-              <i class="fas fa-robot"></i>
-              <span>AI Agents &bull; Chatbots &bull; n8n &bull; Vision</span>
+            <div class="hero-proof-item">
+              <dt>Engineering</dt>
+              <dd><strong>21</strong> Shipped Repositories &amp; Apps</dd>
             </div>
+            <div class="hero-proof-item">
+              <dt>Peer Review</dt>
+              <dd><strong>IEEE</strong> 3ICT 2025 · FET 2026</dd>
+            </div>
+          </dl>
 
-            <div class="dossier-scrim"></div>
+          <div class="hero-bottom-row">
+            <div class="hero-actions">
+              <a href="#projects" class="cta-primary">
+                <span>Browse 21 Projects</span>
+              </a>
+              <a href="#blog" class="cta-secondary">
+                <span>Read Blog Notes</span>
+              </a>
+              <a href="#research" class="cta-secondary">
+                <span>IEEE Papers</span>
+              </a>
+            </div>
+            <div class="hero-socials">
+              <a href="https://github.com/MH-SHUVO20" target="_blank" rel="noopener noreferrer" title="GitHub"
+                aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a>
+              <a href="https://linkedin.com/in/mh-shuvo-aiub/" target="_blank" rel="noopener noreferrer"
+                title="LinkedIn" aria-label="LinkedIn profile"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+              <a href="mailto:mdmehedihasanshuvo994@gmail.com" title="Email"
+                aria-label="Send email to Md. Mehedi Hasan Shuvo"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+              <a href="https://scholar.google.com/citations?user=yZ4wglYAAAAJ&amp;hl=en" target="_blank"
+                rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar profile"><i
+                  class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+            </div>
           </div>
+        </div>
 
-          <!-- Compact Telemetry Strip -->
-          <div class="dossier-telemetry">
-            <div class="dossier-stat">
-              <span class="dossier-stat-val" data-count="9">9</span>
-              <span class="dossier-stat-lbl">Papers (CORE/IEEE)</span>
+        <div class="hero-right" id="heroRight">
+          <div class="dossier-card">
+            <div class="dossier-photo-wrap">
+              <img src="assets/img/mehedi.jpg" alt="Md. Mehedi Hasan Shuvo, AI Engineer and Researcher"
+                class="dossier-img" width="360" height="414" loading="eager" fetchpriority="high" decoding="async">
+              <div class="dossier-placeholder" aria-hidden="true"><span>MH</span></div>
             </div>
-            <div class="dossier-telemetry-sep"></div>
-            <div class="dossier-stat">
-              <span class="dossier-stat-val">IEEE</span>
-              <span class="dossier-stat-lbl">Conf. Reviewer</span>
-            </div>
-          </div>
 
-          <!-- Current Role & Live Local Time -->
-          <div class="dossier-footer">
-            <div class="dossier-role">
-              <i class="fas fa-briefcase"></i>
-              <div class="dossier-role-text">
-                <strong>IT Intern</strong> &bull; <span>Sonali Life Insurance PLC</span>
+            <div class="dossier-telemetry">
+              <div class="dossier-stat">
+                <span class="dossier-stat-val" data-count="9">9</span>
+                <span class="dossier-stat-lbl">IEEE &amp; ECCT Papers</span>
+              </div>
+              <div class="dossier-telemetry-sep" aria-hidden="true"></div>
+              <div class="dossier-stat">
+                <span class="dossier-stat-val" data-count="21">21</span>
+                <span class="dossier-stat-lbl">Shipped Systems</span>
               </div>
             </div>
-            <div class="dossier-time">
-              <i class="fas fa-clock"></i>
-              <span id="heroLocalTime">--:-- --</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="hero-scroll-hint">
-      <span>Scroll to explore</span>
-      <div class="scroll-arrow"><i class="fas fa-chevron-down"></i></div>
-    </div>
-  </section>
-
-  <!-- SOCIAL PROOF STATS STRIP -->
-  <div class="stats-strip" data-aos="fade-up">
-    <div class="stats-strip-inner">
-      <div class="sstat">
-        <span class="sstat-num">7</span>
-        <span class="sstat-label">Online Papers (IEEE)</span>
-      </div>
-      <div class="sstat-divider"></div>
-      <div class="sstat">
-        <span class="sstat-num">2</span>
-        <span class="sstat-label">Accepted Book Chapters</span>
-      </div>
-      <div class="sstat-divider"></div>
-      <div class="sstat">
-        <span class="sstat-num">9</span>
-        <span class="sstat-label">Total Publications</span>
-      </div>
-      <div class="sstat-divider"></div>
-      <div class="sstat">
-        <span class="sstat-num">20+</span>
-        <span class="sstat-label">Projects Built</span>
-      </div>
-      <div class="sstat-divider"></div>
-      <div class="sstat">
-        <span class="sstat-num">11</span>
-        <span class="sstat-label">Certifications</span>
-      </div>
-      <div class="sstat-divider"></div>
-      <div class="sstat">
-        <span class="sstat-num">2</span>
-        <span class="sstat-label">IEEE Memberships</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">Who Am <span>I?</span></h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-text" data-aos="fade-right">
-          <p>I'm a <strong>final-year Computer Science undergraduate</strong> at AIUB (American International University-Bangladesh), specializing in <strong>LLM systems, Retrieval-Augmented Generation, Computer Vision, and applied deep learning</strong>. I am currently working as an <strong>IT Intern at Sonali Life Insurance PLC (Core IT Department)</strong> while actively exploring internship, graduate, and full-time AI engineering opportunities.</p>
-          <p>My work combines research depth with delivery: from YOLO-based vision systems and FastAPI services to multi-agent applications, n8n automations, and Supabase-backed RAG pipelines designed for real users and practical deployment.</p>
-          <p>Alongside hands-on product work, I have authored <strong>9 papers</strong> across CORE-ranked and international venues, including <strong>7 published online IEEE papers</strong> and <strong>two accepted first-author book chapters</strong> under consideration for a <strong>Taylor &amp; Francis book</strong>, and I serve as an <strong>IEEE conference reviewer</strong> in deep learning, intelligent systems, and applied AI.</p>
-          <div class="about-quote">
-            <i class="fas fa-quote-left"></i>
-            <blockquote>"Building intelligent systems that bridge research innovation with real-world engineering - and ready to bring that drive to the right team."</blockquote>
-          </div>
-        </div>
-        <div class="about-bento" data-aos="fade-left">
-          <!-- 1. Heroic Card: Research & IEEE Standing (Span 2) -->
-          <div class="bento-card bento-heroic">
-            <div class="bento-badge"><i class="fas fa-microscope"></i> Research &amp; Academic Standing</div>
-            <h3>Applied AI Research &amp; Publications</h3>
-            <p>Author of 9 papers across CORE/IEEE venues, including 7 published online IEEE papers and accepted first-author work under Taylor &amp; Francis book consideration. Active Reviewer for IEEE 3ICT 2025 and FET'26.</p>
-            <div class="bento-stat-row">
-              <span class="bento-stat-pill"><strong>7</strong> Online Papers (IEEE)</span>
-              <span class="bento-stat-pill"><strong>2</strong> Accepted Book Chapters</span>
-              <span class="bento-stat-pill"><strong>IEEE</strong> Reviewer (3ICT '25 &middot; FET'26)</span>
-              <span class="bento-stat-pill"><strong>Taylor &amp; Francis</strong> Book Chapter</span>
-            </div>
-            <div class="bento-tags bento-research-tags">
-              <span class="bento-tag">Computer Vision</span>
-              <span class="bento-tag">Deep Learning</span>
-              <span class="bento-tag">Machine Learning</span>
-              <span class="bento-tag">LLMs</span>
-              <span class="bento-tag">Real-Time AI Systems</span>
-              <span class="bento-tag">NLP</span>
-            </div>
-          </div>
-
-          <!-- 2. Medium Card: Current Role & Education (Col 1) -->
-          <div class="bento-card">
-            <div class="bento-badge"><i class="fas fa-briefcase"></i> Experience &amp; Education</div>
-            <h4>IT Intern</h4>
-            <p class="bento-sub">Sonali Life Insurance PLC &bull; AIUB B.Sc. CSE (IS Major, 2026)</p>
-            <p class="bento-desc">Building and maintaining AI/ML pipelines, RAG systems, and FastAPI backend services within the Core IT Department.</p>
-          </div>
-
-          <!-- 3. Medium Card: Core Stack (Col 2) -->
-          <div class="bento-card">
-            <div class="bento-badge"><i class="fas fa-layer-group"></i> Technical Arsenal</div>
-            <h4>AI Agents, n8n &amp; Vision</h4>
-            <p class="bento-desc">Autonomous multi-agent workflows, LangGraph orchestration, production chatbots, and YOLO computer vision.</p>
-            <div class="bento-tags">
-              <span class="bento-tag">n8n Automation</span>
-              <span class="bento-tag">LangChain &amp; LangGraph</span>
-              <span class="bento-tag">AI Chatbots</span>
-              <span class="bento-tag">Multi-Agent Systems</span>
-              <span class="bento-tag">YOLOv11 / 12</span>
-              <span class="bento-tag">FastAPI</span>
-              <span class="bento-tag">Supabase RAG</span>
-            </div>
-          </div>
-
-          <!-- 4. Wide Card: Recruiting Signals & Mentorship (Span 2) -->
-          <div class="bento-card bento-span-2">
-            <div class="bento-split-row">
-              <div class="bento-split-item">
-                <div class="bento-badge"><i class="fas fa-bullseye"></i> Open to Opportunities</div>
-                <strong>AI Engineer &middot; LLM Engineer &middot; Computer Vision Engineer</strong>
-                <span class="bento-opp-desc">Available for Internships, Graduate Roles, Full-Time AI Engineering &amp; Research Collaborations</span>
+            <div class="dossier-footer">
+              <div class="dossier-role">
+                <i class="fas fa-briefcase" aria-hidden="true"></i>
+                <div class="dossier-role-text">
+                  <strong>IT Intern</strong> · <span>Sonali Life Insurance PLC</span>
+                </div>
               </div>
-              <div class="bento-divider"></div>
-              <div class="bento-split-item">
-                <div class="bento-badge"><i class="fas fa-compass"></i> Mentorship &amp; Location</div>
-                <strong>6+ Yrs STEM Tutoring &middot; Dhaka, Bangladesh</strong>
-                <span>Physics, Chemistry, Math, CS mentor &middot; O Level &amp; HSC &middot; English Medium</span>
+              <div class="dossier-loc">
+                <span>Dhaka, BD</span>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- VIDEO CV -->
-  <section id="video-cv" class="dark-section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">Video <span>Introduction</span></h2>
-        <p class="section-desc">Get to know me, my research journey, and what drives my work in AI</p>
-      </div>
-      <div class="video-cv-frame" data-aos="fade-up">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/7HPndjpxDjY"
-          title="Md. Mehedi Hasan Shuvo — Video Introduction"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          loading="lazy"
-          allowfullscreen></iframe>
-      </div>
-    </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section id="skills" class="dark-section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">Technical <span>Arsenal</span></h2>
-      </div>
-
-      <!-- Skill filter tabs -->
-      <div class="skill-tabs" data-aos="fade-up" data-aos-delay="100">
-        <button class="skill-tab active" data-filter="all">All</button>
-        <button class="skill-tab" data-filter="ai">AI/ML</button>
-        <button class="skill-tab" data-filter="eng">Engineering</button>
-        <button class="skill-tab" data-filter="lang">Languages</button>
-        <button class="skill-tab" data-filter="tools">Tools</button>
-      </div>
-
-      <div class="skills-grid" id="skillsGrid">
-        <!-- Static fallback for SEO; cleared and replaced by renderSkills() -->
-        <div class="skill-card seo-static" data-cat="ai"><div class="sc-icon">🧠</div><div class="sc-cat">Deep Learning &amp; CV</div><div class="sc-title">Computer Vision</div><div class="sc-tags"><span class="sc-tag">YOLO Models</span><span class="sc-tag">CNN</span><span class="sc-tag">Transformers</span><span class="sc-tag">Object Detection</span><span class="sc-tag">Image Classification</span><span class="sc-tag">Transfer Learning</span><span class="sc-tag">Model Optimization</span></div></div>
-        <div class="skill-card seo-static" data-cat="ai"><div class="sc-icon">🕹️</div><div class="sc-cat">Neural Networks</div><div class="sc-title">Deep Neural Networks</div><div class="sc-tags"><span class="sc-tag">CNN</span><span class="sc-tag">RNN</span><span class="sc-tag">LSTM</span><span class="sc-tag">Transformer Architecture</span><span class="sc-tag">Vision Transformer (ViT)</span><span class="sc-tag">GAN</span><span class="sc-tag">Attention Mechanisms</span><span class="sc-tag">ResNet</span></div></div>
-        <div class="skill-card seo-static" data-cat="ai"><div class="sc-icon">💬</div><div class="sc-cat">NLP &amp; Text AI</div><div class="sc-title">Natural Language Processing</div><div class="sc-tags"><span class="sc-tag">BERT &amp; Transformer Fine-tuning</span><span class="sc-tag">Sentiment Analysis</span><span class="sc-tag">NER</span><span class="sc-tag">RAG</span><span class="sc-tag">Semantic Search</span><span class="sc-tag">Text Summarization</span><span class="sc-tag">Multilingual NLP</span></div></div>
-        <div class="skill-card seo-static" data-cat="ai"><div class="sc-icon">🤖</div><div class="sc-cat">LLMs &amp; Agents</div><div class="sc-title">LLM &amp; Agent Systems</div><div class="sc-tags"><span class="sc-tag">LangChain</span><span class="sc-tag">LangGraph</span><span class="sc-tag">Prompt Engineering</span><span class="sc-tag">OpenAI API</span><span class="sc-tag">Ollama</span><span class="sc-tag">Multi-Agent Systems</span><span class="sc-tag">ReAct Agents</span></div></div>
-        <div class="skill-card seo-static" data-cat="ai"><div class="sc-icon">📊</div><div class="sc-cat">Machine Learning</div><div class="sc-title">Classical ML</div><div class="sc-tags"><span class="sc-tag">XGBoost / LightGBM</span><span class="sc-tag">SVM</span><span class="sc-tag">Bayesian Optimization</span><span class="sc-tag">PCA / t-SNE / UMAP</span><span class="sc-tag">Time Series Forecasting</span><span class="sc-tag">AutoML Pipelines</span></div></div>
-        <div class="skill-card seo-static" data-cat="ai"><div class="sc-icon">⚡</div><div class="sc-cat">Frameworks</div><div class="sc-title">ML Libraries</div><div class="sc-tags"><span class="sc-tag">PyTorch</span><span class="sc-tag">TensorFlow</span><span class="sc-tag">Keras</span><span class="sc-tag">HuggingFace Transformers</span><span class="sc-tag">OpenCV</span><span class="sc-tag">Scikit-learn</span><span class="sc-tag">Pandas</span><span class="sc-tag">NumPy</span></div></div>
-        <div class="skill-card seo-static" data-cat="eng"><div class="sc-icon">🌐</div><div class="sc-cat">Web &amp; Backend</div><div class="sc-title">Engineering</div><div class="sc-tags"><span class="sc-tag">FastAPI</span><span class="sc-tag">Docker</span><span class="sc-tag">Redis</span><span class="sc-tag">REST APIs</span><span class="sc-tag">PHP</span><span class="sc-tag">MVC Architecture</span></div></div>
-        <div class="skill-card seo-static" data-cat="eng"><div class="sc-icon">🗄️</div><div class="sc-cat">Databases</div><div class="sc-title">Data &amp; Storage</div><div class="sc-tags"><span class="sc-tag">MySQL</span><span class="sc-tag">Oracle</span><span class="sc-tag">SQLite</span><span class="sc-tag">3NF Normalization</span><span class="sc-tag">SQL Injection Prevention</span></div></div>
-        <div class="skill-card seo-static" data-cat="lang"><div class="sc-icon">💻</div><div class="sc-cat">Programming</div><div class="sc-title">Languages</div><div class="sc-tags"><span class="sc-tag">Python (Primary)</span><span class="sc-tag">C#</span><span class="sc-tag">Java</span><span class="sc-tag">R</span><span class="sc-tag">C++</span><span class="sc-tag">JavaScript</span><span class="sc-tag">LaTeX</span></div></div>
-        <div class="skill-card seo-static" data-cat="tools"><div class="sc-icon">🛠️</div><div class="sc-cat">Dev Tools</div><div class="sc-title">Tools &amp; Platforms</div><div class="sc-tags"><span class="sc-tag">Jupyter Notebook</span><span class="sc-tag">Google Colab</span><span class="sc-tag">Git</span><span class="sc-tag">GitHub</span><span class="sc-tag">Docker</span><span class="sc-tag">Kaggle</span><span class="sc-tag">VS Code</span></div></div>
-        <div class="skill-card seo-static" data-cat="tools"><div class="sc-icon">🔬</div><div class="sc-cat">Research Practices</div><div class="sc-title">Research Skills</div><div class="sc-tags"><span class="sc-tag">Experimental Design</span><span class="sc-tag">Model Benchmarking</span><span class="sc-tag">IEEE Paper Writing</span><span class="sc-tag">mAP/F1 Evaluation</span><span class="sc-tag">Reproducibility</span></div></div>
-        <div class="skill-card seo-static" data-cat="tools"><div class="sc-icon">🏫</div><div class="sc-cat">Teaching &amp; Mentorship</div><div class="sc-title">Tutoring &amp; Education</div><div class="sc-tags"><span class="sc-tag">6+ Years Teaching</span><span class="sc-tag">English Medium 4+ Years</span><span class="sc-tag">O Level &amp; A Level</span><span class="sc-tag">Physics · Chemistry · Math · CS</span><span class="sc-tag">500+ Students Coached</span></div></div>
-      </div>
-
-      <!-- Skill proficiency bars — removed per audit (subjective percentages hurt credibility) -->
-    </div>
-  </section>
-
-  <!-- COURSEWORK -->
-  <section id="coursework">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">Relevant <span>Coursework</span></h2>
-        <p class="section-desc">Academic foundations that power real-world AI engineering — 32 courses across 4 domains</p>
-      </div>
-
-      <!-- Terminal window -->
-      <div class="cw-terminal" data-aos="fade-up" data-aos-delay="100">
-
-        <!-- Chrome bar -->
-        <div class="cw-terminal-bar">
-          <span class="cw-dot cw-dot-red"></span>
-          <span class="cw-dot cw-dot-yellow"></span>
-          <span class="cw-dot cw-dot-green"></span>
-          <span class="cw-terminal-path">ls ~/education/coursework/ <span class="cw-cursor">█</span></span>
-          <span class="cw-terminal-meta">32 courses &nbsp;·&nbsp; 4 domains</span>
+    <!-- ABOUT & NOW -->
+    <section id="about" class="surface-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">About <span>&amp; Now</span></h2>
         </div>
-
-        <!-- Category grid -->
-        <div class="cw-grid">
-
-          <!-- AI / ML / Data -->
-          <div class="cw-category cw-cat--ai" data-aos="fade-up" data-aos-delay="150">
-            <div class="cw-cat-header">
-              <span class="cw-cat-accent"></span>
-              <span class="cw-cat-label">AI&nbsp;/&nbsp;ML&nbsp;/&nbsp;Data</span>
-              <span class="cw-cat-count">7 courses</span>
+        <div class="about-grid">
+          <div class="about-left-col">
+            <div class="about-text">
+              <p>I am a <strong>B.Sc. Computer Science &amp; Engineering graduate</strong> from AIUB (American
+                International University-Bangladesh, 2026), working across <strong>LLM applications, Retrieval-Augmented
+                  Generation, Computer Vision, and applied deep learning</strong>. I am an <strong>IT Intern at Sonali
+                  Life Insurance PLC (Core IT Department)</strong> and open to full-time AI engineering and research
+                roles.</p>
+              <p>Previously, as an AI Automation Intern at Infinoz.com, I built multi-tenant RAG pipelines with Supabase
+                and pgvector alongside multi-domain n8n workflows. Outside client automation, I have authored <strong>9
+                  research papers</strong> including <strong>7 published IEEE conference papers</strong> and serve as an
+                <strong>IEEE peer reviewer</strong>.
+              </p>
             </div>
-            <div class="cw-pills">
-              <span class="cw-pill">Artificial Intelligence &amp; Expert Systems</span>
-              <span class="cw-pill">Machine Learning</span>
-              <span class="cw-pill">Introduction to Data Science</span>
-              <span class="cw-pill">Data Warehousing &amp; Data Mining</span>
-              <span class="cw-pill">Computational Statistics &amp; Probability</span>
-              <span class="cw-pill">Computer Vision &amp; Pattern Recognition</span>
-              <span class="cw-pill">Natural Language Processing</span>
-            </div>
+
+            <aside class="about-now-card" aria-label="Current focus">
+              <div class="now-header">
+                <h3 class="now-title">What I am focused on now</h3>
+                <span class="now-updated" id="nowUpdatedDate">Updated Nov 2026</span>
+              </div>
+              <ul class="now-list" id="nowFocusList">
+                <li>Building internal AI/ML and FastAPI workflows in the Core IT Department at Sonali Life Insurance PLC.</li>
+                <li>Refining two accepted first-author ECCT 2026 papers under consideration for Taylor &amp; Francis book chapters.</li>
+                <li>Publishing architecture notes on NirovaAI, Vision APIs, and agent guardrails on this site.</li>
+              </ul>
+            </aside>
           </div>
 
-          <!-- Core Computer Science -->
-          <div class="cw-category cw-cat--cs" data-aos="fade-up" data-aos-delay="200">
-            <div class="cw-cat-header">
-              <span class="cw-cat-accent"></span>
-              <span class="cw-cat-label">Core Computer Science</span>
-              <span class="cw-cat-count">13 courses</span>
-            </div>
-            <div class="cw-pills">
-              <span class="cw-pill">Algorithms</span>
-              <span class="cw-pill">Data Structures</span>
-              <span class="cw-pill">Object Oriented Programming (Java)</span>
-              <span class="cw-pill">Object Oriented Analysis &amp; Design</span>
-              <span class="cw-pill">Theory of Computation</span>
-              <span class="cw-pill">Compiler Design</span>
-              <span class="cw-pill">Computer Networks</span>
-              <span class="cw-pill">Computer Graphics</span>
-              <span class="cw-pill">Software Engineering</span>
-              <span class="cw-pill">Introduction to Database</span>
-              <span class="cw-pill">Microprocessor &amp; Embedded Systems</span>
-              <span class="cw-pill">Computer Organization &amp; Architecture</span>
-              <span class="cw-pill">Digital Logic &amp; Circuits</span>
-            </div>
-          </div>
-
-          <!-- Mathematics & Research -->
-          <div class="cw-category cw-cat--math" data-aos="fade-up" data-aos-delay="250">
-            <div class="cw-cat-header">
-              <span class="cw-cat-accent"></span>
-              <span class="cw-cat-label">Mathematics &amp; Research</span>
-              <span class="cw-cat-count">7 courses</span>
-            </div>
-            <div class="cw-pills">
-              <span class="cw-pill">Discrete Mathematics</span>
-              <span class="cw-pill">Numerical Methods for Science &amp; Engineering</span>
-              <span class="cw-pill">Matrices, Vectors &amp; Fourier Analysis</span>
-              <span class="cw-pill">Complex Variable, Laplace &amp; Z-Transform</span>
-              <span class="cw-pill">Research Methodology</span>
-              <span class="cw-pill">Integral Calculus &amp; ODE</span>
-              <span class="cw-pill">Differential Calculus &amp; Coordinate Geometry</span>
-            </div>
-          </div>
-
-          <!-- Science & Others -->
-          <div class="cw-category cw-cat--sci" data-aos="fade-up" data-aos-delay="300">
-            <div class="cw-cat-header">
-              <span class="cw-cat-accent"></span>
-              <span class="cw-cat-label">Science &amp; Others</span>
-              <span class="cw-cat-count">5 courses</span>
-            </div>
-            <div class="cw-pills">
-              <span class="cw-pill">Physics 1 &amp; 2</span>
-              <span class="cw-pill">Electronic Devices</span>
-              <span class="cw-pill">Introduction to Electrical Circuits</span>
-              <span class="cw-pill">Engineering Ethics</span>
-              <span class="cw-pill">Principles of Economics</span>
-            </div>
-          </div>
-
-        </div><!-- /.cw-grid -->
-      </div><!-- /.cw-terminal -->
-    </div>
-  </section>
-
-  <!-- RESEARCH / PUBLICATIONS -->
-  <section id="research">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">Research &amp; <span>Publications</span></h2>
-        <p class="section-desc">Published and accepted research in Computer Vision, Deep Learning, Explainable AI, and Applied AI</p>
-      </div>
-
-      <!-- Academic Profiles -->
-      <div class="acad-profiles" data-aos="fade-up" data-aos-delay="80">
-        <h3 class="acad-profiles-heading">Find Me <span>On</span></h3>
-        <div class="acad-grid">
-
-          <a class="acad-card" href="https://www.researchgate.net/profile/Mehedi-Hasan-Shuvo-5" target="_blank" rel="noopener noreferrer">
-            <div class="acad-icon acad-icon--rg">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zm-7.07 4.432c1.973 0 3.395.995 3.395 2.913 0 1.426-.755 2.399-1.895 2.83l2.303 3.702h-1.973l-2.034-3.373h-.876v3.373H9.674V4.432zm-.003 1.48H10.43v3.12h2.06c1.007 0 1.61-.545 1.61-1.57 0-1.013-.618-1.55-1.587-1.55zm5.458 5.283c1.55 0 2.674 1.051 2.674 2.634v.057h-4.032c.072.904.663 1.469 1.499 1.469.62 0 1.079-.257 1.365-.77h1.083c-.343 1.04-1.264 1.737-2.462 1.737-1.555 0-2.674-1.08-2.674-2.564 0-1.483 1.12-2.563 2.547-2.563zm-.014 1.007c-.72 0-1.25.45-1.39 1.152h2.78c-.143-.71-.676-1.152-1.39-1.152z"/></svg>
-            </div>
-            <div class="acad-body">
-              <span class="acad-name">ResearchGate</span>
-              <span class="acad-cta">View Profile <span aria-hidden="true">&rarr;</span></span>
-            </div>
-          </a>
-
-          <a class="acad-card" href="https://ieeexplore.ieee.org/author/621212562613368" target="_blank" rel="noopener noreferrer">
-            <div class="acad-icon acad-icon--ieee">
-              <i class="fas fa-microchip" aria-hidden="true"></i>
-            </div>
-            <div class="acad-body">
-              <span class="acad-name">IEEE Xplore</span>
-              <span class="acad-cta">Author Page <span aria-hidden="true">&rarr;</span></span>
-            </div>
-          </a>
-
-          <a class="acad-card" href="https://scholar.google.com/citations?user=yZ4wglYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
-            <div class="acad-icon acad-icon--gs">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
-            </div>
-            <div class="acad-body">
-              <span class="acad-name">Google Scholar</span>
-              <span class="acad-cta">View Profile <span aria-hidden="true">&rarr;</span></span>
-            </div>
-          </a>
-
-          <a class="acad-card" href="https://orcid.org/0009-0002-9979-106X" target="_blank" rel="noopener noreferrer">
-            <div class="acad-icon acad-icon--orcid">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.516.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.881-1.303 3.881-3.722 0-2.184-1.522-3.722-3.881-3.722h-2.297z"/></svg>
-            </div>
-            <div class="acad-body">
-              <span class="acad-name">ORCID</span>
-              <span class="acad-cta">View Profile <span aria-hidden="true">&rarr;</span></span>
-            </div>
-          </a>
-
+          <aside class="about-summary" aria-label="Profile highlights">
+            <dl class="summary-list">
+              <div class="summary-row">
+                <dt>Current Role</dt>
+                <dd><strong>IT Intern, Sonali Life Insurance PLC</strong> (Core IT Department, Jun 2026–Present)</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Education</dt>
+                <dd><strong>B.Sc. CSE, AIUB (2022–2026)</strong> · Information Systems Major · CGPA 3.76 / 4.00</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Research &amp; Review</dt>
+                <dd>7 published IEEE papers (AICCSA, ECCE, RAAICON, ICCIT, FET), 2 accepted ECCT papers, reviewer for IEEE 3ICT 2025 &amp; FET 2026</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Core Stack</dt>
+                <dd>Python, PyTorch, LangChain, LangGraph, n8n, Supabase/pgvector, YOLOv11/v12, FastAPI, Docker</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Teaching</dt>
+                <dd>6+ years tutoring Physics, Chemistry, Math, and CS (O/A Level, SSC/HSC); 5-star rated on CareTutors</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Target Roles</dt>
+                <dd>AI Engineer, LLM/RAG Engineer, Computer Vision Engineer, Applied ML Researcher</dd>
+              </div>
+            </dl>
+          </aside>
         </div>
       </div>
+    </section>
 
-      <!-- Interactive Research Search Bar -->
-      <div class="research-search-wrap" data-aos="fade-up">
-        <div class="research-search-bar">
-          <i class="fas fa-search"></i>
-          <input type="text" id="researchSearchInput" placeholder="Filter research by keyword, conference, or model (e.g. YOLO, IEEE, Hand Detection)..." aria-label="Search research papers">
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Selected <span>Projects</span></h2>
+          <p class="section-desc">21 projects across healthcare AI, multi-agent systems, computer vision APIs, and
+            applied machine learning.</p>
         </div>
-      </div>
 
-      <div class="research-list" id="researchList"></div>
-
-      <div class="coming-soon-section" data-aos="fade-up" data-aos-delay="100">
-        <h3 class="coming-soon-heading">Accepted <span>&amp;</span> Upcoming</h3>
-        <div class="research-list" id="upcomingResearchList"></div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="dark-section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">Selected <span>Projects</span></h2>
-        <p class="section-desc">A focused selection of systems that show how I turn research ideas into usable AI products, tools, and experiments.</p>
-      </div>
-
-      <!-- Interactive Project Search & Category Filters -->
-      <div class="projects-ctrl-row" data-aos="fade-up">
-        <div class="project-search-box">
-          <i class="fas fa-magnifying-glass"></i>
-          <input type="text" id="projectSearchInput" placeholder="Search projects by keyword, tech stack (e.g. PyTorch, YOLO, LangChain, React)..." aria-label="Search projects">
-          <button type="button" class="clear-search-btn" id="clearProjectSearch" aria-label="Clear search"><i class="fas fa-times"></i></button>
+        <div class="projects-ctrl-row">
+          <div class="project-search-box">
+            <label for="projectSearchInput" class="sr-only">Search projects</label>
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" id="projectSearchInput"
+              placeholder="Search projects by keyword or tech stack (e.g. PyTorch, YOLO, LangChain, React)...">
+            <button type="button" class="clear-search-btn" id="clearProjectSearch" aria-label="Clear project search"><i
+                class="fas fa-times" aria-hidden="true"></i></button>
+          </div>
+          <div class="project-result-count" id="projectResultCount" aria-live="polite">21 of 21 projects</div>
         </div>
-        <div class="project-result-count" id="projectResultCount">All 20+ projects</div>
-      </div>
 
-      <div class="project-filters" data-aos="fade-up">
-        <button type="button" class="proj-filter active" data-cat="all" aria-pressed="true">All</button>
-        <button type="button" class="proj-filter" data-cat="cv" aria-pressed="false">Computer Vision</button>
-        <button type="button" class="proj-filter" data-cat="llm" aria-pressed="false">LLM / NLP</button>
-        <button type="button" class="proj-filter" data-cat="web" aria-pressed="false">Web / Systems</button>
-        <button type="button" class="proj-filter" data-cat="ml" aria-pressed="false">Machine Learning</button>
-      </div>
+        <div class="project-filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="proj-filter active" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="proj-filter" data-cat="cv" aria-pressed="false">Computer Vision</button>
+          <button type="button" class="proj-filter" data-cat="llm" aria-pressed="false">LLM / NLP</button>
+          <button type="button" class="proj-filter" data-cat="web" aria-pressed="false">Web / Systems</button>
+          <button type="button" class="proj-filter" data-cat="ml" aria-pressed="false">Machine Learning</button>
+        </div>
 
-      <div class="projects-grid" id="projectsGrid">
-        <div class="projects-empty-state hidden" id="projectsEmptyState">
-          <i class="fas fa-robot"></i>
+        <div class="projects-empty-state hidden" id="projectsEmptyState" role="status" aria-live="polite">
+          <i class="fas fa-folder-open" aria-hidden="true"></i>
           <h3>No matching projects found</h3>
-          <p>Try searching for a different keyword or switch to the "All" category filter.</p>
+          <p>No project matches your current search or category selection.</p>
+          <button type="button" class="btn-reset-filter" id="resetProjectsFilterBtn">Show all 21 projects</button>
         </div>
-        <!-- Static fallback for SEO; cleared and replaced by renderProjects() -->
-        <!-- NIROVAAI FEATURED PROJECT -->
-        <article class="project-card seo-static project-nirovaai" data-cat="ml ai llm web" style="border: 2px solid #2dd4bf; background: #151e2b; box-shadow: 0 4px 32px rgba(45, 212, 191, 0.2);">
-          <div class="project-body">
-            <h3 style="font-size:1.5em;display:flex;align-items:center;gap:0.5em;">
-              <span>🩺</span> NirovaAI — নিরোভা 🇧🇩
-            </h3>
-            <p style="font-weight:600;">AI-powered Early Disease Detection Platform for Bangladesh</p>
-            <p>Empowering rural, underserved, and Bengali-speaking communities with accessible, AI-driven medical guidance and early disease risk detection.</p>
-            <div class="project-stack" style="margin-bottom:0.5em;"><span class="stack-tag">React</span><span class="stack-tag">FastAPI</span><span class="stack-tag">MongoDB</span><span class="stack-tag">Azure</span><span class="stack-tag">Docker</span><span class="stack-tag">LLM</span><span class="stack-tag">Gemini Vision</span></div>
-            <div style="margin-bottom:0.5em;">
-              <a href="https://nirovaai.app" target="_blank" rel="noopener noreferrer" class="cta-primary" style="margin-right:0.5em;">Live App</a>
-              <a href="https://github.com/MH-SHUVO20/Nirova-Ai" target="_blank" rel="noopener noreferrer" class="cta-secondary" style="margin-right:0.5em;">GitHub</a>
-              <a href="https://github.com/MH-SHUVO20/Nirova-Ai" target="_blank" rel="noopener noreferrer" class="cta-secondary">Docs</a>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card seo-static project-card--featured" data-cat="llm">
+            <div class="project-body">
+              <div class="project-kicker">Clinical triage, dengue risk, OCR, and bilingual health guidance</div>
+              <h3>NirovaAI</h3>
+              <p>Healthcare AI platform combining symptom triage, disease-risk screening, lab report OCR, skin image
+                analysis, and bilingual Bangla/English guidance.</p>
+              <div class="project-stack"><span class="stack-tag">React</span><span class="stack-tag">FastAPI</span><span
+                  class="stack-tag">MongoDB Atlas</span><span class="stack-tag">Azure</span><span
+                  class="stack-tag">Docker</span><span class="stack-tag">RAG</span></div>
             </div>
-            <ul style="margin:0 0 0.5em 1.2em;padding:0;font-size:1em;">
-              <li><b>41+ diseases</b> detected, real-time risk alerts, bilingual (Bangla/English)</li>
-              <li>Skin analysis, dengue risk, lab report OCR, Bangladesh-specific models</li>
-              <li>Grounded in Bangladesh & WHO medical knowledge (RAG)</li>
-              <li>JWT auth, health timeline, admin analytics, streaming LLM chat</li>
-              <li>Deployed on Azure Container Apps with CI/CD</li>
-            </ul>
-            <details style="margin-top:0.5em;">
-              <summary style="cursor:pointer;font-weight:600;">More about NirovaAI</summary>
-              <div style="padding:0.5em 0 0 0.5em;">
-                <b>Problem:</b> Bangladesh faces a doctor-patient ratio of 1:2,000, leaving millions without timely care. NirovaAI bridges this gap with accessible, AI-powered early disease risk detection and medical guidance.<br><br>
-                <b>Key Features:</b>
-                <ul>
-                  <li>Symptom checker, dengue detector, AI health chat (Bangla/English)</li>
-                  <li>Skin & lab analysis (Gemini Vision API)</li>
-                  <li>Health timeline, disease alerts, admin analytics</li>
-                  <li>Streaming LLM chat, RAG with Bangladesh/WHO sources</li>
-                </ul>
-                <b>Stack:</b> React, Vite, Tailwind, FastAPI, MongoDB, Redis, XGBoost, LLMs, Gemini, Docker, Azure, Bicep, GitHub Actions<br>
-                <b>Deployment:</b> Single Docker container (frontend+backend), Azure Container Apps, CI/CD via Docker Hub & GitHub Actions<br>
-                <b>Live:</b> <a href="https://nirovaai.app" target="_blank" rel="noopener noreferrer">nirovaai.app</a>
-                <br><b>License:</b> MIT<br>
-                <b>Author:</b> Md. Mehedi Hasan Shuvo
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH / PUBLICATIONS -->
+    <section id="research" class="surface-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Research &amp; <span>Publications</span></h2>
+          <p class="section-desc">Published IEEE papers and accepted manuscripts in Computer Vision, Deep Learning,
+            Explainable AI, and Applied AI.</p>
+        </div>
+
+        <div class="acad-profiles">
+          <h3 class="acad-profiles-heading">Academic <span>Profiles</span></h3>
+          <div class="acad-grid">
+            <a class="acad-card" href="https://www.researchgate.net/profile/Mehedi-Hasan-Shuvo-5" target="_blank"
+              rel="noopener noreferrer">
+              <div class="acad-icon acad-icon--rg" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M19.586 0H4.414A4.414 4.414 0 0 0 0 4.414v15.172A4.414 4.414 0 0 0 4.414 24h15.172A4.414 4.414 0 0 0 24 19.586V4.414A4.414 4.414 0 0 0 19.586 0zm-7.07 4.432c1.973 0 3.395.995 3.395 2.913 0 1.426-.755 2.399-1.895 2.83l2.303 3.702h-1.973l-2.034-3.373h-.876v3.373H9.674V4.432zm-.003 1.48H10.43v3.12h2.06c1.007 0 1.61-.545 1.61-1.57 0-1.013-.618-1.55-1.587-1.55zm5.458 5.283c1.55 0 2.674 1.051 2.674 2.634v.057h-4.032c.072.904.663 1.469 1.499 1.469.62 0 1.079-.257 1.365-.77h1.083c-.343 1.04-1.264 1.737-2.462 1.737-1.555 0-2.674-1.08-2.674-2.564 0-1.483 1.12-2.563 2.547-2.563zm-.014 1.007c-.72 0-1.25.45-1.39 1.152h2.78c-.143-.71-.676-1.152-1.39-1.152z" />
+                </svg>
               </div>
-            </details>
-            <div style="margin-top:0.5em;font-size:0.95em;color:#f59e0b;">
-              <b>Disclaimer:</b> NirovaAI is for informational support only. Not a substitute for professional medical diagnosis or emergency care.
-            </div>
-          </div>
-        </article>
-        <article class="project-card seo-static" data-cat="llm">
-          <div class="project-body">
-            <h3>🤖 Multi-Tool AI Agent (Bangladesh Data)</h3>
-            <p>LangChain &amp; LangGraph-based AI agent integrating multiple SQLite databases and web search APIs. Features dynamic SQL tool-calling, memory management, and structured prompt pipelines tailored for Bangladesh-specific data.</p>
-            <div class="project-stack"><span class="stack-tag">LangChain</span><span class="stack-tag">LangGraph</span><span class="stack-tag">SQLite</span><span class="stack-tag">Python</span><span class="stack-tag">OpenAI API</span></div>
-          </div>
-        </article>
-        <article class="project-card seo-static" data-cat="cv">
-          <div class="project-body">
-            <h3>⚡ Bangladeshi Taka Note Detection API</h3>
-            <p>Production-ready FastAPI microservice exposing a custom-trained YOLOv11 model for Bangladeshi taka note &amp; coin detection. Returns denomination labels, confidence scores, and bounding boxes. Docker Compose bundles API with Redis caching.</p>
-            <div class="project-stack"><span class="stack-tag">YOLOv11</span><span class="stack-tag">FastAPI</span><span class="stack-tag">Docker</span><span class="stack-tag">Redis</span><span class="stack-tag">Python</span><span class="stack-tag">PyTorch</span></div>
-          </div>
-        </article>
-        <article class="project-card seo-static" data-cat="llm">
-          <div class="project-body">
-            <h3>📄 LLM Article Analysis Pipeline</h3>
-            <p>Multi-stage automated AI workflow: Streamlit → FastAPI → n8n → LLM → Google Sheets → Gmail. Fully automated document analysis with structured output generation.</p>
-            <div class="project-stack"><span class="stack-tag">OpenAI API</span><span class="stack-tag">n8n</span><span class="stack-tag">FastAPI</span><span class="stack-tag">Streamlit</span><span class="stack-tag">Google Sheets API</span></div>
-          </div>
-        </article>
-        <article class="project-card seo-static" data-cat="llm">
-          <div class="project-body">
-            <h3>🧠 BERT Fine-Tuning for Question Answering</h3>
-            <p>Fine-tuned BERT (bert-base-uncased) on SQuAD v1.1 achieving 71.15% Exact Match and 80.97% F1. Full pipeline: tokenization, span prediction, evaluation with HuggingFace Transformers and PyTorch.</p>
-            <div class="project-stack"><span class="stack-tag">BERT</span><span class="stack-tag">HuggingFace</span><span class="stack-tag">PyTorch</span><span class="stack-tag">SQuAD v1.1</span><span class="stack-tag">Python</span></div>
-          </div>
-        </article>
-        <article class="project-card seo-static" data-cat="web">
-          <div class="project-body">
-            <h3>🌆 CityWatch — Urban Issue Reporting</h3>
-            <p>Full-stack MVC web app with multi-role auth (Citizen, Authority, Admin), AJAX operations, RBAC, secure session handling, and relational database design.</p>
-            <div class="project-stack"><span class="stack-tag">PHP</span><span class="stack-tag">MySQL</span><span class="stack-tag">JavaScript</span><span class="stack-tag">AJAX</span><span class="stack-tag">MVC</span></div>
-          </div>
-        </article>
-        <article class="project-card seo-static" data-cat="cv">
-          <div class="project-body">
-            <h3>🏥 Medical &amp; Disease Detection Systems</h3>
-            <p>ML/DL-based diagnostic tools for bone fracture detection (lumbar spine) and tomato leaf disease classification using enhanced YOLO frameworks. IEEE-published research.</p>
-            <div class="project-stack"><span class="stack-tag">YOLOv11</span><span class="stack-tag">YOLOv12</span><span class="stack-tag">PyTorch</span><span class="stack-tag">OpenCV</span><span class="stack-tag">CNN</span></div>
-          </div>
-        </article>
-        <article class="project-card seo-static" data-cat="ml">
-          <div class="project-body">
-            <h3>🏠 Smart House Rent Forecasting</h3>
-            <p>Regression-based predictive system for rental price estimation using feature engineering and cross-validation techniques. Models: Linear Regression, Random Forest, XGBoost.</p>
-            <div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">Scikit-learn</span><span class="stack-tag">XGBoost</span><span class="stack-tag">Pandas</span><span class="stack-tag">NumPy</span></div>
-          </div>
-        </article>
-        <article class="project-card seo-static" data-cat="llm">
-          <div class="project-body">
-            <h3>🛂 Amar Passport AI Agent</h3>
-            <p>Autonomous 4-agent CrewAI system acting as a smart Bangladesh e-passport assistant. Delivers eligibility verification, exact 2026 fee calculation, personalized document checklist, and a full bilingual report in English &amp; Bangla.</p>
-            <div class="project-stack"><span class="stack-tag">CrewAI</span><span class="stack-tag">LangChain</span><span class="stack-tag">Groq</span><span class="stack-tag">Llama 4</span><span class="stack-tag">Python</span></div>
-          </div>
-        </article>
-        <article class="project-card seo-static" data-cat="cv">
-          <div class="project-body">
-            <h3>🇧🇩 Bangladeshi Taka Detection — YOLOv11</h3>
-            <p>End-to-end object detection fine-tuning YOLOv11n on 11 denominations of Bangladeshi currency. Achieves 97.16% mAP@0.50 on ~1,490 real-world annotated images via Roboflow.</p>
-            <div class="project-stack"><span class="stack-tag">YOLOv11</span><span class="stack-tag">Ultralytics</span><span class="stack-tag">PyTorch</span><span class="stack-tag">Roboflow</span><span class="stack-tag">Python</span></div>
-          </div>
-        </article>
-        <article class="project-card seo-static" data-cat="llm">
-          <div class="project-body">
-            <h3>🎬 Sentiment Analysis — IMDB Reviews</h3>
-            <p>Comparative study of 4 sentiment models on 50K IMDB reviews: TF-IDF + LogReg, Word2Vec, BERT Embeddings, and Fine-tuned BERT. Benchmarks accuracy, F1, and computational trade-offs.</p>
-            <div class="project-stack"><span class="stack-tag">BERT</span><span class="stack-tag">HuggingFace</span><span class="stack-tag">PyTorch</span><span class="stack-tag">Scikit-learn</span><span class="stack-tag">Python</span></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+              <div class="acad-body">
+                <span class="acad-name">ResearchGate</span>
+                <span class="acad-cta">Open Profile</span>
+              </div>
+            </a>
 
-  <!-- EDUCATION -->
-  <section id="education">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">Academic <span>Journey</span></h2>
-      </div>
-      <div class="edu-timeline" id="eduTimeline">
-        <!-- Static fallback for SEO; cleared and replaced by renderEducation() -->
-        <div class="edu-item seo-static">
-          <div class="edu-dot"></div>
-          <div class="edu-year">2022 — 2026 (Expected)</div>
-          <h3>B.Sc. in Computer Science &amp; Engineering</h3>
-          <div class="edu-institution" style="color:var(--accent);font-size:12px;margin-bottom:4px">Major: Information Systems</div>
-          <div class="edu-institution">American International University–Bangladesh (AIUB), Dhaka</div>
-          <div class="edu-gpa">CGPA: 3.76 / 4.00</div>
-          <p class="edu-desc">Pursuing undergraduate studies with a focus on AI, Machine Learning, Computer Vision, and Deep Learning. Active researcher and IEEE student member throughout the program.</p>
-          <div class="edu-courses"><span class="course-tag">Data Structures &amp; Algorithms</span><span class="course-tag">Machine Learning</span><span class="course-tag">NLP</span><span class="course-tag">Computer Vision</span><span class="course-tag">Software Engineering</span><span class="course-tag">Database Systems</span><span class="course-tag">Data Warehousing &amp; Mining</span><span class="course-tag">OOP</span><span class="course-tag">Operating Systems</span></div>
-        </div>
-        <div class="edu-item seo-static">
-          <div class="edu-dot"></div>
-          <div class="edu-year">2018 — 2020</div>
-          <h3>Higher Secondary Certificate (Science)</h3>
-          <div class="edu-institution">Govt. Keshab Chandra College, Jhenaidah</div>
-          <div class="edu-gpa">GPA: 5.00 / 5.00</div>
-          <p class="edu-desc">Achieved perfect GPA in the science stream, with strong foundation in Mathematics and Physics.</p>
-          <div class="edu-courses"><span class="course-tag">Higher Mathematics</span><span class="course-tag">Physics</span><span class="course-tag">Chemistry</span><span class="course-tag">Biology</span><span class="course-tag">ICT</span></div>
-        </div>
-        <div class="edu-item seo-static">
-          <div class="edu-dot"></div>
-          <div class="edu-year">2016 — 2018</div>
-          <h3>Secondary School Certificate (Science)</h3>
-          <div class="edu-institution">Garagonj High School</div>
-          <div class="edu-gpa">GPA: 4.67 / 5.00</div>
-          <p class="edu-desc">Completed secondary education in the science stream with a strong foundation in Mathematics, Physics, and Chemistry.</p>
-          <div class="edu-courses"><span class="course-tag">Mathematics</span><span class="course-tag">Physics</span><span class="course-tag">Chemistry</span><span class="course-tag">Biology</span><span class="course-tag">ICT</span><span class="course-tag">Higher Mathematics</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+            <a class="acad-card" href="https://ieeexplore.ieee.org/author/621212562613368" target="_blank"
+              rel="noopener noreferrer">
+              <div class="acad-icon acad-icon--ieee" aria-hidden="true">
+                <i class="fas fa-microchip" aria-hidden="true"></i>
+              </div>
+              <div class="acad-body">
+                <span class="acad-name">IEEE Xplore</span>
+                <span class="acad-cta">Author Page</span>
+              </div>
+            </a>
 
-  <section id="resume" class="dark-section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">My <span>Resume</span></h2>
-        <p class="section-desc">Preview my resume below, or open the PDF directly if your browser blocks inline PDF viewing.</p>
-      </div>
-      <div class="resume-pdf-container" data-aos="fade-up">
-        <div class="resume-pdf-notice" id="resumePdfNotice">
-          <i class="fas fa-circle-info"></i>
-          <span>If the preview does not appear, use <a href="assets/resume/Md_Mehedi_Hasan_Shuvo_AI_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" id="resumeNoticeLink">Open in New Tab</a> or download the PDF below.</span>
+            <a class="acad-card" href="https://scholar.google.com/citations?user=yZ4wglYAAAAJ&amp;hl=en" target="_blank"
+              rel="noopener noreferrer">
+              <div class="acad-icon acad-icon--gs" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z" />
+                </svg>
+              </div>
+              <div class="acad-body">
+                <span class="acad-name">Google Scholar</span>
+                <span class="acad-cta">Open Profile</span>
+              </div>
+            </a>
+
+            <a class="acad-card" href="https://orcid.org/0009-0002-9979-106X" target="_blank" rel="noopener noreferrer">
+              <div class="acad-icon acad-icon--orcid" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.516.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.881-1.303 3.881-3.722 0-2.184-1.522-3.722-3.881-3.722h-2.297z" />
+                </svg>
+              </div>
+              <div class="acad-body">
+                <span class="acad-name">ORCID</span>
+                <span class="acad-cta">Open Record</span>
+              </div>
+            </a>
+          </div>
         </div>
-        <div class="resume-pdf-embed" aria-live="polite"></div>
-        <div class="resume-actions-bar" data-aos="fade-up" data-aos-delay="150">
-          <a href="assets/resume/Md_Mehedi_Hasan_Shuvo_AI_Engineer_Resume.pdf" download class="btn-dl">
-            <i class="fas fa-download"></i> Download PDF
-          </a>
-          <a href="assets/resume/Md_Mehedi_Hasan_Shuvo_AI_Engineer_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-view">
-            <i class="fas fa-external-link-alt"></i> Open in New Tab
+
+        <div class="research-search-wrap">
+          <div class="research-search-bar">
+            <label for="researchSearchInput" class="sr-only">Filter research papers</label>
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input type="text" id="researchSearchInput"
+              placeholder="Filter papers by keyword, conference, or model (e.g. YOLO, IEEE, Hand Detection)...">
+          </div>
+        </div>
+
+        <div class="research-list" id="researchList"></div>
+
+        <div class="coming-soon-section" id="upcomingResearchSection">
+          <h3 class="coming-soon-heading">Accepted <span>&amp;</span> Upcoming</h3>
+          <div class="research-list" id="upcomingResearchList"></div>
+        </div>
+
+        <div class="research-empty-state hidden" id="researchEmptyState" role="status" aria-live="polite">
+          <i class="fas fa-file-circle-xmark" aria-hidden="true"></i>
+          <h3>No matching papers found</h3>
+          <p>Try clearing the filter or searching by conference (AICCSA, ECCE, RAAICON, ICCIT, FET) or model name.</p>
+          <button type="button" class="btn-reset-filter" id="resetResearchSearchBtn">Clear filter</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG / ENGINEERING WRITING -->
+    <section id="blog">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <h2 class="section-title">Engineering <span>Blog</span></h2>
+            <p class="section-desc">Technical notes from shipped AI systems, model benchmarks, and conference research.</p>
+          </div>
+          <a href="rss.xml" class="blog-rss-link" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-rss" aria-hidden="true"></i>
+            <span>RSS Feed</span>
           </a>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience" class="dark-section">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">Experience &amp; <span>Activities</span></h2>
-        <p class="section-desc">Research, academic service, and professional teaching experience</p>
-      </div>
-      <div class="exp-grid" id="expGrid">
-        <!-- Static fallback for SEO; cleared and replaced by renderExperience() -->
-        <div class="exp-card seo-static">
-          <div class="exp-icon exp-color-cyan"><i class="fas fa-building-shield"></i></div>
-          <div class="exp-header"><h3 class="exp-role">IT Intern</h3><span class="exp-type">Internship</span></div>
-          <div class="exp-org">Sonali Life Insurance PLC · Core IT Department · Dhaka, Bangladesh</div>
-          <div class="exp-period"><i class="fas fa-calendar-alt"></i> Jun 2026 — Present</div>
-          <p class="exp-desc">Building and maintaining AI/ML pipelines, RAG systems, and LLM-based workflows within the Core IT Department to support internal and operational systems.</p>
-          <ul class="exp-highlights">
-            <li>Develop and test backend services using FastAPI and REST APIs integrated with relevant databases</li>
-            <li>Support computer vision, NLP, and automation tasks using PyTorch, LangChain, and related frameworks</li>
-            <li>Participate in code reviews, technical documentation, and team collaboration using Git/GitHub</li>
-          </ul>
+        <div class="projects-ctrl-row">
+          <div class="blog-search-box">
+            <label for="blogSearchInput" class="sr-only">Search blog articles</label>
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" id="blogSearchInput"
+              placeholder="Search articles by topic, stack, or paper (e.g. NirovaAI, RAG, YOLO, CNN)...">
+            <button type="button" class="clear-search-btn" id="clearBlogSearch" aria-label="Clear article search"><i
+                class="fas fa-times" aria-hidden="true"></i></button>
+          </div>
+          <div class="project-result-count" id="blogResultCount" aria-live="polite">4 of 4 articles</div>
         </div>
-        <div class="exp-card seo-static">
-          <div class="exp-icon exp-color-blue"><i class="fas fa-robot"></i></div>
-          <div class="exp-header"><h3 class="exp-role">AI Automation Intern</h3><span class="exp-type">Internship</span></div>
-          <div class="exp-org">Infinoz.com · Remote, Bangladesh</div>
-          <div class="exp-period"><i class="fas fa-calendar-alt"></i> Mar 2026 — May 2026</div>
-          <p class="exp-desc">Worked on production-grade AI automation systems with n8n, Supabase, pgvector, and LLM APIs. Built multi-domain chatbot workflows and retrieval pipelines for client-facing use cases across e-commerce, education, and service platforms.</p>
-          <ul class="exp-highlights">
-            <li>Built multi-domain n8n chatbot workflows with intent routing and confidence-based fallback</li>
-            <li>Engineered multi-tenant RAG pipelines with Supabase and pgvector for isolated client knowledge bases</li>
-            <li>Handled prompt engineering, workflow debugging, and production deployment in a fast-paced internship setting</li>
-          </ul>
-        </div>
-        <div class="exp-card seo-static">
-          <div class="exp-icon exp-color-blue"><i class="fas fa-flask"></i></div>
-          <div class="exp-header"><h3 class="exp-role">AI Researcher</h3><span class="exp-type">Research</span></div>
-          <div class="exp-org">American International University–Bangladesh (AIUB)</div>
-          <div class="exp-period"><i class="fas fa-calendar-alt"></i> 2024 — Present</div>
-          <p class="exp-desc">Conducting independent and collaborative research in Computer Vision, Deep Learning, and applied AI at AIUB. Authored 9 papers across CORE-ranked and international venues, including work on YOLO-based systems, medical imaging, driver behavior analysis, explainable AI for healthcare, and industrial SCADA analytics.</p>
-          <ul class="exp-highlights">
-            <li>9 papers: 7 published and 2 accepted</li>
-            <li>First author of both accepted book chapters (Taylor &amp; Francis)</li>
-            <li>Published across IEEE venues: AICCSA 2025, ECCE 2025, RAAICON 2025, ICCIT 2025, FET 2026</li>
-          </ul>
-        </div>
-        <div class="exp-card seo-static">
-          <div class="exp-icon exp-color-purple"><i class="fas fa-search"></i></div>
-          <div class="exp-header"><h3 class="exp-role">IEEE Conference Reviewer</h3><span class="exp-type">Academic Service</span></div>
-          <div class="exp-org">IEEE — 3ICT 2025 &amp; FET'26</div>
-          <div class="exp-period"><i class="fas fa-calendar-alt"></i> 2025 — Present</div>
-          <p class="exp-desc">Serving as an active peer reviewer for IEEE international conferences, evaluating manuscript quality, technical rigor, novelty, and research contributions in deep learning, intelligent systems, and applied AI domains.</p>
-          <ul class="exp-highlights">
-            <li>Reviewer for IEEE 3ICT 2025 (International Conference on Innovation and Intelligence)</li>
-            <li>Assigned to IEEE FET'26 review committee</li>
-            <li>Domains: Deep Learning, AI Systems, Computer Vision, IoT</li>
-          </ul>
-        </div>
-        <div class="exp-card seo-static">
-          <div class="exp-icon exp-color-green"><i class="fas fa-chalkboard-teacher"></i></div>
-          <div class="exp-header"><h3 class="exp-role">Private Tutor &amp; Education Consultant</h3><span class="exp-type">Teaching</span></div>
-          <div class="exp-org">Independent · Dhaka, Bangladesh</div>
-          <div class="exp-period"><i class="fas fa-calendar-alt"></i> 2019 — Present</div>
-          <p class="exp-desc">Providing comprehensive academic tutoring for students from Class 6 through HSC and O/A Level programs for 6+ years. Co-managed a coaching center serving 500+ students. Specialized in science subjects, mathematics, and computer science.</p>
-          <ul class="exp-highlights">
-            <li>6+ years of full-time and part-time teaching experience</li>
-            <li>4+ years in English medium instruction</li>
-            <li>Co-managed coaching center with 500+ enrolled students</li>
-            <li>O Level, A Level, SSC &amp; HSC exam preparation</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- CERTIFICATIONS -->
-  <section id="certifications">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">Licenses &amp; <span>Certifications</span></h2>
-        <p class="section-desc">Professional memberships, academic recognitions, and course completions</p>
-      </div>
-      <div class="certs-grid" id="certsGrid">
-        <!-- Static fallback for SEO; cleared and replaced by renderCerts() -->
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-blue"><i class="fas fa-id-card"></i></div><div class="cert-body"><span class="cert-category">Membership</span><h3 class="cert-title">IEEE Student Member Certificate</h3><p class="cert-issuer">IEEE</p><p class="cert-year">2023</p></div></div>
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-blue"><i class="fas fa-laptop-code"></i></div><div class="cert-body"><span class="cert-category">Membership</span><h3 class="cert-title">IEEE Computer Society Member Certificate</h3><p class="cert-issuer">IEEE Computer Society</p><p class="cert-year">2023</p></div></div>
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-blue"><i class="fas fa-certificate"></i></div><div class="cert-body"><span class="cert-category">Membership</span><h3 class="cert-title">IEEE Member Certificate</h3><p class="cert-issuer">IEEE</p><p class="cert-year">2023</p></div></div>
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-purple"><i class="fas fa-users"></i></div><div class="cert-body"><span class="cert-category">Academic Service</span><h3 class="cert-title">IEEE 3ICT 2025 — Conference Certificate</h3><p class="cert-issuer">IEEE — 3ICT 2025</p><p class="cert-year">2025</p></div></div>
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-cyan"><i class="fas fa-car"></i></div><div class="cert-body"><span class="cert-category">Conference Author</span><h3 class="cert-title">ECCE 2025 — Author Certificate</h3><p class="cert-issuer">IEEE ECCE 2025</p><p class="cert-year">2025</p></div></div>
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-purple"><i class="fas fa-car"></i></div><div class="cert-body"><span class="cert-category">Conference Author</span><h3 class="cert-title">RAAICON 2025 — Author Certificate (DBNet)</h3><p class="cert-issuer">IEEE RAAICON 2025</p><p class="cert-year">2025</p></div></div>
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-green"><i class="fas fa-leaf"></i></div><div class="cert-body"><span class="cert-category">Conference Author</span><h3 class="cert-title">RAAICON 2025 — Author Certificate (TOM-YOLO)</h3><p class="cert-issuer">IEEE RAAICON 2025</p><p class="cert-year">2025</p></div></div>
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-blue"><i class="fas fa-x-ray"></i></div><div class="cert-body"><span class="cert-category">Conference Author</span><h3 class="cert-title">ICCIT 2025 — Author Certificate</h3><p class="cert-issuer">IEEE ICCIT 2025</p><p class="cert-year">2025</p></div></div>
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-green"><i class="fas fa-chalkboard-teacher"></i></div><div class="cert-body"><span class="cert-category">Teaching</span><h3 class="cert-title">Certified Tutor</h3><p class="cert-issuer">CareTutors</p><p class="cert-year">2025</p></div></div>
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-blue"><i class="fas fa-network-wired"></i></div><div class="cert-body"><span class="cert-category">Course Completion</span><h3 class="cert-title">IT Essentials — Cisco Official Certificate</h3><p class="cert-issuer">Cisco Networking Academy</p><p class="cert-year">2022</p></div></div>
-        <div class="cert-card seo-static"><div class="cert-icon-wrap cert-blue"><i class="fas fa-laptop"></i></div><div class="cert-body"><span class="cert-category">Course Completion</span><h3 class="cert-title">IT Essentials — Academy Certificate</h3><p class="cert-issuer">Cisco Networking Academy · AIUB</p><p class="cert-year">2022</p></div></div>
-      </div>
-    </div>
-  </section>
+        <div class="blog-filters" role="group" aria-label="Filter articles by category">
+          <button type="button" class="blog-filter active" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="blog-filter" data-cat="llm" aria-pressed="false">LLMs &amp; RAG</button>
+          <button type="button" class="blog-filter" data-cat="cv" aria-pressed="false">Computer Vision</button>
+          <button type="button" class="blog-filter" data-cat="research" aria-pressed="false">Benchmarks &amp; Research</button>
+        </div>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header" data-aos="fade-up">
-        <h2 class="section-title">Let's <span>Connect</span></h2>
-        <p class="section-desc">Open to internships, graduate roles, full-time AI engineering work, and research collaborations across LLM, RAG, and computer vision systems.</p>
+        <div class="blog-empty-state hidden" id="blogEmptyState" role="status" aria-live="polite">
+          <i class="fas fa-newspaper" aria-hidden="true"></i>
+          <h3>No matching articles found</h3>
+          <p>No blog post matches your current search or category selection.</p>
+          <button type="button" class="btn-reset-filter" id="resetBlogFilterBtn">Show all articles</button>
+        </div>
+
+        <div class="blog-grid" id="blogGrid">
+          <article class="blog-card blog-card--featured seo-static" data-cat="llm">
+            <div class="blog-card-meta">
+              <span class="blog-cat-chip">LLMs &amp; RAG</span>
+              <span class="blog-date">Nov 2026</span>
+              <span class="blog-read-time">7 min read</span>
+            </div>
+            <h3>Architecting NirovaAI: Grounded Clinical Triage and Bilingual Health Guidance</h3>
+            <p>How symptom screening, XGBoost risk scoring, lab-report OCR, Redis caching, and grounded medical RAG work together in Azure Container Apps.</p>
+            <div class="blog-card-footer">
+              <span class="stack-tag">FastAPI</span>
+              <span class="stack-tag">RAG</span>
+              <span class="stack-tag">Azure</span>
+            </div>
+          </article>
+        </div>
       </div>
-      <div class="contact-grid">
-        <div class="contact-left" data-aos="fade-right">
-          <div class="contact-links" id="contactLinks">
-            <!-- Injected by JS -->
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="surface-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Technical <span>Skills</span></h2>
+        </div>
+
+        <div class="skill-tabs" role="group" aria-label="Filter skills by category">
+          <button type="button" class="skill-tab active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="skill-tab" data-filter="ai" aria-pressed="false">AI/ML</button>
+          <button type="button" class="skill-tab" data-filter="eng" aria-pressed="false">Engineering</button>
+          <button type="button" class="skill-tab" data-filter="lang" aria-pressed="false">Languages</button>
+          <button type="button" class="skill-tab" data-filter="tools" aria-pressed="false">Tools</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <div class="skill-card seo-static" data-cat="ai">
+            <div class="sc-cat">Deep Learning &amp; CV</div>
+            <div class="sc-title">Computer Vision</div>
+            <div class="sc-tags"><span class="sc-tag">YOLO Models</span><span class="sc-tag">CNN</span><span
+                class="sc-tag">Transformers</span><span class="sc-tag">Object Detection</span></div>
           </div>
         </div>
-        <div class="contact-right" data-aos="fade-left">
-          <form class="contact-form" id="contactForm" novalidate>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="cName">Name <span>*</span></label>
-                <input type="text" id="cName" name="name" placeholder="Your name" required>
-                <span class="field-err" id="errName"></span>
-              </div>
-              <div class="form-field">
-                <label for="cEmail">Email <span>*</span></label>
-                <input type="email" id="cEmail" name="email" placeholder="your@email.com" required>
-                <span class="field-err" id="errEmail"></span>
-              </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Experience &amp; <span>Activities</span></h2>
+          <p class="section-desc">Industry internships, academic research, peer review service, and STEM teaching.</p>
+        </div>
+        <div class="exp-list" id="expGrid">
+          <article class="exp-card seo-static">
+            <div class="exp-header">
+              <h3 class="exp-role">IT Intern</h3><span class="exp-type">Internship</span>
             </div>
-            <div class="form-field">
-              <label for="cSubject">Subject</label>
-              <input type="text" id="cSubject" name="subject" placeholder="Research collaboration, project inquiry...">
-            </div>
-            <div class="form-field">
-              <label for="cMsg">Message <span>*</span></label>
-              <textarea id="cMsg" name="message" rows="6" placeholder="Tell me about your project or research idea..." required></textarea>
-              <span class="field-err" id="errMsg"></span>
-              <span class="char-count" id="charCount">0 / 500</span>
-            </div>
-            <button type="submit" class="form-submit" id="formSubmit">
-              <span class="btn-label">Send Message</span>
-              <i class="fas fa-paper-plane"></i>
-              <div class="btn-loader" id="btnLoader"></div>
-            </button>
-            <div class="form-success" id="formSuccess">
-              <i class="fas fa-check-circle"></i>
-              <span>Message sent! I'll get back to you soon.</span>
-            </div>
-          </form>
+            <div class="exp-org">Sonali Life Insurance PLC · Core IT Department · Dhaka, Bangladesh</div>
+            <div class="exp-period"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Jun 2026–Present</div>
+            <p class="exp-desc">Building and maintaining AI/ML pipelines, RAG systems, and LLM-based workflows within
+              the Core IT Department.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER -->
+    <!-- EDUCATION & CURRICULUM -->
+    <section id="education" class="surface-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Academic <span>Education</span></h2>
+        </div>
+        <div class="edu-timeline" id="eduTimeline">
+          <div class="edu-item seo-static">
+            <div class="edu-dot" aria-hidden="true"></div>
+            <div class="edu-year">2022–2026</div>
+            <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+            <div class="edu-major">Major: Information Systems</div>
+            <div class="edu-institution">American International University-Bangladesh (AIUB), Dhaka</div>
+            <div class="edu-gpa">CGPA: 3.76 / 4.00</div>
+            <p class="edu-desc">Completed undergraduate studies in Computer Science &amp; Engineering with a focus on
+              AI, Machine Learning, Computer Vision, and Deep Learning.</p>
+          </div>
+        </div>
+
+        <details class="cw-disclosure" id="coursework">
+          <summary class="cw-disclosure-summary">
+            <span class="cw-disclosure-text">
+              <strong>B.Sc. CSE Curriculum</strong>
+              <span>32 completed undergraduate courses across 4 domains</span>
+            </span>
+            <span class="cw-disclosure-action">
+              <span>Inspect Courses</span>
+              <i class="fas fa-chevron-down" aria-hidden="true"></i>
+            </span>
+          </summary>
+
+          <div class="cw-panel">
+            <div class="cw-grid">
+              <div class="cw-category cw-cat--ai">
+                <div class="cw-cat-header">
+                  <span class="cw-cat-accent" aria-hidden="true"></span>
+                  <h3 class="cw-cat-label">AI / ML / Data</h3>
+                  <span class="cw-cat-count">7 courses</span>
+                </div>
+                <div class="cw-pills">
+                  <span class="cw-pill">Artificial Intelligence &amp; Expert Systems</span>
+                  <span class="cw-pill">Machine Learning</span>
+                  <span class="cw-pill">Introduction to Data Science</span>
+                  <span class="cw-pill">Data Warehousing &amp; Data Mining</span>
+                  <span class="cw-pill">Computational Statistics &amp; Probability</span>
+                  <span class="cw-pill">Computer Vision &amp; Pattern Recognition</span>
+                  <span class="cw-pill">Natural Language Processing</span>
+                </div>
+              </div>
+
+              <div class="cw-category cw-cat--cs">
+                <div class="cw-cat-header">
+                  <span class="cw-cat-accent" aria-hidden="true"></span>
+                  <h3 class="cw-cat-label">Core Computer Science</h3>
+                  <span class="cw-cat-count">13 courses</span>
+                </div>
+                <div class="cw-pills">
+                  <span class="cw-pill">Algorithms</span>
+                  <span class="cw-pill">Data Structures</span>
+                  <span class="cw-pill">Object Oriented Programming (Java)</span>
+                  <span class="cw-pill">Object Oriented Analysis &amp; Design</span>
+                  <span class="cw-pill">Theory of Computation</span>
+                  <span class="cw-pill">Compiler Design</span>
+                  <span class="cw-pill">Computer Networks</span>
+                  <span class="cw-pill">Computer Graphics</span>
+                  <span class="cw-pill">Software Engineering</span>
+                  <span class="cw-pill">Introduction to Database</span>
+                  <span class="cw-pill">Microprocessor &amp; Embedded Systems</span>
+                  <span class="cw-pill">Computer Organization &amp; Architecture</span>
+                  <span class="cw-pill">Digital Logic &amp; Circuits</span>
+                </div>
+              </div>
+
+              <div class="cw-category cw-cat--math">
+                <div class="cw-cat-header">
+                  <span class="cw-cat-accent" aria-hidden="true"></span>
+                  <h3 class="cw-cat-label">Mathematics &amp; Research</h3>
+                  <span class="cw-cat-count">7 courses</span>
+                </div>
+                <div class="cw-pills">
+                  <span class="cw-pill">Discrete Mathematics</span>
+                  <span class="cw-pill">Numerical Methods for Science &amp; Engineering</span>
+                  <span class="cw-pill">Matrices, Vectors &amp; Fourier Analysis</span>
+                  <span class="cw-pill">Complex Variable, Laplace &amp; Z-Transform</span>
+                  <span class="cw-pill">Research Methodology</span>
+                  <span class="cw-pill">Integral Calculus &amp; ODE</span>
+                  <span class="cw-pill">Differential Calculus &amp; Coordinate Geometry</span>
+                </div>
+              </div>
+
+              <div class="cw-category cw-cat--sci">
+                <div class="cw-cat-header">
+                  <span class="cw-cat-accent" aria-hidden="true"></span>
+                  <h3 class="cw-cat-label">Science &amp; Others</h3>
+                  <span class="cw-cat-count">5 courses</span>
+                </div>
+                <div class="cw-pills">
+                  <span class="cw-pill">Physics 1 &amp; 2</span>
+                  <span class="cw-pill">Electronic Devices</span>
+                  <span class="cw-pill">Introduction to Electrical Circuits</span>
+                  <span class="cw-pill">Engineering Ethics</span>
+                  <span class="cw-pill">Principles of Economics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Licenses &amp; <span>Certifications</span></h2>
+          <p class="section-desc">IEEE memberships, conference author and reviewer certificates, teaching credential,
+            and technical coursework.</p>
+        </div>
+        <div class="certs-grid" id="certsGrid">
+          <div class="cert-card seo-static">
+            <div class="cert-body"><span class="cert-category">Membership</span>
+              <h3 class="cert-title">IEEE Student Member Certificate</h3>
+              <p class="cert-issuer">IEEE</p>
+              <p class="cert-year">2023</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME & VIDEO INTRO -->
+    <section id="resume" class="surface-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Resume &amp; <span>Video Intro</span></h2>
+          <p class="section-desc">Download the current AI Engineer CV, inspect the PDF inline on click, or play the short video overview.</p>
+        </div>
+
+        <div class="resume-video-grid">
+          <div class="resume-card">
+            <div class="resume-card-head">
+              <div class="resume-card-icon" aria-hidden="true"><i class="fas fa-file-lines"></i></div>
+              <div>
+                <h3>Curriculum Vitae (PDF)</h3>
+                <p>Updated AI Engineer &amp; Researcher resume covering Sonali Life Insurance PLC, Infinoz, IEEE publications, and B.Sc. CSE (2026).</p>
+              </div>
+            </div>
+            <div class="resume-pdf-embed compact" aria-live="polite"></div>
+            <div class="resume-actions-bar">
+              <a href="assets/resume/Md_Mehedi_Hasan_Shuvo_AI_Engineer_Resume.pdf" download class="btn-dl">
+                <i class="fas fa-download" aria-hidden="true"></i> Download Resume PDF
+              </a>
+              <a href="assets/resume/Md_Mehedi_Hasan_Shuvo_AI_Engineer_Resume.pdf" target="_blank"
+                rel="noopener noreferrer" class="btn-view" id="resumeNoticeLink">
+                <i class="fas fa-external-link-alt" aria-hidden="true"></i> Open PDF in New Tab
+              </a>
+            </div>
+          </div>
+
+          <div class="video-card" id="video-cv">
+            <div class="video-card-head">
+              <div class="resume-card-icon" aria-hidden="true"><i class="fas fa-video"></i></div>
+              <div>
+                <h3>Video Introduction</h3>
+                <p>Brief spoken walkthrough of background, IEEE papers, and deployed systems (click below to load embed).</p>
+              </div>
+            </div>
+            <div class="video-cv-frame">
+              <button type="button" class="video-facade" data-src="https://www.youtube-nocookie.com/embed/7HPndjpxDjY"
+                aria-label="Load video introduction">
+                <div class="video-facade-inner">
+                  <div class="video-play-btn" aria-hidden="true"><i class="fas fa-play"></i></div>
+                  <p class="video-facade-label">Click to load YouTube intro</p>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Contact <span>&amp; Links</span></h2>
+          <p class="section-desc">Available for full-time AI/ML engineering roles, graduate research positions, and
+            technical collaborations.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-left">
+            <div class="contact-links" id="contactLinks"></div>
+          </div>
+          <div class="contact-right">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="cName">Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="cName" name="name" placeholder="Your name" required aria-describedby="errName">
+                  <span class="field-err" id="errName" role="alert"></span>
+                </div>
+                <div class="form-field">
+                  <label for="cEmail">Email <span aria-hidden="true">*</span></label>
+                  <input type="email" id="cEmail" name="email" placeholder="your@email.com" required
+                    aria-describedby="errEmail">
+                  <span class="field-err" id="errEmail" role="alert"></span>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="cSubject">Subject</label>
+                <input type="text" id="cSubject" name="subject"
+                  placeholder="Role inquiry, research collaboration, project question...">
+              </div>
+              <div class="form-field">
+                <label for="cMsg">Message <span aria-hidden="true">*</span></label>
+                <textarea id="cMsg" name="message" rows="6"
+                  placeholder="Write your message here (up to 500 characters)..." required
+                  aria-describedby="errMsg charCount"></textarea>
+                <div class="field-meta-row">
+                  <span class="field-err" id="errMsg" role="alert"></span>
+                  <span class="char-count" id="charCount">0 / 500</span>
+                </div>
+              </div>
+              <button type="submit" class="form-submit" id="formSubmit">
+                <span class="btn-label">Send Message</span>
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                <span class="btn-loader" id="btnLoader" aria-hidden="true"></span>
+              </button>
+              <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                <span>Message sent. I will reply as soon as possible.</span>
+              </div>
+              <div class="form-error" id="formError" role="alert">
+                <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                <span id="formErrorText">Could not send message via the form. Email me directly at <a
+                    href="mailto:mdmehedihasanshuvo994@gmail.com">mdmehedihasanshuvo994@gmail.com</a>.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer id="footer">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-logo">MH&nbsp;<span>SHUVO</span></div>
-        <p>AI Engineer & Researcher. Building the future one model at a time.</p>
+        <div class="footer-logo">MH <span>SHUVO</span></div>
+        <p>AI Engineer &amp; Researcher. B.Sc. CSE (AIUB, 2026), Dhaka, Bangladesh.</p>
         <div class="footer-socials">
-          <a href="https://github.com/MH-SHUVO20" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://linkedin.com/in/mh-shuvo-aiub/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-          <a href="mailto:mdmehedihasanshuvo994@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
-          <a href="https://mhshuvo.me/" target="_blank" rel="noopener noreferrer" title="Website"><i class="fas fa-globe"></i></a>
+          <a href="https://github.com/MH-SHUVO20" target="_blank" rel="noopener noreferrer" title="GitHub"
+            aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a>
+          <a href="https://linkedin.com/in/mh-shuvo-aiub/" target="_blank" rel="noopener noreferrer" title="LinkedIn"
+            aria-label="LinkedIn profile"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          <a href="mailto:mdmehedihasanshuvo994@gmail.com" title="Email" aria-label="Email Md. Mehedi Hasan Shuvo"><i
+              class="fas fa-envelope" aria-hidden="true"></i></a>
+          <a href="https://scholar.google.com/citations?user=yZ4wglYAAAAJ&amp;hl=en" target="_blank"
+            rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar profile"><i
+              class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+          <a href="rss.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed"
+            aria-label="Engineering Blog RSS Feed"><i class="fas fa-rss" aria-hidden="true"></i></a>
         </div>
       </div>
+
       <div class="footer-links-col">
-        <h5>Navigation</h5>
+        <h3>Sections</h3>
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#research">Research</a></li>
+          <li><a href="#about">About &amp; Now</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#education">Education</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
           <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#resume">Resume &amp; Video</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </div>
-      <div class="footer-links-col">
-        <h5>Research</h5>
-        <ul>
-          <li><a href="https://ieeexplore.ieee.org/document/11315447" target="_blank" rel="noopener noreferrer">AICCSA 2025</a></li>
-          <li><a href="https://ieeexplore.ieee.org/document/11013964" target="_blank" rel="noopener noreferrer">ECCE 2025</a></li>
-          <li><a href="https://github.com/MH-SHUVO20" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://scholar.google.com/citations?user=yZ4wglYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
-        </ul>
-      </div>
+
       <div class="footer-newsletter">
-        <h5>Let's Collaborate</h5>
-        <p>Interested in AI research or engineering projects?</p>
-        <a href="mailto:mdmehedihasanshuvo994@gmail.com" class="footer-cta">Get in Touch →</a>
+        <h3>Direct Contact</h3>
+        <p>Available for AI/ML engineering roles, research collaborations, and technical writing discussions.</p>
+        <a href="mailto:mdmehedihasanshuvo994@gmail.com" class="footer-cta">Email Md. Mehedi Hasan Shuvo</a>
       </div>
     </div>
 
-    <!-- Live site stats bar -->
-    <div class="footer-meta">
-      <span class="fm-item"><i class="fab fa-github"></i> <span data-gh-repos>…</span>&nbsp;public repos</span>
-      <span class="fm-sep">·</span>
-      <span class="fm-item"><i class="fas fa-star"></i> <span data-gh-stars>…</span>&nbsp;GitHub stars</span>
-      <span class="fm-sep">·</span>
-      <span class="fm-item"><i class="fas fa-users"></i> <span data-gh-followers>…</span>&nbsp;followers</span>
-      <span class="fm-sep">·</span>
-      <span class="fm-item"><i class="fas fa-sync-alt"></i> Updated <span id="lastUpdated">&mdash;</span></span>
+    <div class="footer-meta" id="footerGithubStats">
+      <span class="fm-item"><i class="fab fa-github" aria-hidden="true"></i> <span
+          data-gh-repos>Loading...</span>&nbsp;public repos</span>
+      <span class="fm-sep" aria-hidden="true">·</span>
+      <span class="fm-item"><i class="fas fa-star" aria-hidden="true"></i> <span
+          data-gh-stars>Loading...</span>&nbsp;GitHub stars</span>
+      <span class="fm-sep" aria-hidden="true">·</span>
+      <span class="fm-item"><i class="fas fa-users" aria-hidden="true"></i> <span
+          data-gh-followers>Loading...</span>&nbsp;followers</span>
+      <span class="fm-sep" aria-hidden="true">·</span>
+      <span class="fm-item"><i class="fas fa-sync-alt" aria-hidden="true"></i> Updated <span
+          id="lastUpdated">Loading...</span></span>
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; 2026 Md. Mehedi Hasan Shuvo &middot; IEEE Student Member &middot; AIUB</span>
-      <span>Crafted with <span class="footer-heart">&#10084;&#65039;</span> &amp; Python</span>
+      <span>&copy; 2026 Md. Mehedi Hasan Shuvo · IEEE Member · AIUB</span>
+      <span>Dhaka, Bangladesh</span>
     </div>
   </footer>
 
+  <!-- BLOG ARTICLE READER MODAL -->
+  <div class="modal-overlay" id="blogModal" role="dialog" aria-modal="true" aria-labelledby="blogModalTitle">
+    <div class="modal-box modal-blog" id="blogModalBox">
+      <button type="button" class="modal-close" id="closeBlogModal" aria-label="Close article modal"><i
+          class="fas fa-times" aria-hidden="true"></i></button>
+      <div class="modal-content" id="blogModalContent"></div>
+    </div>
+  </div>
+
   <!-- CERTIFICATE MODAL -->
-  <div class="modal-overlay" id="certModal">
+  <div class="modal-overlay" id="certModal" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
     <div class="modal-box modal-cert" id="certModalBox">
-      <button class="modal-close" id="closeCertModal" aria-label="Close certificate modal"><i class="fas fa-times"></i></button>
-      <div class="cert-modal-header" id="certModalHeader"></div>
-      <div class="cert-modal-body">
-        <iframe id="certModalFrame" src="" title="Certificate Viewer" allowfullscreen></iframe>
+      <button type="button" class="modal-close" id="closeCertModal" aria-label="Close certificate modal"><i
+          class="fas fa-times" aria-hidden="true"></i></button>
+      <div class="cert-modal-header" id="certModalHeader">
+        <h3 class="cert-modal-title" id="certModalTitle">Certificate Preview</h3>
       </div>
+      <div class="cert-modal-body">
+        <iframe id="certModalFrame" width="860" height="580" src="about:blank" title="Certificate Viewer"
+          allowfullscreen></iframe>
+      </div>
+      <div class="cert-modal-footer" id="certModalFooter"></div>
     </div>
   </div>
 
   <!-- PROJECT MODAL -->
-  <div class="modal-overlay" id="projectModal">
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalHeading">
     <div class="modal-box" id="projectModalBox">
-      <button class="modal-close" id="closeProjectModal" aria-label="Close project modal"><i class="fas fa-times"></i></button>
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close project modal"><i
+          class="fas fa-times" aria-hidden="true"></i></button>
       <div class="modal-content" id="projectModalContent"></div>
     </div>
   </div>
@@ -1205,9 +916,10 @@
   <!-- BIBTEX CITATION MODAL -->
   <div class="modal-overlay" id="bibtexModal" role="dialog" aria-modal="true" aria-labelledby="bibtexTitle">
     <div class="modal-box modal-bibtex" id="bibtexModalBox">
-      <button class="modal-close" id="closeBibtexModal" aria-label="Close BibTeX modal"><i class="fas fa-times"></i></button>
+      <button type="button" class="modal-close" id="closeBibtexModal" aria-label="Close BibTeX modal"><i
+          class="fas fa-times" aria-hidden="true"></i></button>
       <div class="bibtex-modal-header">
-        <div class="bibtex-icon"><i class="fas fa-quote-left"></i></div>
+        <div class="bibtex-icon" aria-hidden="true"><i class="fas fa-quote-left"></i></div>
         <div class="bibtex-header-text">
           <span class="bibtex-modal-badge">BibTeX Citation</span>
           <h3 class="bibtex-modal-title" id="bibtexTitle">Paper Citation</h3>
@@ -1218,26 +930,29 @@
       </div>
       <div class="bibtex-modal-footer">
         <button type="button" class="cta-primary btn-copy-bibtex" id="copyBibtexBtn">
-          <i class="fas fa-copy"></i>
+          <i class="fas fa-copy" aria-hidden="true"></i>
           <span>Copy BibTeX</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- COMMAND PALETTE MODAL (Cmd+K / Ctrl+K) -->
-  <div class="modal-overlay cmd-modal-overlay" id="commandPaletteModal" role="dialog" aria-modal="true" aria-labelledby="cmdInput">
+  <!-- COMMAND PALETTE MODAL -->
+  <div class="modal-overlay cmd-modal-overlay" id="commandPaletteModal" role="dialog" aria-modal="true"
+    aria-labelledby="cmdInput">
     <div class="cmd-modal-box" id="cmdPaletteBox">
       <div class="cmd-header">
-        <i class="fas fa-search cmd-search-icon"></i>
-        <input type="text" id="cmdInput" class="cmd-input" placeholder="Search papers, projects, skills, or navigate..." aria-label="Command search input" autocomplete="off" spellcheck="false">
-        <button class="cmd-close-btn" id="closeCmdPalette" aria-label="Close command palette"><kbd>ESC</kbd></button>
+        <i class="fas fa-search cmd-search-icon" aria-hidden="true"></i>
+        <input type="text" id="cmdInput" class="cmd-input" placeholder="Search articles, papers, projects, or navigate..."
+          aria-label="Command search input" autocomplete="off" spellcheck="false">
+        <button type="button" class="cmd-close-btn" id="closeCmdPalette"
+          aria-label="Close command palette"><kbd>ESC</kbd></button>
       </div>
       <div class="cmd-results" id="cmdResults"></div>
       <div class="cmd-footer">
         <div class="cmd-footer-keys">
-          <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
-          <span><kbd>↵</kbd> Select</span>
+          <span><kbd>Up</kbd><kbd>Down</kbd> Navigate</span>
+          <span><kbd>Enter</kbd> Select</span>
           <span><kbd>ESC</kbd> Close</span>
         </div>
         <div class="cmd-footer-brand">
@@ -1247,20 +962,14 @@
     </div>
   </div>
 
-  <!-- External JS — defer: parsed after DOM, execute in order, non-blocking -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-
-  <!-- Our JS — defer ensures DOM is ready and external libs already loaded -->
   <script defer src="js/data.js"></script>
   <script defer src="js/viewport.js"></script>
   <script defer src="js/canvas.js"></script>
-  <script defer src="js/cursor.js"></script>
   <script defer src="js/animations.js"></script>
   <script defer src="js/components.js"></script>
   <script defer src="js/resume.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/features.js"></script>
 </body>
+
 </html>

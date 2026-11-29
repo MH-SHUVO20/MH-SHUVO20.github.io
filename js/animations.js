@@ -1,109 +1,97 @@
-/* ============================================================
-   animations.js — GSAP + scroll animations + typing effect
-   ============================================================ */
+/* Navbar scroll progress, active section tracking, counters, and scroll reveals */
 
-// ── Navbar scroll effects ────────────────────────────────────
-(function initNavbar() {
+(function initNavbarScroll() {
   const nav = document.getElementById('navbar');
   const progress = document.getElementById('navProgress');
   const links = document.querySelectorAll('.nav-link[data-section]');
   if (!nav) return;
 
-  window.addEventListener('scroll', () => {
+  function onScroll() {
     const scrolled = window.scrollY;
     const total = document.documentElement.scrollHeight - window.innerHeight;
 
-    // Scrolled class
-    nav.classList.toggle('scrolled', scrolled > 60);
+    nav.classList.toggle('scrolled', scrolled > 40);
+    if (progress) {
+      progress.style.width = (total > 0 ? (scrolled / total) * 100 : 0) + '%';
+    }
 
-    // Progress bar
-    if (progress) progress.style.width = (total > 0 ? (scrolled / total * 100) : 0) + '%';
-
-    // Active link
     const sections = document.querySelectorAll('section[id]');
     let current = '';
-    sections.forEach(s => {
-      if (scrolled >= s.offsetTop - 120) current = s.id;
+    sections.forEach(sec => {
+      if (scrolled >= sec.offsetTop - 140) current = sec.id;
     });
-    links.forEach(a => {
-      a.classList.toggle('active', a.dataset.section === current);
+    links.forEach(link => {
+      link.classList.toggle('active', link.dataset.section === current);
     });
 
-    // Back to top
-    const btn = document.querySelector('.back-top');
-    if (btn) btn.classList.toggle('visible', scrolled > 400);
-  });
+    const backTop = document.querySelector('.back-top');
+    if (backTop) backTop.classList.toggle('visible', scrolled > 400);
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();
 
-// ── Counter animation ────────────────────────────────────────
-function animateCounter(el, target, duration = 1200) {
+function animateCounter(el, target, duration = 900) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = String(target);
+    return;
+  }
   const start = performance.now();
   function step(now) {
     const p = Math.min((now - start) / duration, 1);
     const ease = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(ease * target);
+    el.textContent = String(Math.round(ease * target));
     if (p < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
 }
 
-// ── Dynamic counters ─────────────────────────────────────────
 function initCounters() {
   const counters = document.querySelectorAll('[data-count]');
+  if (!counters.length) return;
+  if (!('IntersectionObserver' in window)) return;
+
   const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        animateCounter(e.target, parseInt(e.target.dataset.count));
-        observer.unobserve(e.target);
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const val = parseInt(entry.target.dataset.count, 10);
+        if (!Number.isNaN(val)) animateCounter(entry.target, val);
+        observer.unobserve(entry.target);
       }
     });
   }, { threshold: 0.5 });
+
   counters.forEach(c => observer.observe(c));
 }
 
-// ── GSAP scroll animations ────────────────────────────────────
-function initGSAP() {
-  if (typeof gsap === 'undefined') return;
-  if (typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
+function initScrollReveals() {
+  const targets = document.querySelectorAll('.skill-card, .paper-card, .project-card, .blog-card, .exp-card, .cert-card, .edu-item, .about-now-card');
+  if (!targets.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
   }
 
-  // Stagger fade in for grids
-  const staggerTargets = ['.skills-grid .skill-card', '.projects-grid .project-card'];
-  staggerTargets.forEach(selector => {
-    const els = document.querySelectorAll(selector);
-    if (!els.length) return;
-    gsap.from(els, {
-      opacity: 0,
-      y: 30,
-      stagger: 0.1,
-      duration: 0.7,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: els[0].closest('section') || els[0],
-        start: 'top 80%',
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
       }
     });
-  });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-  // Paper cards slide in
-  gsap.from('.paper-card', {
-    opacity: 0, x: -30, stagger: 0.12, duration: 0.6,
-    ease: 'power2.out',
-    scrollTrigger: { trigger: '#research', start: 'top 75%' }
-  });
-
-  // Section titles
-  gsap.utils.toArray('.section-title').forEach(title => {
-    gsap.from(title, {
-      opacity: 0, y: 40, duration: 0.8, ease: 'power3.out',
-      scrollTrigger: { trigger: title, start: 'top 85%' }
-    });
+  targets.forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
   });
 }
 
-// Init all when DOM is ready
+window.initScrollReveals = initScrollReveals;
+
 document.addEventListener('DOMContentLoaded', () => {
   initCounters();
-  initGSAP();
+  initScrollReveals();
 });

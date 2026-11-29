@@ -8,3 +8,10 @@ yarn-error.log*
 playwright-report/
 test-results/
 .agents/
+
+# Local design, audit, and scratch Markdown files
+DESIGN.md
+anti-slop/
+*.md
+!README.md
+!assets/README.md
