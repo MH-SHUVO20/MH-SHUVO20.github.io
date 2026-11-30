@@ -1144,23 +1144,33 @@ function renderBlog() {
     card.dataset.cat = post.cat;
     card.dataset.search = `${post.title} ${post.summary} ${post.catLabel} ${(post.tags || []).join(' ')}`;
 
+    const mediaHTML = post.coverImage
+      ? `
+        <button type="button" class="blog-card-media open-blog-modal" data-slug="${escapeHTML(post.slug)}" aria-label="Read article: ${escapeHTML(post.title)}">
+          <img src="${escapeHTML(post.coverImage)}" alt="${escapeHTML(post.coverAlt || post.title)}" class="blog-card-thumb" width="1200" height="675" loading="lazy" decoding="async">
+        </button>`
+      : '';
+
     const tagsHTML = (post.tags || []).map(t => `<span class="stack-tag">${escapeHTML(t)}</span>`).join('');
     card.innerHTML = `
-      <div class="blog-card-meta">
-        <span class="blog-cat-chip">${escapeHTML(post.catLabel)}</span>
-        <span class="blog-date">${escapeHTML(post.date)}</span>
-        <span class="blog-read-time">${escapeHTML(post.readTime)}</span>
-      </div>
-      <h3>${escapeHTML(post.title)}</h3>
-      <p>${escapeHTML(post.summary)}</p>
-      <div class="blog-card-footer">${tagsHTML}</div>
-      <div class="blog-card-actions">
-        <button type="button" class="blog-read-btn open-blog-modal" data-slug="${escapeHTML(post.slug)}">
-          <i class="fas fa-book-open" aria-hidden="true"></i> Read Article
-        </button>
-        <button type="button" class="blog-share-btn copy-blog-link" data-slug="${escapeHTML(post.slug)}" title="Copy link to article" aria-label="Copy link to ${escapeHTML(post.title)}">
-          <i class="fas fa-link" aria-hidden="true"></i>
-        </button>
+      ${mediaHTML}
+      <div class="blog-card-body">
+        <div class="blog-card-meta">
+          <span class="blog-cat-chip">${escapeHTML(post.catLabel)}</span>
+          <span class="blog-date">${escapeHTML(post.date)}</span>
+          <span class="blog-read-time">${escapeHTML(post.readTime)}</span>
+        </div>
+        <h3>${escapeHTML(post.title)}</h3>
+        <p>${escapeHTML(post.summary)}</p>
+        <div class="blog-card-footer">${tagsHTML}</div>
+        <div class="blog-card-actions">
+          <button type="button" class="blog-read-btn open-blog-modal" data-slug="${escapeHTML(post.slug)}">
+            <i class="fas fa-book-open" aria-hidden="true"></i> Read Article
+          </button>
+          <button type="button" class="blog-share-btn copy-blog-link" data-slug="${escapeHTML(post.slug)}" title="Copy link to article" aria-label="Copy link to ${escapeHTML(post.title)}">
+            <i class="fas fa-link" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
     `;
     grid.appendChild(card);
@@ -1263,10 +1273,23 @@ function initBlogModal() {
     const prevPost = idx > 0 ? posts[idx - 1] : null;
     const nextPost = idx < posts.length - 1 ? posts[idx + 1] : null;
 
+    const heroFigureHTML = post.coverImage
+      ? `
+        <figure class="article-hero-figure">
+          <img src="${escapeHTML(post.coverImage)}" alt="${escapeHTML(post.coverAlt || post.title)}" class="article-hero-img" width="1200" height="675" decoding="async">
+          ${post.coverCaption ? `<figcaption class="article-figcaption">${escapeHTML(post.coverCaption)}</figcaption>` : ''}
+        </figure>`
+      : '';
+
     const sectionsHTML = (post.sections || []).map(sec => `
       <div class="article-section">
         <h4>${escapeHTML(sec.heading)}</h4>
         ${(sec.paragraphs || []).map(p => `<p>${escapeHTML(p)}</p>`).join('')}
+        ${sec.image ? `
+        <figure class="article-inline-figure">
+          <img src="${escapeHTML(sec.image)}" alt="${escapeHTML(sec.imageAlt || sec.heading)}" class="article-inline-img" loading="lazy" decoding="async">
+          ${sec.imageCaption ? `<figcaption class="article-figcaption">${escapeHTML(sec.imageCaption)}</figcaption>` : ''}
+        </figure>` : ''}
         ${sec.code ? `<pre class="article-code"><code>${escapeHTML(sec.code)}</code></pre>` : ''}
       </div>
     `).join('');
@@ -1301,6 +1324,7 @@ function initBlogModal() {
         </div>
         <h3 class="article-title" id="blogModalTitle">${escapeHTML(post.title)}</h3>
         <div class="pm-stack">${tagsHTML}</div>
+        ${heroFigureHTML}
         <p class="article-lead">${escapeHTML(post.summary)}</p>
         ${sectionsHTML}
         ${linksHTML}

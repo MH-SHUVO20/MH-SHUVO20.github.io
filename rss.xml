@@ -5,7 +5,7 @@
     <link>https://mhshuvo.me/#blog</link>
     <description>Technical writing on LLM systems, grounded RAG pipelines, Computer Vision, and applied deep learning research.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 29 Nov 2026 12:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0000</lastBuildDate>
     <atom:link href="https://mhshuvo.me/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Architecting NirovaAI: Grounded Clinical Triage and Bilingual Health Guidance</title>
@@ -16,12 +16,36 @@
       <description>Separating deterministic XGBoost disease-risk models, Gemini Vision OCR, and grounded Bangladesh/WHO medical RAG inside a FastAPI and Azure Container Apps deployment.</description>
     </item>
     <item>
+      <title>Multi-Scale Object Detection Lessons Across Five Published IEEE Vision Studies</title>
+      <link>https://mhshuvo.me/#blog/multi-scale-yolo-five-ieee-vision-papers</link>
+      <guid isPermaLink="true">https://mhshuvo.me/#blog/multi-scale-yolo-five-ieee-vision-papers</guid>
+      <pubDate>Thu, 12 Nov 2026 10:00:00 +0000</pubDate>
+      <category>Computer Vision</category>
+      <description>Field engineering lessons from five 2025 IEEE Computer Vision papers covering egocentric hand detection (AICCSA), road vehicles (ECCE), DBNet and TOM-YOLO (RAAICON), and lumbar spine X-rays (ICCIT).</description>
+    </item>
+    <item>
+      <title>Auditable Hybrid Ensembles and Nested Cross-Validation for Clinical and SCADA Signals</title>
+      <link>https://mhshuvo.me/#blog/auditable-hybrid-ensembles-nested-cv-research</link>
+      <guid isPermaLink="true">https://mhshuvo.me/#blog/auditable-hybrid-ensembles-nested-cv-research</guid>
+      <pubDate>Wed, 04 Nov 2026 10:00:00 +0000</pubDate>
+      <category>Benchmarks &amp; Research</category>
+      <description>Why hybrid feature selection, domain-motivated clinical features, and nested validation prevent data leakage across accepted ECCT 2026 studies and tabular benchmarks.</description>
+    </item>
+    <item>
       <title>Choosing Between Agent Routers, LangGraph State, and Lookup Tables</title>
       <link>https://mhshuvo.me/#blog/deterministic-guardrails-agentic-workflows</link>
       <guid isPermaLink="true">https://mhshuvo.me/#blog/deterministic-guardrails-agentic-workflows</guid>
       <pubDate>Sun, 18 Oct 2026 10:00:00 +0000</pubDate>
       <category>LLMs &amp; RAG</category>
       <description>Design boundaries learned while building Amar Passport AI Agent, multi-tool SQL agents in LangGraph, and multi-tenant Supabase/pgvector automations.</description>
+    </item>
+    <item>
+      <title>Fine-Tuning BERT vs. TF-IDF, Word2Vec, and Frozen Embeddings</title>
+      <link>https://mhshuvo.me/#blog/bert-finetuning-vs-tfidf-embeddings-benchmarks</link>
+      <guid isPermaLink="true">https://mhshuvo.me/#blog/bert-finetuning-vs-tfidf-embeddings-benchmarks</guid>
+      <pubDate>Fri, 02 Oct 2026 10:00:00 +0000</pubDate>
+      <category>LLMs &amp; RAG</category>
+      <description>Benchmark notes across SQuAD v1.1 extractive QA (71.15% Exact Match, 80.97% F1) and a four-way 50,000-review IMDB sentiment study comparing CPU baselines with PyTorch Transformers.</description>
     </item>
     <item>
       <title>Shipping Custom YOLOv11 Bangladeshi Currency Detection Behind FastAPI and Redis</title>
