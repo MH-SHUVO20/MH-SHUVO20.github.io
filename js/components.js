@@ -572,13 +572,10 @@ function renderCerts() {
   if (!grid || !window.PORTFOLIO_DATA?.certs) return;
   grid.innerHTML = '';
 
-  const sorted = [...PORTFOLIO_DATA.certs].sort(
-    (a, b) => Number(b.title === 'IEEE Member Certificate') - Number(a.title === 'IEEE Member Certificate')
-  );
-
-  sorted.forEach((c, idx) => {
+  const list = [...PORTFOLIO_DATA.certs];
+  list.forEach((c, idx) => {
     const card = document.createElement('div');
-    const isFeatured = idx === 0 && sorted.length % 2 === 1;
+    const isFeatured = Boolean(c.featured) || (idx === 0 && list.length % 2 === 1);
     const isImage = /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(c.file);
     const btnLabel = isImage ? 'View Image' : 'Open PDF';
     card.className = `cert-card${isFeatured ? ' cert-card--featured' : ''}`;
@@ -597,6 +594,23 @@ function renderCerts() {
       <button type="button" class="cert-view-btn open-cert-modal" data-file="${escapeHTML(c.file)}" data-title="${escapeHTML(c.title)}" data-issuer="${escapeHTML(c.issuer)}" data-year="${escapeHTML(c.year)}" aria-label="${btnLabel}: ${escapeHTML(c.title)}">
         <i class="fas fa-file-lines" aria-hidden="true"></i> ${btnLabel}
       </button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderReferences() {
+  const grid = document.getElementById('referencesGrid');
+  if (!grid || !window.PORTFOLIO_DATA?.references) return;
+  grid.innerHTML = '';
+  PORTFOLIO_DATA.references.forEach(ref => {
+    const card = document.createElement('article');
+    card.className = 'ref-card';
+    card.innerHTML = `
+      <span class="ref-kind">${escapeHTML(ref.kind || 'Reference')}</span>
+      <h3 class="ref-name">${escapeHTML(ref.name)}</h3>
+      <p class="ref-role">${escapeHTML(ref.role)}</p>
+      <a href="mailto:${escapeHTML(ref.email)}" class="ref-email">${escapeHTML(ref.email)}</a>
     `;
     grid.appendChild(card);
   });
@@ -862,15 +876,16 @@ function initCommandPalette() {
 
   const navPages = [
     { title: 'Home Showcase', page: 'home', hash: '', icon: 'fas fa-house', cat: 'Pages' },
-    { title: 'Projects Lab (21 Systems)', page: 'projects', hash: '', icon: 'fas fa-code-branch', cat: 'Pages' },
-    { title: 'Interactive System Pipelines', page: 'projects', hash: '#architecture', icon: 'fas fa-diagram-project', cat: 'Pages' },
+    { title: 'Projects Lab (25 Systems)', page: 'projects', hash: '', icon: 'fas fa-code-branch', cat: 'Pages' },
+    { title: 'Interactive System Pipelines (4 Workflows)', page: 'projects', hash: '#architecture', icon: 'fas fa-diagram-project', cat: 'Pages' },
     { title: 'Research & IEEE Publications (9 Papers)', page: 'research', hash: '', icon: 'fas fa-book-open', cat: 'Pages' },
     { title: 'Engineering Blog (7 Illustrated Posts)', page: 'blog', hash: '', icon: 'fas fa-newspaper', cat: 'Pages' },
     { title: 'About, Skills & Resume', page: 'about', hash: '', icon: 'fas fa-user', cat: 'Pages' },
     { title: 'Experience & Activities', page: 'about', hash: '#experience', icon: 'fas fa-briefcase', cat: 'Navigation' },
     { title: 'Technical Skills Matrix', page: 'about', hash: '#skills', icon: 'fas fa-layer-group', cat: 'Navigation' },
     { title: 'B.Sc. CSE Curriculum (32 courses)', page: 'about', hash: '#coursework', openDetailsId: 'coursework', icon: 'fas fa-book', cat: 'Navigation' },
-    { title: 'Licenses & Certifications (11)', page: 'about', hash: '#certifications', icon: 'fas fa-certificate', cat: 'Navigation' },
+    { title: 'Licenses & Certifications (13)', page: 'about', hash: '#certifications', icon: 'fas fa-certificate', cat: 'Navigation' },
+    { title: 'Academic & Industry References (3)', page: 'about', hash: '#references', icon: 'fas fa-address-book', cat: 'Navigation' },
     { title: 'Resume PDF & Video Intro', page: 'about', hash: '#resume', icon: 'fas fa-file-pdf', cat: 'Navigation' },
     { title: 'Contact & Collaboration Form', page: 'contact', hash: '', icon: 'fas fa-paper-plane', cat: 'Pages' },
   ];
@@ -908,7 +923,7 @@ function initCommandPalette() {
 
   index.push({
     type: 'action',
-    title: 'Pause / Resume Background Network',
+    title: 'Toggle Reduced Page Motion',
     cat: 'Actions',
     icon: 'fas fa-pause',
     action: () => document.getElementById('motionToggle')?.click(),
@@ -1638,6 +1653,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderEducation();
   renderExperience();
   renderCerts();
+  renderReferences();
   renderContact();
   initProjectModal();
   initVideoFacades();

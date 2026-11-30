@@ -547,7 +547,7 @@ kbd {
   transition: opacity 0.2s ease;
 }
 [data-theme="light"] .cmd-modal-overlay {
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(20, 21, 23, 0.45);
 }
 .cmd-modal-overlay.open {
   opacity: 1;
@@ -810,9 +810,10 @@ kbd {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   align-items: stretch;
-  background:
-    radial-gradient(ellipse 65% 55% at 100% 0%, var(--accent-soft), transparent 72%),
-    var(--surface);
+  background: var(--surface);
+  border-color: var(--border-control);
+  border-top: 2px solid var(--accent);
+}
   border-color: var(--border-control);
 }
 .blog-card--featured .blog-card-media {
@@ -1146,16 +1147,17 @@ kbd {
   text-decoration: underline;
 }
 .page-hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(32px, 4.4vw, 48px);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 4.8vw, 56px);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   color: var(--text);
   margin-bottom: 14px;
 }
 .page-hero-title span {
   color: var(--accent);
+  font-style: italic;
 }
 .page-hero-desc {
   max-width: 66ch;
@@ -1234,10 +1236,10 @@ a.page-hero-pill:hover {
   align-items: stretch;
 }
 .home-cta-band {
-  background:
-    radial-gradient(ellipse 65% 80% at 95% 20%, var(--accent-soft), transparent 72%),
-    var(--surface);
+  position: relative;
+  background: var(--surface);
   border: 1px solid var(--border-control);
+  border-left: 3px solid var(--accent);
   border-radius: var(--radius);
   padding: 32px;
   display: flex;
@@ -1248,9 +1250,9 @@ a.page-hero-pill:hover {
   box-shadow: var(--card-shadow);
 }
 .home-cta-copy h2 {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 3vw, 30px);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 400;
   color: var(--text);
   margin-bottom: 8px;
 }
@@ -1269,8 +1271,8 @@ a.page-hero-pill:hover {
 
 /* Interactive System Architecture Pipeline Explorer */
 .pipeline-explorer {
+  position: relative;
   background: var(--surface);
-  background-image: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), var(--accent-soft), transparent 72%);
   border: 1px solid var(--border-control);
   border-radius: var(--radius);
   padding: 28px;
@@ -1278,6 +1280,26 @@ a.page-hero-pill:hover {
   display: flex;
   flex-direction: column;
   gap: 22px;
+}
+.pipeline-explorer::before,
+.pipeline-explorer::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+.pipeline-explorer::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+}
+.pipeline-explorer::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
 }
 .pipeline-top-bar {
   display: flex;

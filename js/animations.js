@@ -80,7 +80,7 @@ function initCounters() {
 
 function initScrollReveals() {
   const targets = Array.from(document.querySelectorAll(
-    '.skill-card, .paper-card, .project-card, .blog-card, .exp-card, .cert-card, .edu-item, .about-now-card, .pipeline-explorer, .home-cta-band'
+    '.skill-card, .paper-card, .project-card, .blog-card, .exp-card, .cert-card, .ref-card, .edu-item, .about-now-card, .pipeline-explorer, .home-cta-band'
   ));
   if (!targets.length) return;
 

@@ -33,14 +33,16 @@
   <title>Projects Lab | Md. Mehedi Hasan Shuvo</title>
   <link rel="canonical" href="https://mhshuvo.me/projects.html">
   <meta name="description"
-    content="21 AI engineering, LLM agent, grounded RAG, Computer Vision YOLO API, and machine learning projects by Md. Mehedi Hasan Shuvo.">
+    content="25 AI engineering, LLM agent, grounded RAG, Computer Vision YOLO API, and machine learning projects by Md. Mehedi Hasan Shuvo.">
   <meta name="author" content="Md. Mehedi Hasan Shuvo">
+  <meta name="theme-color" content="#101113" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -51,13 +53,11 @@
 <body data-page="projects">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
-
   <header class="site-header">
     <nav id="navbar" aria-label="Primary navigation">
       <div class="nav-container">
         <a href="index.html" class="nav-brand" aria-label="MH Shuvo Home">
-          <span class="brand-text">MH</span><span class="brand-name">SHUVO</span>
+          <span class="brand-text">MH</span> <span class="brand-name">Shuvo</span>
         </a>
         <ul class="nav-menu" id="navMenu">
           <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
@@ -74,8 +74,8 @@
             <i class="fas fa-search" aria-hidden="true"></i>
             <span class="cmd-key-badge"><kbd>Cmd+K</kbd></span>
           </button>
-          <button type="button" class="nav-icon-btn" id="motionToggle" title="Pause background network"
-            aria-label="Pause background network animation" aria-pressed="false">
+          <button type="button" class="nav-icon-btn" id="motionToggle" title="Reduce page motion"
+            aria-label="Reduce page motion" aria-pressed="false">
             <i class="fas fa-pause" aria-hidden="true"></i>
           </button>
           <button type="button" class="theme-toggle" id="themeToggle" title="Toggle color theme"
@@ -102,10 +102,10 @@
           <span>Projects Lab</span>
         </nav>
         <h1 class="page-hero-title">Projects &amp; <span>Systems Lab</span></h1>
-        <p class="page-hero-desc">Interactive pipeline flows alongside 21 shipped builds across healthcare RAG, LangGraph multi-tool agents, FastAPI object detection microservices, and applied ML benchmarks.</p>
+        <p class="page-hero-desc">Interactive pipeline flows alongside 25 shipped builds across healthcare RAG, LangGraph multi-tool agents, FastAPI object detection microservices, and applied ML benchmarks.</p>
         <div class="page-hero-pills">
-          <span class="page-hero-pill"><i class="fas fa-layer-group" aria-hidden="true"></i> 21 Repositories &amp; Apps</span>
-          <span class="page-hero-pill"><i class="fas fa-diagram-project" aria-hidden="true"></i> 3 Interactive Pipelines</span>
+          <span class="page-hero-pill"><i class="fas fa-layer-group" aria-hidden="true"></i> 25 Repositories &amp; Apps</span>
+          <span class="page-hero-pill"><i class="fas fa-diagram-project" aria-hidden="true"></i> 4 Interactive Pipelines</span>
           <span class="page-hero-pill"><i class="fas fa-cloud" aria-hidden="true"></i> Azure &middot; Render &middot; Docker</span>
         </div>
       </div>
@@ -137,7 +137,7 @@
             <button type="button" class="clear-search-btn" id="clearProjectSearch" aria-label="Clear project search"><i
                 class="fas fa-times" aria-hidden="true"></i></button>
           </div>
-          <div class="project-result-count" id="projectResultCount" aria-live="polite">21 of 21 projects</div>
+          <div class="project-result-count" id="projectResultCount" aria-live="polite">25 of 25 projects</div>
         </div>
 
         <div class="project-filters" role="group" aria-label="Filter projects by category">
@@ -152,12 +152,12 @@
           <i class="fas fa-folder-open" aria-hidden="true"></i>
           <h3>No matching projects found</h3>
           <p>No project matches your current search or category selection.</p>
-          <button type="button" class="btn-reset-filter" id="resetProjectsFilterBtn">Show all 21 projects</button>
+          <button type="button" class="btn-reset-filter" id="resetProjectsFilterBtn">Show all 25 projects</button>
         </div>
 
         <div class="projects-grid" id="projectsGrid"></div>
         <div class="grid-toggle-wrap hidden" id="projectsToggleWrap">
-          <button type="button" class="btn-view" id="toggleAllProjectsBtn" aria-expanded="false">Show all 21 projects</button>
+          <button type="button" class="btn-view" id="toggleAllProjectsBtn" aria-expanded="false">Show all 25 projects</button>
         </div>
       </div>
     </section>

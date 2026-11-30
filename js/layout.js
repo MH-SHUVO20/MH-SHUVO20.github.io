@@ -19,7 +19,7 @@
     footer.innerHTML = `
       <div class="footer-grid">
         <div class="footer-brand">
-          <div class="footer-logo">MH <span>SHUVO</span></div>
+          <div class="footer-logo">MH <span>Shuvo</span></div>
           <p>AI Engineer &amp; Researcher. B.Sc. CSE (AIUB, 2026), Dhaka, Bangladesh.</p>
           <div class="footer-socials">
             <a href="https://github.com/MH-SHUVO20" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub profile"><i class="fab fa-github" aria-hidden="true"></i></a>
