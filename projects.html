@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src  'self'
+                https://www.youtube.com;
+    style-src   'self' 'unsafe-inline'
+                https://fonts.googleapis.com
+                https://cdnjs.cloudflare.com;
+    font-src    'self' data:
+                https://fonts.gstatic.com
+                https://cdnjs.cloudflare.com;
+    img-src     'self' data: blob:
+                https://img.youtube.com
+                https://i.ytimg.com;
+    connect-src 'self' https://api.github.com https://api.web3forms.com;
+    frame-src   'self'
+                https://www.youtube.com
+                https://www.youtube-nocookie.com
+                https://drive.google.com;
+    object-src  'self';
+    base-uri    'self';
+    form-action 'self' https://api.web3forms.com;
+  ">
+  <script src="js/theme-init.js"></script>
+  <title>Projects Lab | Md. Mehedi Hasan Shuvo</title>
+  <link rel="canonical" href="https://mhshuvo.me/projects.html">
+  <meta name="description"
+    content="21 AI engineering, LLM agent, grounded RAG, Computer Vision YOLO API, and machine learning projects by Md. Mehedi Hasan Shuvo.">
+  <meta name="author" content="Md. Mehedi Hasan Shuvo">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+
+<body data-page="projects">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <canvas id="neuralCanvas" class="neural-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <nav id="navbar" aria-label="Primary navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-brand" aria-label="MH Shuvo Home">
+          <span class="brand-text">MH</span><span class="brand-name">SHUVO</span>
+        </a>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html" class="nav-link" data-page="home">Home</a></li>
+          <li><a href="projects.html" class="nav-link active" data-page="projects" aria-current="page">Projects</a></li>
+          <li><a href="research.html" class="nav-link" data-page="research">Research</a></li>
+          <li><a href="blog.html" class="nav-link" data-page="blog">Blog</a></li>
+          <li><a href="about.html" class="nav-link" data-page="about">About</a></li>
+          <li class="nav-mobile-only"><a href="about.html#resume" class="nav-link">Resume</a></li>
+          <li><a href="contact.html" class="nav-link" data-page="contact">Contact</a></li>
+        </ul>
+        <div class="nav-right">
+          <button type="button" class="nav-cmd-btn" id="cmdPaletteTrigger" title="Search site and posts (Cmd+K / Ctrl+K)"
+            aria-label="Open search and command palette">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <span class="cmd-key-badge"><kbd>Cmd+K</kbd></span>
+          </button>
+          <button type="button" class="nav-icon-btn" id="motionToggle" title="Pause background network"
+            aria-label="Pause background network animation" aria-pressed="false">
+            <i class="fas fa-pause" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="theme-toggle" id="themeToggle" title="Toggle color theme"
+            aria-label="Toggle color theme" aria-pressed="false">
+            <i class="fas fa-moon" aria-hidden="true"></i>
+          </button>
+          <a href="about.html#resume" class="nav-cta-btn">Resume</a>
+          <button type="button" class="hamburger" id="hamburger" aria-label="Open navigation menu"
+            aria-controls="navMenu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="nav-progress" id="navProgress" aria-hidden="true"></div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Projects Lab</span>
+        </nav>
+        <h1 class="page-hero-title">Projects &amp; <span>Systems Lab</span></h1>
+        <p class="page-hero-desc">Interactive pipeline flows alongside 21 shipped builds across healthcare RAG, LangGraph multi-tool agents, FastAPI object detection microservices, and applied ML benchmarks.</p>
+        <div class="page-hero-pills">
+          <span class="page-hero-pill"><i class="fas fa-layer-group" aria-hidden="true"></i> 21 Repositories &amp; Apps</span>
+          <span class="page-hero-pill"><i class="fas fa-diagram-project" aria-hidden="true"></i> 3 Interactive Pipelines</span>
+          <span class="page-hero-pill"><i class="fas fa-cloud" aria-hidden="true"></i> Azure &middot; Render &middot; Docker</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="surface-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">System Architecture <span>Explorer</span></h2>
+          <p class="section-desc">Select a deployed architecture below and inspect each execution stage, safety guardrail, and structured payload.</p>
+        </div>
+        <div class="pipeline-explorer" id="pipelineExplorer"></div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">All Shipped <span>Projects</span></h2>
+          <p class="section-desc">Filter by engineering domain, search tools or frameworks, and inspect live apps, demos, and source links.</p>
+        </div>
+
+        <div class="projects-ctrl-row">
+          <div class="project-search-box">
+            <label for="projectSearchInput" class="sr-only">Search projects</label>
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="text" id="projectSearchInput"
+              placeholder="Search projects (YOLO, LangGraph, FastAPI...)">
+            <button type="button" class="clear-search-btn" id="clearProjectSearch" aria-label="Clear project search"><i
+                class="fas fa-times" aria-hidden="true"></i></button>
+          </div>
+          <div class="project-result-count" id="projectResultCount" aria-live="polite">21 of 21 projects</div>
+        </div>
+
+        <div class="project-filters" role="group" aria-label="Filter projects by category">
+          <button type="button" class="proj-filter active" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" class="proj-filter" data-cat="cv" aria-pressed="false">Computer Vision</button>
+          <button type="button" class="proj-filter" data-cat="llm" aria-pressed="false">LLM / NLP</button>
+          <button type="button" class="proj-filter" data-cat="web" aria-pressed="false">Web / Systems</button>
+          <button type="button" class="proj-filter" data-cat="ml" aria-pressed="false">Machine Learning</button>
+        </div>
+
+        <div class="projects-empty-state hidden" id="projectsEmptyState" role="status" aria-live="polite">
+          <i class="fas fa-folder-open" aria-hidden="true"></i>
+          <h3>No matching projects found</h3>
+          <p>No project matches your current search or category selection.</p>
+          <button type="button" class="btn-reset-filter" id="resetProjectsFilterBtn">Show all 21 projects</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+        <div class="grid-toggle-wrap hidden" id="projectsToggleWrap">
+          <button type="button" class="btn-view" id="toggleAllProjectsBtn" aria-expanded="false">Show all 21 projects</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalHeading">
+    <div class="modal-box" id="projectModalBox">
+      <button type="button" class="modal-close" id="closeProjectModal" aria-label="Close project modal"><i
+          class="fas fa-times" aria-hidden="true"></i></button>
+      <div class="modal-content" id="projectModalContent"></div>
+    </div>
+  </div>
+
+  <script defer src="js/blog-data.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/layout.js"></script>
+  <script defer src="js/viewport.js"></script>
+  <script defer src="js/canvas.js"></script>
+  <script defer src="js/animations.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/features.js"></script>
+</body>
+
+</html>

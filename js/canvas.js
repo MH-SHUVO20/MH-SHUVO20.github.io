@@ -1,4 +1,4 @@
-/* Parallax synaptic network canvas with reduced-motion and pause controls */
+/* Parallax synaptic network canvas with click-ripple physics and opt-out motion control */
 
 (function initNeuralCanvas() {
   const canvas = document.getElementById('neuralCanvas');
@@ -15,6 +15,10 @@
   let height = window.innerHeight;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
   let particles = [];
+  let ripples = [];
+  let lastScrollY = window.scrollY;
+  let scrollBoost = 0;
+
   const maxDistance = 152;
   const mouse = { x: null, y: null, radius: 165, normX: 0, normY: 0, lerpX: 0, lerpY: 0 };
   let isVisible = true;
@@ -26,7 +30,7 @@
       this.x = Math.random() * width;
       this.y = Math.random() * height;
       this.radius = (Math.random() * 1.3 + 1.0) * (0.65 + this.depth * 0.55);
-      const speed = (Math.random() * 0.3 + 0.14) * this.depth;
+      const speed = (Math.random() * 0.32 + 0.14) * this.depth;
       const angle = Math.random() * Math.PI * 2;
       this.vx = Math.cos(angle) * speed;
       this.vy = Math.sin(angle) * speed;
@@ -43,7 +47,7 @@
 
     update() {
       this.x += this.vx;
-      this.y += this.vy;
+      this.y += this.vy - scrollBoost * 0.14 * this.depth;
 
       if (this.x < 0) this.x = width;
       else if (this.x > width) this.x = 0;
@@ -125,6 +129,22 @@
     }
   }
 
+  function drawRipples(isDark) {
+    if (!ripples.length) return;
+    ripples = ripples.filter(r => r.alpha > 0.015);
+    ripples.forEach(r => {
+      r.radius += 3.6;
+      r.alpha *= 0.94;
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = isDark
+        ? `rgba(45, 212, 191, ${r.alpha})`
+        : `rgba(15, 118, 110, ${r.alpha * 0.85})`;
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+    });
+  }
+
   function drawStaticFrame() {
     ctx.clearRect(0, 0, width, height);
     const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
@@ -148,6 +168,7 @@
     }
     mouse.lerpX += (mouse.normX - mouse.lerpX) * 0.06;
     mouse.lerpY += (mouse.normY - mouse.lerpY) * 0.06;
+    scrollBoost *= 0.9;
 
     ctx.clearRect(0, 0, width, height);
     const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
@@ -156,6 +177,7 @@
       particles[i].update();
       particles[i].draw(isDark);
     }
+    drawRipples(isDark);
     animId = requestAnimationFrame(renderLoop);
   }
 
@@ -179,8 +201,13 @@
 
   function syncToggleUI() {
     const btn = document.getElementById('motionToggle');
-    if (!btn) return;
     const paused = prefersReduced || userPaused;
+    if (paused) {
+      document.documentElement.setAttribute('data-reduce-motion', 'true');
+    } else {
+      document.documentElement.removeAttribute('data-reduce-motion');
+    }
+    if (!btn) return;
     btn.setAttribute('aria-pressed', String(paused));
     btn.setAttribute('aria-label', paused ? 'Resume background network animation' : 'Pause background network animation');
     btn.title = paused ? 'Resume background network' : 'Pause background network';
@@ -191,13 +218,14 @@
 
   function setupToggle() {
     const btn = document.getElementById('motionToggle');
-    if (!btn) return;
     syncToggleUI();
+    if (!btn) return;
     btn.addEventListener('click', () => {
       userPaused = !userPaused;
       localStorage.setItem('mhshuvo-canvas-paused', String(userPaused));
       syncToggleUI();
       if (userPaused || prefersReduced) {
+        ripples = [];
         stopLoop();
         drawStaticFrame();
       } else if (isVisible && !animId) {
@@ -212,11 +240,23 @@
     resizeTimer = setTimeout(resize, 150);
   });
 
+  window.addEventListener('scroll', () => {
+    const nextY = window.scrollY;
+    scrollBoost = Math.max(-18, Math.min(18, nextY - lastScrollY));
+    lastScrollY = nextY;
+  }, { passive: true });
+
   window.addEventListener('mousemove', e => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
     mouse.normX = (e.clientX / Math.max(width, 1) - 0.5) * 2;
     mouse.normY = (e.clientY / Math.max(height, 1) - 0.5) * 2;
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', e => {
+    if (prefersReduced || userPaused) return;
+    if (ripples.length >= 4) ripples.shift();
+    ripples.push({ x: e.clientX, y: e.clientY, radius: 10, alpha: 0.42 });
   }, { passive: true });
 
   window.addEventListener('mouseleave', () => {

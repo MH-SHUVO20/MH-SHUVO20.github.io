@@ -148,6 +148,46 @@ function renderSkills() {
   });
 }
 
+function createPaperCard(p) {
+  const card = document.createElement('div');
+  card.className = 'paper-card';
+  card.dataset.num = p.num;
+  card.dataset.title = (p.title || '').toLowerCase();
+  card.dataset.venue = (p.venue || '').toLowerCase();
+
+  const badgesHTML = p.badges.map(b => {
+    const cls = ['Published', 'CORE RANKED', 'First Author'].includes(b) ? 'paper-badge' : 'paper-badge review';
+    return `<span class="${cls}">${escapeHTML(b)}</span>`;
+  }).join('');
+
+  const linkHTML = p.link
+    ? `<a href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer" class="paper-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> IEEE Xplore</a>`
+    : `<span class="paper-status-note">Indexing pending</span>`;
+
+  const citeBtn = p.bibtex ? `
+    <button type="button" class="cite-btn open-bibtex-modal" data-num="${escapeHTML(p.num)}" title="View BibTeX citation">
+      <i class="fas fa-quote-left" aria-hidden="true"></i> BibTeX
+    </button>
+  ` : '';
+
+  card.innerHTML = `
+    <div class="paper-idx">${escapeHTML(p.num)}</div>
+    <div class="paper-body">
+      <h3>${escapeHTML(p.title)}</h3>
+      <div class="paper-meta">
+        <span class="paper-venue">${escapeHTML(p.venue)}</span>
+        ${badgesHTML}
+        ${p.doi ? `<span class="paper-badge review">DOI: ${escapeHTML(p.doi)}</span>` : ''}
+      </div>
+    </div>
+    <div class="paper-actions">
+      ${linkHTML}
+      ${citeBtn}
+    </div>
+  `;
+  return card;
+}
+
 function renderResearch() {
   const list = document.getElementById('researchList');
   if (!list) return;
@@ -158,43 +198,7 @@ function renderResearch() {
 
   list.innerHTML = '';
   PORTFOLIO_DATA.research.forEach(p => {
-    const card = document.createElement('div');
-    card.className = 'paper-card';
-    card.dataset.num = p.num;
-    card.dataset.title = (p.title || '').toLowerCase();
-    card.dataset.venue = (p.venue || '').toLowerCase();
-
-    const badgesHTML = p.badges.map(b => {
-      const cls = ['Published', 'CORE RANKED', 'First Author'].includes(b) ? 'paper-badge' : 'paper-badge review';
-      return `<span class="${cls}">${escapeHTML(b)}</span>`;
-    }).join('');
-
-    const linkHTML = p.link
-      ? `<a href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer" class="paper-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> IEEE Xplore</a>`
-      : `<span class="paper-status-note">Indexing pending</span>`;
-
-    const citeBtn = p.bibtex ? `
-      <button type="button" class="cite-btn open-bibtex-modal" data-num="${escapeHTML(p.num)}" title="View BibTeX citation">
-        <i class="fas fa-quote-left" aria-hidden="true"></i> BibTeX
-      </button>
-    ` : '';
-
-    card.innerHTML = `
-      <div class="paper-idx">${escapeHTML(p.num)}</div>
-      <div class="paper-body">
-        <h3>${escapeHTML(p.title)}</h3>
-        <div class="paper-meta">
-          <span class="paper-venue">${escapeHTML(p.venue)}</span>
-          ${badgesHTML}
-          ${p.doi ? `<span class="paper-badge review">DOI: ${escapeHTML(p.doi)}</span>` : ''}
-        </div>
-      </div>
-      <div class="paper-actions">
-        ${linkHTML}
-        ${citeBtn}
-      </div>
-    `;
-    list.appendChild(card);
+    list.appendChild(createPaperCard(p));
   });
 }
 
@@ -328,6 +332,105 @@ function applyProjectFilters() {
   }
 }
 
+function createProjectCard(p, options = {}) {
+  const { crossPage = false } = options;
+  const card = document.createElement('article');
+  card.className = `project-card${p.featured ? ' project-card--featured' : ''}`;
+  card.dataset.cat = p.cat;
+  card.dataset.search = `${p.title} ${p.description} ${p.kicker || ''} ${(p.stack || []).join(' ')} ${p.catLabel || ''}`;
+
+  const title = escapeHTML(p.title);
+  const catLabel = escapeHTML(p.catLabel);
+  const badge = getProjectBadge(p);
+  const idEnc = encodeURIComponent(p.id);
+
+  let mediaHTML = '';
+  if (p.image) {
+    if (crossPage) {
+      mediaHTML = `
+        <a href="projects.html#project/${idEnc}" class="project-media-btn" aria-label="Open ${title} details">
+          <img src="${escapeHTML(p.image)}" alt="${title} interface screenshot" width="800" height="349" class="project-thumb" loading="lazy" decoding="async">
+          <div class="project-overlay" aria-hidden="true"></div>
+          ${p.video ? '<span class="project-play-badge"><i class="fas fa-play" aria-hidden="true"></i> Demo Video</span>' : ''}
+        </a>`;
+    } else {
+      mediaHTML = `
+        <button type="button" class="project-media-btn open-project-modal" data-id="${escapeHTML(p.id)}" aria-label="Open ${title} details">
+          <img src="${escapeHTML(p.image)}" alt="${title} interface screenshot" width="800" height="349" class="project-thumb" loading="lazy" decoding="async">
+          <div class="project-overlay" aria-hidden="true"></div>
+          ${p.video ? '<span class="project-play-badge"><i class="fas fa-play" aria-hidden="true"></i> Demo Video</span>' : ''}
+        </button>`;
+    }
+  }
+
+  const headHTML = `
+    <div class="project-card-head">
+      <span class="project-cat-chip">${catLabel}</span>
+      <span class="proj-avail-badge ${badge.cls}">
+        <i class="${badge.icon}" aria-hidden="true"></i>
+        <span>${escapeHTML(badge.label)}</span>
+      </span>
+    </div>`;
+
+  const stackHTML = (p.stack || []).map(s => `<span class="stack-tag">${escapeHTML(s)}</span>`).join('');
+  const kickerHTML = p.kicker ? `<div class="project-kicker">${escapeHTML(p.kicker)}</div>` : '';
+  const impactHTML = p.impact ? `<div class="project-impact">${escapeHTML(p.impact)}</div>` : '';
+
+  let metricsHTML = '';
+  if (p.featured && p.id === 'nirovaai') {
+    metricsHTML = `
+      <div class="project-metric-strip">
+        <div class="pm-metric"><i class="fas fa-notes-medical" aria-hidden="true"></i> <span><strong>41+</strong> Workflows</span></div>
+        <div class="pm-metric"><i class="fas fa-layer-group" aria-hidden="true"></i> <span><strong>RAG + Vision</strong> AI</span></div>
+        <div class="pm-metric"><i class="fas fa-cloud" aria-hidden="true"></i> <span><strong>Azure</strong> Container Apps</span></div>
+      </div>`;
+  }
+
+  const docsHTML = p.docs && p.docs !== p.github
+    ? `<a href="${escapeHTML(p.docs)}" target="_blank" rel="noopener noreferrer" class="proj-btn"><i class="fas fa-book-open" aria-hidden="true"></i> Docs</a>`
+    : '';
+  const demoHTML = p.demo
+    ? `<a href="${escapeHTML(p.demo)}" target="_blank" rel="noopener noreferrer" class="proj-btn ${p.featured ? 'primary' : ''}"><i class="fas fa-external-link-alt" aria-hidden="true"></i> ${p.featured ? 'Open Live App' : 'Open API Docs'}</a>`
+    : '';
+  const detailsBtn = crossPage
+    ? `<a href="projects.html#project/${idEnc}" class="proj-btn ${!p.demo && !p.featured ? 'primary' : ''}"><i class="fas fa-expand-alt" aria-hidden="true"></i> ${p.video ? 'Details & Video' : 'Project Details'}</a>`
+    : `<button type="button" class="proj-btn ${!p.demo && !p.featured ? 'primary' : ''} open-project-modal" data-id="${escapeHTML(p.id)}"><i class="fas fa-expand-alt" aria-hidden="true"></i> ${p.video ? 'Details & Video' : 'Project Details'}</button>`;
+  const githubHTML = p.github
+    ? `<a href="${escapeHTML(p.github)}" target="_blank" rel="noopener noreferrer" class="proj-btn"><i class="fab fa-github" aria-hidden="true"></i> Source</a>`
+    : '';
+
+  const contentBlock = `
+    ${headHTML}
+    <div class="project-body">
+      ${kickerHTML}
+      <h3>${title}</h3>
+      <p>${escapeHTML(p.description)}</p>
+      ${metricsHTML}
+      ${impactHTML}
+      <div class="project-stack">${stackHTML}</div>
+      <div class="project-footer">
+        ${demoHTML}
+        ${detailsBtn}
+        ${githubHTML}
+        ${docsHTML}
+      </div>
+    </div>
+  `;
+
+  card.innerHTML = p.featured
+    ? `${mediaHTML}<div class="project-featured-main">${contentBlock}</div>`
+    : `${mediaHTML}${contentBlock}`;
+
+  card.querySelectorAll('img.project-thumb').forEach(img => {
+    img.addEventListener('error', () => {
+      const btn = img.closest('.project-media-btn');
+      if (btn) btn.remove();
+    }, { once: true });
+  });
+
+  return card;
+}
+
 function renderProjects() {
   const grid = document.getElementById('projectsGrid');
   if (!grid) return;
@@ -342,91 +445,7 @@ function renderProjects() {
   );
 
   projects.forEach(p => {
-    const card = document.createElement('article');
-    card.className = `project-card${p.featured ? ' project-card--featured' : ''}`;
-    card.dataset.cat = p.cat;
-    card.dataset.search = `${p.title} ${p.description} ${p.kicker || ''} ${(p.stack || []).join(' ')} ${p.catLabel || ''}`;
-
-    const title = escapeHTML(p.title);
-    const catLabel = escapeHTML(p.catLabel);
-    const badge = getProjectBadge(p);
-
-    let mediaHTML = '';
-    if (p.image) {
-      mediaHTML = `
-        <button type="button" class="project-media-btn open-project-modal" data-id="${escapeHTML(p.id)}" aria-label="Open ${title} details">
-          <img src="${escapeHTML(p.image)}" alt="${title} interface screenshot" width="800" height="349" class="project-thumb" loading="lazy" decoding="async">
-          <div class="project-overlay" aria-hidden="true"></div>
-          ${p.video ? '<span class="project-play-badge"><i class="fas fa-play" aria-hidden="true"></i> Demo Video</span>' : ''}
-        </button>`;
-    }
-
-    const headHTML = `
-      <div class="project-card-head">
-        <span class="project-cat-chip">${catLabel}</span>
-        <span class="proj-avail-badge ${badge.cls}">
-          <i class="${badge.icon}" aria-hidden="true"></i>
-          <span>${escapeHTML(badge.label)}</span>
-        </span>
-      </div>`;
-
-    const stackHTML = (p.stack || []).map(s => `<span class="stack-tag">${escapeHTML(s)}</span>`).join('');
-    const kickerHTML = p.kicker ? `<div class="project-kicker">${escapeHTML(p.kicker)}</div>` : '';
-    const impactHTML = p.impact ? `<div class="project-impact">${escapeHTML(p.impact)}</div>` : '';
-
-    let metricsHTML = '';
-    if (p.featured && p.id === 'nirovaai') {
-      metricsHTML = `
-        <div class="project-metric-strip">
-          <div class="pm-metric"><i class="fas fa-notes-medical" aria-hidden="true"></i> <span><strong>41+</strong> Workflows</span></div>
-          <div class="pm-metric"><i class="fas fa-layer-group" aria-hidden="true"></i> <span><strong>RAG + Vision</strong> AI</span></div>
-          <div class="pm-metric"><i class="fas fa-cloud" aria-hidden="true"></i> <span><strong>Azure</strong> Container Apps</span></div>
-        </div>`;
-    }
-
-    const docsHTML = p.docs && p.docs !== p.github
-      ? `<a href="${escapeHTML(p.docs)}" target="_blank" rel="noopener noreferrer" class="proj-btn"><i class="fas fa-book-open" aria-hidden="true"></i> Docs</a>`
-      : '';
-    const demoHTML = p.demo
-      ? `<a href="${escapeHTML(p.demo)}" target="_blank" rel="noopener noreferrer" class="proj-btn ${p.featured ? 'primary' : ''}"><i class="fas fa-external-link-alt" aria-hidden="true"></i> ${p.featured ? 'Open Live App' : 'Open API Docs'}</a>`
-      : '';
-    const detailsBtn = `
-      <button type="button" class="proj-btn ${!p.demo && !p.featured ? 'primary' : ''} open-project-modal" data-id="${escapeHTML(p.id)}">
-        <i class="fas fa-expand-alt" aria-hidden="true"></i> ${p.video ? 'Details & Video' : 'Project Details'}
-      </button>`;
-    const githubHTML = p.github
-      ? `<a href="${escapeHTML(p.github)}" target="_blank" rel="noopener noreferrer" class="proj-btn"><i class="fab fa-github" aria-hidden="true"></i> Source</a>`
-      : '';
-
-    const contentBlock = `
-      ${headHTML}
-      <div class="project-body">
-        ${kickerHTML}
-        <h3>${title}</h3>
-        <p>${escapeHTML(p.description)}</p>
-        ${metricsHTML}
-        ${impactHTML}
-        <div class="project-stack">${stackHTML}</div>
-        <div class="project-footer">
-          ${demoHTML}
-          ${detailsBtn}
-          ${githubHTML}
-          ${docsHTML}
-        </div>
-      </div>
-    `;
-
-    card.innerHTML = p.featured
-      ? `${mediaHTML}<div class="project-featured-main">${contentBlock}</div>`
-      : `${mediaHTML}${contentBlock}`;
-    grid.appendChild(card);
-
-    card.querySelectorAll('img.project-thumb').forEach(img => {
-      img.addEventListener('error', () => {
-        const btn = img.closest('.project-media-btn');
-        if (btn) btn.remove();
-      }, { once: true });
-    });
+    grid.appendChild(createProjectCard(p, { crossPage: false }));
   });
 
   document.getElementById('toggleAllProjectsBtn')?.addEventListener('click', () => {
@@ -638,20 +657,18 @@ function initProjectModal() {
   const modal = document.getElementById('projectModal');
   const content = document.getElementById('projectModalContent');
   const closeBtn = document.getElementById('closeProjectModal');
-  if (!modal || !content) return;
+  if (!modal || !content || !window.PORTFOLIO_DATA?.projects) return;
 
   const dialog = setupModalDialog(modal, () => {
+    if (window.location.hash.startsWith('#project/')) {
+      history.replaceState(null, '', window.location.pathname);
+    }
     setTimeout(() => {
       if (!modal.classList.contains('open')) content.innerHTML = '';
     }, 200);
   });
 
-  document.addEventListener('click', e => {
-    const trigger = e.target.closest('.open-project-modal');
-    if (!trigger) return;
-    e.preventDefault();
-
-    const id = trigger.dataset.id;
+  function openProject(id, triggerEl, syncHash) {
     const project = PORTFOLIO_DATA.projects.find(p => p.id === id);
     if (!project) return;
 
@@ -704,13 +721,42 @@ function initProjectModal() {
       }, { once: true });
     });
 
-    dialog.open(trigger);
+    if (syncHash) {
+      history.replaceState(null, '', `#project/${encodeURIComponent(project.id)}`);
+    }
+    dialog.open(triggerEl);
+  }
+
+  document.addEventListener('click', e => {
+    const trigger = e.target.closest('.open-project-modal');
+    if (!trigger) return;
+    e.preventDefault();
+    openProject(trigger.dataset.id, trigger, true);
   });
 
+  function checkProjectHash() {
+    const h = window.location.hash || '';
+    if (h.startsWith('#project/')) {
+      const id = decodeURIComponent(h.slice('#project/'.length));
+      if (id) {
+        const trigger = document.querySelector(`.open-project-modal[data-id="${CSS.escape(id)}"]`);
+        openProject(id, trigger, false);
+      }
+    }
+  }
+
+  window.addEventListener('hashchange', checkProjectHash);
+  checkProjectHash();
+
+  closeBtn?.addEventListener('click', dialog.close);
+}
+
+function initVideoFacades() {
   document.addEventListener('click', e => {
     const facade = e.target.closest('.video-facade');
     if (!facade) return;
     const src = facade.dataset.src;
+    if (!src) return;
     const youtubeId = getYouTubeId(src);
     const isDriveVideo = src.includes('drive.google.com');
     const iframeSrc = youtubeId
@@ -734,8 +780,6 @@ function initProjectModal() {
       </div>
     `;
   });
-
-  closeBtn?.addEventListener('click', dialog.close);
 }
 
 function initBibtexModal() {
@@ -790,34 +834,54 @@ function initCommandPalette() {
   const index = [];
   const dialog = setupModalDialog(modal);
 
-  const navSections = [
-    { title: 'Home / Hero', section: 'hero', icon: 'fas fa-house', cat: 'Navigation' },
-    { title: 'About & Now', section: 'about', icon: 'fas fa-user', cat: 'Navigation' },
-    { title: 'Selected Projects', section: 'projects', icon: 'fas fa-code-branch', cat: 'Navigation' },
-    { title: 'Research & Publications', section: 'research', icon: 'fas fa-book-open', cat: 'Navigation' },
-    { title: 'Engineering Blog', section: 'blog', icon: 'fas fa-newspaper', cat: 'Navigation' },
-    { title: 'Technical Skills', section: 'skills', icon: 'fas fa-layer-group', cat: 'Navigation' },
-    { title: 'Experience & Activities', section: 'experience', icon: 'fas fa-briefcase', cat: 'Navigation' },
-    { title: 'Academic Education', section: 'education', icon: 'fas fa-graduation-cap', cat: 'Navigation' },
-    { title: 'B.Sc. CSE Curriculum (32 courses)', section: 'coursework', icon: 'fas fa-book', cat: 'Navigation', expandDetails: true },
-    { title: 'Licenses & Certifications', section: 'certifications', icon: 'fas fa-certificate', cat: 'Navigation' },
-    { title: 'Resume & Video Intro', section: 'resume', icon: 'fas fa-file-pdf', cat: 'Navigation' },
-    { title: 'Contact & Links', section: 'contact', icon: 'fas fa-paper-plane', cat: 'Navigation' },
+  const currentPage = document.body.dataset.page || 'home';
+
+  function navigateOrScroll(targetPage, hash, openDetailsId) {
+    if (targetPage === currentPage) {
+      const targetId = (hash || '').replace(/^#/, '');
+      const el = targetId ? document.getElementById(targetId) : null;
+      if (openDetailsId) {
+        const det = document.getElementById(openDetailsId);
+        if (det && det.tagName === 'DETAILS') det.open = true;
+      }
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const pageMap = {
+      home: 'index.html',
+      projects: 'projects.html',
+      research: 'research.html',
+      blog: 'blog.html',
+      about: 'about.html',
+      contact: 'contact.html',
+    };
+    const file = pageMap[targetPage] || 'index.html';
+    window.location.href = `${file}${hash || ''}`;
+  }
+
+  const navPages = [
+    { title: 'Home Showcase', page: 'home', hash: '', icon: 'fas fa-house', cat: 'Pages' },
+    { title: 'Projects Lab (21 Systems)', page: 'projects', hash: '', icon: 'fas fa-code-branch', cat: 'Pages' },
+    { title: 'Interactive System Pipelines', page: 'projects', hash: '#architecture', icon: 'fas fa-diagram-project', cat: 'Pages' },
+    { title: 'Research & IEEE Publications (9 Papers)', page: 'research', hash: '', icon: 'fas fa-book-open', cat: 'Pages' },
+    { title: 'Engineering Blog (7 Illustrated Posts)', page: 'blog', hash: '', icon: 'fas fa-newspaper', cat: 'Pages' },
+    { title: 'About, Skills & Resume', page: 'about', hash: '', icon: 'fas fa-user', cat: 'Pages' },
+    { title: 'Experience & Activities', page: 'about', hash: '#experience', icon: 'fas fa-briefcase', cat: 'Navigation' },
+    { title: 'Technical Skills Matrix', page: 'about', hash: '#skills', icon: 'fas fa-layer-group', cat: 'Navigation' },
+    { title: 'B.Sc. CSE Curriculum (32 courses)', page: 'about', hash: '#coursework', openDetailsId: 'coursework', icon: 'fas fa-book', cat: 'Navigation' },
+    { title: 'Licenses & Certifications (11)', page: 'about', hash: '#certifications', icon: 'fas fa-certificate', cat: 'Navigation' },
+    { title: 'Resume PDF & Video Intro', page: 'about', hash: '#resume', icon: 'fas fa-file-pdf', cat: 'Navigation' },
+    { title: 'Contact & Collaboration Form', page: 'contact', hash: '', icon: 'fas fa-paper-plane', cat: 'Pages' },
   ];
 
-  navSections.forEach(s => {
+  navPages.forEach(s => {
     index.push({
       type: 'nav',
       title: s.title,
       cat: s.cat,
       icon: s.icon,
-      action: () => {
-        const el = document.getElementById(s.section);
-        if (el) {
-          if (s.expandDetails && el.tagName === 'DETAILS') el.open = true;
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      },
+      action: () => navigateOrScroll(s.page, s.hash, s.openDetailsId),
     });
   });
 
@@ -872,10 +936,11 @@ function initCommandPalette() {
       cat: 'Projects',
       icon: 'fas fa-code',
       action: () => {
-        document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => {
-          document.querySelector(`.open-project-modal[data-id="${p.id}"]`)?.click();
-        }, 300);
+        if (currentPage === 'projects' && document.getElementById('projectModal')) {
+          document.querySelector(`.open-project-modal[data-id="${CSS.escape(p.id)}"]`)?.click();
+        } else {
+          window.location.href = `projects.html#project/${encodeURIComponent(p.id)}`;
+        }
       },
     });
   });
@@ -889,7 +954,7 @@ function initCommandPalette() {
       icon: 'fas fa-scroll',
       action: () => {
         if (r.link) window.open(r.link, '_blank', 'noopener,noreferrer');
-        else document.getElementById('research')?.scrollIntoView({ behavior: 'smooth' });
+        else navigateOrScroll('research', '#upcomingResearchSection');
       },
     });
   });
@@ -902,10 +967,11 @@ function initCommandPalette() {
       cat: 'Blog',
       icon: 'fas fa-newspaper',
       action: () => {
-        document.getElementById('blog')?.scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => {
-          document.querySelector(`.open-blog-modal[data-slug="${post.slug}"]`)?.click();
-        }, 300);
+        if (currentPage === 'blog' && document.getElementById('blogModal')) {
+          document.querySelector(`.open-blog-modal[data-slug="${CSS.escape(post.slug)}"]`)?.click();
+        } else {
+          window.location.href = `blog.html#blog/${encodeURIComponent(post.slug)}`;
+        }
       },
     });
   });
@@ -1128,6 +1194,55 @@ function applyBlogFilters() {
   if (emptyState) emptyState.classList.toggle('hidden', visibleCount > 0);
 }
 
+function createBlogCard(post, options = {}) {
+  const { crossPage = false, forceRegular = false } = options;
+  const card = document.createElement('article');
+  card.className = `blog-card${post.featured && !forceRegular ? ' blog-card--featured' : ''}`;
+  card.dataset.cat = post.cat;
+  card.dataset.search = `${post.title} ${post.summary} ${post.catLabel} ${(post.tags || []).join(' ')}`;
+
+  const slugEnc = encodeURIComponent(post.slug);
+  const articleHref = `blog.html#blog/${slugEnc}`;
+
+  const mediaHTML = post.coverImage
+    ? crossPage
+      ? `
+        <a href="${articleHref}" class="blog-card-media" aria-label="Read article: ${escapeHTML(post.title)}">
+          <img src="${escapeHTML(post.coverImage)}" alt="${escapeHTML(post.coverAlt || post.title)}" class="blog-card-thumb" width="1200" height="675" loading="lazy" decoding="async">
+        </a>`
+      : `
+        <button type="button" class="blog-card-media open-blog-modal" data-slug="${escapeHTML(post.slug)}" aria-label="Read article: ${escapeHTML(post.title)}">
+          <img src="${escapeHTML(post.coverImage)}" alt="${escapeHTML(post.coverAlt || post.title)}" class="blog-card-thumb" width="1200" height="675" loading="lazy" decoding="async">
+        </button>`
+    : '';
+
+  const tagsHTML = (post.tags || []).map(t => `<span class="stack-tag">${escapeHTML(t)}</span>`).join('');
+  const readAction = crossPage
+    ? `<a href="${articleHref}" class="blog-read-btn"><i class="fas fa-book-open" aria-hidden="true"></i> Read Article</a>`
+    : `<button type="button" class="blog-read-btn open-blog-modal" data-slug="${escapeHTML(post.slug)}"><i class="fas fa-book-open" aria-hidden="true"></i> Read Article</button>`;
+
+  card.innerHTML = `
+    ${mediaHTML}
+    <div class="blog-card-body">
+      <div class="blog-card-meta">
+        <span class="blog-cat-chip">${escapeHTML(post.catLabel)}</span>
+        <span class="blog-date">${escapeHTML(post.date)}</span>
+        <span class="blog-read-time">${escapeHTML(post.readTime)}</span>
+      </div>
+      <h3>${escapeHTML(post.title)}</h3>
+      <p>${escapeHTML(post.summary)}</p>
+      <div class="blog-card-footer">${tagsHTML}</div>
+      <div class="blog-card-actions">
+        ${readAction}
+        <button type="button" class="blog-share-btn copy-blog-link" data-slug="${escapeHTML(post.slug)}" title="Copy link to article" aria-label="Copy link to ${escapeHTML(post.title)}">
+          <i class="fas fa-link" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  `;
+  return card;
+}
+
 function renderBlog() {
   const grid = document.getElementById('blogGrid');
   if (!grid) return;
@@ -1139,41 +1254,7 @@ function renderBlog() {
   grid.innerHTML = '';
   const posts = [...PORTFOLIO_DATA.blog];
   posts.forEach(post => {
-    const card = document.createElement('article');
-    card.className = `blog-card${post.featured ? ' blog-card--featured' : ''}`;
-    card.dataset.cat = post.cat;
-    card.dataset.search = `${post.title} ${post.summary} ${post.catLabel} ${(post.tags || []).join(' ')}`;
-
-    const mediaHTML = post.coverImage
-      ? `
-        <button type="button" class="blog-card-media open-blog-modal" data-slug="${escapeHTML(post.slug)}" aria-label="Read article: ${escapeHTML(post.title)}">
-          <img src="${escapeHTML(post.coverImage)}" alt="${escapeHTML(post.coverAlt || post.title)}" class="blog-card-thumb" width="1200" height="675" loading="lazy" decoding="async">
-        </button>`
-      : '';
-
-    const tagsHTML = (post.tags || []).map(t => `<span class="stack-tag">${escapeHTML(t)}</span>`).join('');
-    card.innerHTML = `
-      ${mediaHTML}
-      <div class="blog-card-body">
-        <div class="blog-card-meta">
-          <span class="blog-cat-chip">${escapeHTML(post.catLabel)}</span>
-          <span class="blog-date">${escapeHTML(post.date)}</span>
-          <span class="blog-read-time">${escapeHTML(post.readTime)}</span>
-        </div>
-        <h3>${escapeHTML(post.title)}</h3>
-        <p>${escapeHTML(post.summary)}</p>
-        <div class="blog-card-footer">${tagsHTML}</div>
-        <div class="blog-card-actions">
-          <button type="button" class="blog-read-btn open-blog-modal" data-slug="${escapeHTML(post.slug)}">
-            <i class="fas fa-book-open" aria-hidden="true"></i> Read Article
-          </button>
-          <button type="button" class="blog-share-btn copy-blog-link" data-slug="${escapeHTML(post.slug)}" title="Copy link to article" aria-label="Copy link to ${escapeHTML(post.title)}">
-            <i class="fas fa-link" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
-    `;
-    grid.appendChild(card);
+    grid.appendChild(createBlogCard(post, { crossPage: false, forceRegular: false }));
   });
 
   document.querySelectorAll('.blog-filter').forEach(btn => {
@@ -1382,6 +1463,168 @@ function initBlogModal() {
   closeBtn?.addEventListener('click', dialog.close);
 }
 
+function renderPipelineExplorer() {
+  const host = document.getElementById('pipelineExplorer');
+  const pipelines = window.PORTFOLIO_DATA?.pipelines;
+  if (!host || !Array.isArray(pipelines) || !pipelines.length) return;
+
+  let activePipelineIdx = 0;
+  let activeStepIdx = 0;
+  let autoTimer = null;
+
+  function isReduced() {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.getAttribute('data-reduce-motion') === 'true';
+  }
+
+  function stopAuto() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+    const btn = host.querySelector('#pipelineAutoBtn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', 'false');
+      btn.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i> Auto-Step';
+    }
+  }
+
+  function render() {
+    const pipe = pipelines[activePipelineIdx];
+    const step = pipe.steps[activeStepIdx] || pipe.steps[0];
+    const animated = !isReduced();
+
+    const tabsHTML = pipelines.map((pl, idx) => `
+      <button type="button" class="pipeline-tab${idx === activePipelineIdx ? ' active' : ''}" data-pipe-idx="${idx}" aria-pressed="${idx === activePipelineIdx}">
+        <span>${escapeHTML(pl.tabLabel)}</span>
+      </button>
+    `).join('');
+
+    const stagesHTML = pipe.steps.map((st, idx) => `
+      <button type="button" class="pipeline-stage-btn${idx === activeStepIdx ? ' active' : ''}" data-step-idx="${idx}" aria-pressed="${idx === activeStepIdx}">
+        <span class="pipeline-stage-num">Stage 0${idx + 1}</span>
+        <span class="pipeline-stage-name">${escapeHTML(st.short.replace(/^\d+\.\s*/, ''))}</span>
+      </button>
+    `).join('');
+
+    host.innerHTML = `
+      <div class="pipeline-top-bar">
+        <div class="pipeline-tabs" role="group" aria-label="Select architecture pipeline">${tabsHTML}</div>
+        <button type="button" class="pipeline-auto-btn" id="pipelineAutoBtn" aria-pressed="${Boolean(autoTimer)}">
+          <i class="fas ${autoTimer ? 'fa-pause' : 'fa-play'}" aria-hidden="true"></i>
+          <span>${autoTimer ? 'Pause Cycle' : 'Auto-Step'}</span>
+        </button>
+      </div>
+      <div class="pipeline-head">
+        <h3>${escapeHTML(pipe.title)}</h3>
+        <p>${escapeHTML(pipe.summary)}</p>
+      </div>
+      <div class="pipeline-rail-wrap">
+        <svg class="pipeline-svg-rail" viewBox="0 0 800 6" preserveAspectRatio="none" aria-hidden="true">
+          <line x1="0" y1="3" x2="800" y2="3" class="pipeline-flow-base"></line>
+          <line x1="0" y1="3" x2="800" y2="3" class="pipeline-flow-line${animated ? ' is-animated' : ''}"></line>
+        </svg>
+        <div class="pipeline-stages" role="group" aria-label="Pipeline stages">${stagesHTML}</div>
+      </div>
+      <div class="pipeline-inspector" aria-live="polite">
+        <div class="pipeline-inspector-info">
+          <span class="pipeline-step-tech">${escapeHTML(step.tech)}</span>
+          <h4>${escapeHTML(step.title)}</h4>
+          <p>${escapeHTML(step.detail)}</p>
+          <div class="pipeline-step-nav">
+            <button type="button" class="pipeline-nav-btn" id="pipePrevBtn" aria-label="Previous stage">
+              <i class="fas fa-chevron-left" aria-hidden="true"></i> Prev
+            </button>
+            <button type="button" class="pipeline-nav-btn" id="pipeNextBtn" aria-label="Next stage">
+              Next <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+            <a href="${escapeHTML(pipe.linkUrl)}" target="_blank" rel="noopener noreferrer" class="pipeline-nav-btn">
+              <i class="fas fa-external-link-alt" aria-hidden="true"></i> ${escapeHTML(pipe.linkLabel)}
+            </a>
+          </div>
+        </div>
+        <pre class="pipeline-payload"><code>${escapeHTML(step.payload)}</code></pre>
+      </div>
+    `;
+  }
+
+  host.addEventListener('click', e => {
+    const tab = e.target.closest('.pipeline-tab');
+    if (tab) {
+      stopAuto();
+      activePipelineIdx = parseInt(tab.dataset.pipeIdx, 10) || 0;
+      activeStepIdx = 0;
+      render();
+      return;
+    }
+    const stageBtn = e.target.closest('.pipeline-stage-btn');
+    if (stageBtn) {
+      stopAuto();
+      activeStepIdx = parseInt(stageBtn.dataset.stepIdx, 10) || 0;
+      render();
+      return;
+    }
+    if (e.target.closest('#pipePrevBtn')) {
+      stopAuto();
+      const len = pipelines[activePipelineIdx].steps.length;
+      activeStepIdx = (activeStepIdx - 1 + len) % len;
+      render();
+      return;
+    }
+    if (e.target.closest('#pipeNextBtn')) {
+      stopAuto();
+      const len = pipelines[activePipelineIdx].steps.length;
+      activeStepIdx = (activeStepIdx + 1) % len;
+      render();
+      return;
+    }
+    if (e.target.closest('#pipelineAutoBtn')) {
+      if (autoTimer) {
+        stopAuto();
+        render();
+      } else {
+        autoTimer = setInterval(() => {
+          const len = pipelines[activePipelineIdx].steps.length;
+          activeStepIdx = (activeStepIdx + 1) % len;
+          render();
+        }, 2600);
+        render();
+      }
+    }
+  });
+
+  render();
+}
+
+function renderHomeHighlights() {
+  const projGrid = document.getElementById('homeProjectsGrid');
+  if (projGrid && window.PORTFOLIO_DATA?.projects) {
+    projGrid.innerHTML = '';
+    const sorted = [...PORTFOLIO_DATA.projects].sort(
+      (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+    );
+    sorted.slice(0, 4).forEach(p => {
+      projGrid.appendChild(createProjectCard(p, { crossPage: true }));
+    });
+  }
+
+  const blogGrid = document.getElementById('homeBlogGrid');
+  if (blogGrid && window.PORTFOLIO_DATA?.blog) {
+    blogGrid.innerHTML = '';
+    PORTFOLIO_DATA.blog.slice(0, 3).forEach(post => {
+      blogGrid.appendChild(createBlogCard(post, { crossPage: true, forceRegular: true }));
+    });
+  }
+
+  const resList = document.getElementById('homeResearchList');
+  if (resList && window.PORTFOLIO_DATA?.research) {
+    resList.innerHTML = '';
+    PORTFOLIO_DATA.research.slice(0, 3).forEach(paper => {
+      resList.appendChild(createPaperCard(paper));
+    });
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderNow();
   renderSkills();
@@ -1390,14 +1633,18 @@ document.addEventListener('DOMContentLoaded', () => {
   initResearchSearch();
   renderProjects();
   renderBlog();
+  renderHomeHighlights();
+  renderPipelineExplorer();
   renderEducation();
   renderExperience();
   renderCerts();
   renderContact();
   initProjectModal();
+  initVideoFacades();
   initBlogModal();
   initCertModal();
   initBibtexModal();
   initCommandPalette();
   if (typeof window.initScrollReveals === 'function') window.initScrollReveals();
+  if (typeof window.initTactileMotion === 'function') window.initTactileMotion();
 });

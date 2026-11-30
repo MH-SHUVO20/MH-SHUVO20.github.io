@@ -1,4 +1,4 @@
-/* App initialization: mobile menu, OS-aware theme toggle, contact form, back-to-top */
+/* App initialization: mobile menu, OS-aware theme toggle, contact presets/form, back-to-top */
 
 (function initMobileNav() {
   const ham = document.getElementById('hamburger');
@@ -72,6 +72,40 @@
       rel.add('noopener');
       rel.add('noreferrer');
       link.setAttribute('rel', Array.from(rel).join(' '));
+    });
+  });
+})();
+
+(function initContactPresets() {
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrap = document.getElementById('contactPresets');
+    const presets = window.PORTFOLIO_DATA?.contactPresets;
+    const subjEl = document.getElementById('cSubject');
+    const msgEl = document.getElementById('cMsg');
+    const charCount = document.getElementById('charCount');
+    if (!wrap || !Array.isArray(presets) || !subjEl || !msgEl) return;
+
+    wrap.innerHTML = presets.map(p => `
+      <button type="button" class="contact-preset-btn" data-preset="${p.id}">
+        <i class="fas fa-bolt" aria-hidden="true"></i>
+        <span>${p.label}</span>
+      </button>
+    `).join('');
+
+    wrap.addEventListener('click', e => {
+      const btn = e.target.closest('.contact-preset-btn');
+      if (!btn) return;
+      const preset = presets.find(item => item.id === btn.dataset.preset);
+      if (!preset) return;
+      wrap.querySelectorAll('.contact-preset-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      subjEl.value = preset.subject;
+      msgEl.value = preset.template;
+      msgEl.classList.remove('error');
+      const errMsg = document.getElementById('errMsg');
+      if (errMsg) errMsg.textContent = '';
+      if (charCount) charCount.textContent = `${msgEl.value.length} / 500`;
+      msgEl.focus();
     });
   });
 })();
@@ -196,12 +230,17 @@
 })();
 
 (function initBackTop() {
-  const btn = document.createElement('a');
-  btn.href = '#hero';
+  const btn = document.createElement('button');
+  btn.type = 'button';
   btn.className = 'back-top';
   btn.innerHTML = '<i class="fas fa-arrow-up" aria-hidden="true"></i>';
   btn.title = 'Back to top';
   btn.setAttribute('aria-label', 'Back to top');
+  btn.addEventListener('click', () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.getAttribute('data-reduce-motion') === 'true';
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
   document.body.appendChild(btn);
 })();
 

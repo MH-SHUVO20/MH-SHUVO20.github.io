@@ -2,63 +2,63 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Md. Mehedi Hasan Shuvo | Engineering Blog</title>
-    <link>https://mhshuvo.me/#blog</link>
+    <link>https://mhshuvo.me/blog.html</link>
     <description>Technical writing on LLM systems, grounded RAG pipelines, Computer Vision, and applied deep learning research.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 09:55:50 +0000</lastBuildDate>
     <atom:link href="https://mhshuvo.me/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Architecting NirovaAI: Grounded Clinical Triage and Bilingual Health Guidance</title>
-      <link>https://mhshuvo.me/#blog/nirovaai-bilingual-healthcare-rag</link>
-      <guid isPermaLink="true">https://mhshuvo.me/#blog/nirovaai-bilingual-healthcare-rag</guid>
+      <link>https://mhshuvo.me/blog.html#blog/nirovaai-bilingual-healthcare-rag</link>
+      <guid isPermaLink="true">https://mhshuvo.me/blog.html#blog/nirovaai-bilingual-healthcare-rag</guid>
       <pubDate>Fri, 20 Nov 2026 10:00:00 +0000</pubDate>
       <category>LLMs &amp; RAG</category>
       <description>Separating deterministic XGBoost disease-risk models, Gemini Vision OCR, and grounded Bangladesh/WHO medical RAG inside a FastAPI and Azure Container Apps deployment.</description>
     </item>
     <item>
       <title>Multi-Scale Object Detection Lessons Across Five Published IEEE Vision Studies</title>
-      <link>https://mhshuvo.me/#blog/multi-scale-yolo-five-ieee-vision-papers</link>
-      <guid isPermaLink="true">https://mhshuvo.me/#blog/multi-scale-yolo-five-ieee-vision-papers</guid>
+      <link>https://mhshuvo.me/blog.html#blog/multi-scale-yolo-five-ieee-vision-papers</link>
+      <guid isPermaLink="true">https://mhshuvo.me/blog.html#blog/multi-scale-yolo-five-ieee-vision-papers</guid>
       <pubDate>Thu, 12 Nov 2026 10:00:00 +0000</pubDate>
       <category>Computer Vision</category>
       <description>Field engineering lessons from five 2025 IEEE Computer Vision papers covering egocentric hand detection (AICCSA), road vehicles (ECCE), DBNet and TOM-YOLO (RAAICON), and lumbar spine X-rays (ICCIT).</description>
     </item>
     <item>
       <title>Auditable Hybrid Ensembles and Nested Cross-Validation for Clinical and SCADA Signals</title>
-      <link>https://mhshuvo.me/#blog/auditable-hybrid-ensembles-nested-cv-research</link>
-      <guid isPermaLink="true">https://mhshuvo.me/#blog/auditable-hybrid-ensembles-nested-cv-research</guid>
+      <link>https://mhshuvo.me/blog.html#blog/auditable-hybrid-ensembles-nested-cv-research</link>
+      <guid isPermaLink="true">https://mhshuvo.me/blog.html#blog/auditable-hybrid-ensembles-nested-cv-research</guid>
       <pubDate>Wed, 04 Nov 2026 10:00:00 +0000</pubDate>
       <category>Benchmarks &amp; Research</category>
       <description>Why hybrid feature selection, domain-motivated clinical features, and nested validation prevent data leakage across accepted ECCT 2026 studies and tabular benchmarks.</description>
     </item>
     <item>
       <title>Choosing Between Agent Routers, LangGraph State, and Lookup Tables</title>
-      <link>https://mhshuvo.me/#blog/deterministic-guardrails-agentic-workflows</link>
-      <guid isPermaLink="true">https://mhshuvo.me/#blog/deterministic-guardrails-agentic-workflows</guid>
+      <link>https://mhshuvo.me/blog.html#blog/deterministic-guardrails-agentic-workflows</link>
+      <guid isPermaLink="true">https://mhshuvo.me/blog.html#blog/deterministic-guardrails-agentic-workflows</guid>
       <pubDate>Sun, 18 Oct 2026 10:00:00 +0000</pubDate>
       <category>LLMs &amp; RAG</category>
       <description>Design boundaries learned while building Amar Passport AI Agent, multi-tool SQL agents in LangGraph, and multi-tenant Supabase/pgvector automations.</description>
     </item>
     <item>
       <title>Fine-Tuning BERT vs. TF-IDF, Word2Vec, and Frozen Embeddings</title>
-      <link>https://mhshuvo.me/#blog/bert-finetuning-vs-tfidf-embeddings-benchmarks</link>
-      <guid isPermaLink="true">https://mhshuvo.me/#blog/bert-finetuning-vs-tfidf-embeddings-benchmarks</guid>
+      <link>https://mhshuvo.me/blog.html#blog/bert-finetuning-vs-tfidf-embeddings-benchmarks</link>
+      <guid isPermaLink="true">https://mhshuvo.me/blog.html#blog/bert-finetuning-vs-tfidf-embeddings-benchmarks</guid>
       <pubDate>Fri, 02 Oct 2026 10:00:00 +0000</pubDate>
       <category>LLMs &amp; RAG</category>
       <description>Benchmark notes across SQuAD v1.1 extractive QA (71.15% Exact Match, 80.97% F1) and a four-way 50,000-review IMDB sentiment study comparing CPU baselines with PyTorch Transformers.</description>
     </item>
     <item>
       <title>Shipping Custom YOLOv11 Bangladeshi Currency Detection Behind FastAPI and Redis</title>
-      <link>https://mhshuvo.me/#blog/yolov11-currency-detection-fastapi</link>
-      <guid isPermaLink="true">https://mhshuvo.me/#blog/yolov11-currency-detection-fastapi</guid>
+      <link>https://mhshuvo.me/blog.html#blog/yolov11-currency-detection-fastapi</link>
+      <guid isPermaLink="true">https://mhshuvo.me/blog.html#blog/yolov11-currency-detection-fastapi</guid>
       <pubDate>Mon, 14 Sep 2026 10:00:00 +0000</pubDate>
       <category>Computer Vision</category>
       <description>Training notes from 1,490 annotated images across 11 Taka denominations (97.16% mAP@0.50 at epoch 54) and packaging inference in Docker Compose.</description>
     </item>
     <item>
       <title>Why Spatial Convolutions Outperformed Flattened MLPs by 20.85 Points on CIFAR-10</title>
-      <link>https://mhshuvo.me/#blog/spatial-convolutions-vs-flattened-mlp-cifar10</link>
-      <guid isPermaLink="true">https://mhshuvo.me/#blog/spatial-convolutions-vs-flattened-mlp-cifar10</guid>
+      <link>https://mhshuvo.me/blog.html#blog/spatial-convolutions-vs-flattened-mlp-cifar10</link>
+      <guid isPermaLink="true">https://mhshuvo.me/blog.html#blog/spatial-convolutions-vs-flattened-mlp-cifar10</guid>
       <pubDate>Sat, 22 Aug 2026 10:00:00 +0000</pubDate>
       <category>Benchmarks &amp; Research</category>
       <description>Controlled CIFAR-10 ablation measurements (48.27% Dense NN vs 69.12% CNN) and how inductive spatial priors carry over into YOLO detection papers.</description>

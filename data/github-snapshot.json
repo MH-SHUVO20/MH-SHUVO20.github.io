@@ -1,0 +1,51 @@
+{
+  "login": "MH-SHUVO20",
+  "public_repos": 31,
+  "followers": 4,
+  "total_stars": 1,
+  "synced_at": "2026-11-30T09:52:45Z",
+  "recent_repos": [
+    {
+      "name": "MH-SHUVO20.github.io",
+      "url": "https://github.com/MH-SHUVO20/MH-SHUVO20.github.io",
+      "stars": 0,
+      "language": "HTML",
+      "updated_at": "2026-11-29T14:11:25Z"
+    },
+    {
+      "name": "MH-SHUVO20",
+      "url": "https://github.com/MH-SHUVO20/MH-SHUVO20",
+      "stars": 0,
+      "language": null,
+      "updated_at": "2026-09-21T14:51:12Z"
+    },
+    {
+      "name": "Nirova-Ai",
+      "url": "https://github.com/MH-SHUVO20/Nirova-Ai",
+      "stars": 1,
+      "language": "Python",
+      "updated_at": "2026-07-13T04:29:10Z"
+    },
+    {
+      "name": "iisd-Website",
+      "url": "https://github.com/MH-SHUVO20/iisd-Website",
+      "stars": 0,
+      "language": "HTML",
+      "updated_at": "2026-07-03T06:52:46Z"
+    },
+    {
+      "name": "Project",
+      "url": "https://github.com/MH-SHUVO20/Project",
+      "stars": 0,
+      "language": "HTML",
+      "updated_at": "2026-04-28T03:09:07Z"
+    },
+    {
+      "name": "Sentiment-Analysis-Notebooks",
+      "url": "https://github.com/MH-SHUVO20/Sentiment-Analysis-Notebooks",
+      "stars": 0,
+      "language": "Jupyter Notebook",
+      "updated_at": "2026-04-27T19:21:43Z"
+    }
+  ]
+}
