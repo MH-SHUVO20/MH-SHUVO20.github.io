@@ -1,4 +1,4 @@
-/* Navbar scroll progress, staggered scroll reveals, tactile hover spotlight, and magnetic CTAs */
+/* Navbar scroll progress, staggered scroll reveals, and subtle button micro-interactions */
 
 function isMotionReduced() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -39,7 +39,7 @@ function isMotionReduced() {
   onScroll();
 })();
 
-function animateCounter(el, target, duration = 900) {
+function animateCounter(el, target, duration = 700) {
   if (isMotionReduced()) {
     el.textContent = String(target);
     return;
@@ -78,14 +78,42 @@ function initCounters() {
   counters.forEach(c => observer.observe(c));
 }
 
+const REVEAL_SELECTOR = [
+  '.skill-card',
+  '.paper-card',
+  '.project-card',
+  '.blog-card',
+  '.exp-card',
+  '.cert-card',
+  '.ref-card',
+  '.edu-item',
+  '.about-now-card',
+  '.pipeline-explorer',
+  '.home-cta-band',
+  '.impact-stat',
+  '.featured-research-item',
+  '.home-project-row',
+  '.exp-group',
+  '.expertise-row',
+].join(', ');
+
+let revealObserver = null;
+let revealSweepWired = false;
+
+function sweepReveals() {
+  const thresholdY = window.innerHeight + 140;
+  document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top <= thresholdY) el.classList.add('is-visible');
+  });
+}
+
 function initScrollReveals() {
-  const targets = Array.from(document.querySelectorAll(
-    '.skill-card, .paper-card, .project-card, .blog-card, .exp-card, .cert-card, .ref-card, .edu-item, .about-now-card, .pipeline-explorer, .home-cta-band'
-  ));
+  const targets = Array.from(document.querySelectorAll(REVEAL_SELECTOR));
   if (!targets.length) return;
 
   targets.forEach((el, idx) => {
-    el.style.setProperty('--reveal-delay', `${(idx % 3) * 45}ms`);
+    el.style.setProperty('--reveal-delay', `${(idx % 4) * 35}ms`);
   });
 
   if (isMotionReduced() || !('IntersectionObserver' in window)) {
@@ -93,70 +121,34 @@ function initScrollReveals() {
     return;
   }
 
-  function sweepVisible() {
-    const thresholdY = window.innerHeight + 160;
-    targets.forEach(el => {
-      if (el.classList.contains('is-visible')) return;
-      const r = el.getBoundingClientRect();
-      if (r.top <= thresholdY) el.classList.add('is-visible');
-    });
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px 40px 0px' });
   }
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
 
   targets.forEach(el => {
     if (!el.classList.contains('is-visible')) {
       el.classList.add('reveal');
-      observer.observe(el);
+      revealObserver.observe(el);
     }
   });
 
-  sweepVisible();
-  window.addEventListener('scroll', sweepVisible, { passive: true });
-  window.addEventListener('hashchange', sweepVisible);
+  sweepReveals();
+  if (!revealSweepWired) {
+    revealSweepWired = true;
+    window.addEventListener('scroll', sweepReveals, { passive: true });
+    window.addEventListener('hashchange', sweepReveals);
+  }
 }
 
 function initTactileMotion() {
   if (!window.matchMedia('(pointer: fine)').matches) return;
-
-  const spotlightTargets = document.querySelectorAll(
-    '.project-card, .blog-card, .paper-card, .skill-card, .acad-card, .pipeline-explorer'
-  );
-  spotlightTargets.forEach(card => {
-    if (card.dataset.spotlightWired) return;
-    card.dataset.spotlightWired = 'true';
-    card.addEventListener('pointermove', e => {
-      if (isMotionReduced()) return;
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      card.style.setProperty('--mx', `${x.toFixed(1)}px`);
-      card.style.setProperty('--my', `${y.toFixed(1)}px`);
-    }, { passive: true });
-  });
-
-  const tiltCards = document.querySelectorAll('.dossier-card, .project-card--featured, .blog-card--featured');
-  tiltCards.forEach(card => {
-    if (card.dataset.tiltWired) return;
-    card.dataset.tiltWired = 'true';
-    card.addEventListener('pointermove', e => {
-      if (isMotionReduced()) return;
-      const r = card.getBoundingClientRect();
-      const px = (e.clientX - r.left) / Math.max(r.width, 1) - 0.5;
-      const py = (e.clientY - r.top) / Math.max(r.height, 1) - 0.5;
-      card.style.transform = `perspective(960px) rotateX(${(-py * 2.2).toFixed(2)}deg) rotateY(${(px * 2.2).toFixed(2)}deg) translateY(-2px)`;
-    }, { passive: true });
-    card.addEventListener('pointerleave', () => {
-      card.style.transform = '';
-    });
-  });
 
   const magnets = document.querySelectorAll('.cta-primary, .cta-secondary, .nav-cta-btn');
   magnets.forEach(btn => {
@@ -165,10 +157,10 @@ function initTactileMotion() {
     btn.addEventListener('pointermove', e => {
       if (isMotionReduced()) return;
       const r = btn.getBoundingClientRect();
-      const dx = (e.clientX - r.left - r.width / 2) * 0.14;
-      const dy = (e.clientY - r.top - r.height / 2) * 0.14;
-      const clampedX = Math.max(-4, Math.min(4, dx));
-      const clampedY = Math.max(-4, Math.min(4, dy));
+      const dx = (e.clientX - r.left - r.width / 2) * 0.1;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.1;
+      const clampedX = Math.max(-3, Math.min(3, dx));
+      const clampedY = Math.max(-3, Math.min(3, dy));
       btn.style.transform = `translate(${clampedX.toFixed(1)}px, ${clampedY.toFixed(1)}px)`;
     }, { passive: true });
     btn.addEventListener('pointerleave', () => {

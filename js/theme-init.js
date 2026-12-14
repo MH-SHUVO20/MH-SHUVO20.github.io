@@ -3,9 +3,7 @@
   var html = document.documentElement;
   try {
     var savedTheme = localStorage.getItem('mhshuvo-theme');
-    var useLight = savedTheme === 'light' ||
-      (savedTheme !== 'dark' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
-    if (useLight) html.setAttribute('data-theme', 'light');
+    if (savedTheme === 'dark') html.setAttribute('data-theme', 'dark');
     else html.removeAttribute('data-theme');
 
     var paused = localStorage.getItem('mhshuvo-canvas-paused') === 'true' ||
@@ -26,7 +24,7 @@
     window.location.replace('research.html');
   } else if (hash === '#contact') {
     window.location.replace('contact.html');
-  } else if (/^#(about|skills|experience|education|coursework|certifications|resume|video-cv)$/.test(hash)) {
+  } else if (/^#(about|skills|experience|education|coursework|certifications|references|resume|video-cv)$/.test(hash)) {
     window.location.replace('about.html' + hash);
   }
 })();

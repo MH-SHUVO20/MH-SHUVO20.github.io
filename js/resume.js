@@ -5,13 +5,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const embed = document.querySelector('.resume-pdf-embed');
   if (!pdfPath || !embed) return;
 
-  const openTargets = [
-    document.getElementById('resumeNoticeLink'),
-    document.querySelector('.resume-actions-bar .btn-view'),
-  ];
-  const downloadTargets = [
-    document.querySelector('.resume-actions-bar .btn-dl'),
-  ];
+  const openTargets = document.querySelectorAll('.resume-actions-bar .btn-view, #resumeNoticeLink, #resumeOpenBtn');
+  const downloadTargets = document.querySelectorAll('.resume-actions-bar .btn-dl, #resumeDownloadBtn');
 
   openTargets.forEach(link => {
     if (!link) return;

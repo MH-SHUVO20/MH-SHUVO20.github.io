@@ -44,7 +44,9 @@ function setupModalDialog(modal, onCloseCleanup) {
   }
 
   function open(triggerEl) {
-    lastTrigger = triggerEl || document.activeElement;
+    const candidate = triggerEl || document.activeElement;
+    const isHidden = !candidate || !candidate.isConnected || candidate.offsetParent === null || Boolean(candidate.closest('.hidden'));
+    lastTrigger = isHidden ? (document.getElementById('cmdPaletteTrigger') || document.querySelector('main')) : candidate;
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
     const focusables = getFocusable();
@@ -59,10 +61,13 @@ function setupModalDialog(modal, onCloseCleanup) {
     modal.classList.remove('open');
     document.body.style.overflow = '';
     if (onCloseCleanup) onCloseCleanup();
-    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+    if (lastTrigger && lastTrigger.isConnected && lastTrigger.offsetParent !== null && !lastTrigger.closest('.hidden') && typeof lastTrigger.focus === 'function') {
       lastTrigger.focus();
-      lastTrigger = null;
+    } else {
+      const fallback = document.getElementById('cmdPaletteTrigger') || document.querySelector('main, a, button');
+      if (fallback && typeof fallback.focus === 'function') fallback.focus();
     }
+    lastTrigger = null;
   }
 
   modal.addEventListener('click', e => {
@@ -109,63 +114,77 @@ function renderSkills() {
   const grid = document.getElementById('skillsGrid');
   if (!grid) return;
   if (!window.PORTFOLIO_DATA?.skills) {
-    renderDataError(grid, 'Skills data is currently unavailable.');
+    renderDataError(grid, 'Expertise data is currently unavailable.');
     return;
   }
 
+  grid.className = 'expertise-grid';
   grid.innerHTML = '';
   PORTFOLIO_DATA.skills.forEach(s => {
-    const card = document.createElement('div');
-    card.className = 'skill-card';
-    card.dataset.cat = s.cat;
-    card.innerHTML = `
-      <div class="sc-header">
-        <div class="sc-icon" aria-hidden="true"><i class="${escapeHTML(s.icon)}"></i></div>
-        <div class="sc-cat">${escapeHTML(s.category)}</div>
+    const row = document.createElement('article');
+    row.className = 'expertise-row';
+    row.dataset.cat = s.cat || '';
+    row.innerHTML = `
+      <div class="expertise-head">
+        ${s.index ? `<span class="expertise-index">${escapeHTML(s.index)} &mdash;</span>` : ''}
+        <h3 class="expertise-title">${escapeHTML(s.title)}</h3>
       </div>
-      <div class="sc-title">${escapeHTML(s.title)}</div>
-      <div class="sc-tags">
-        ${s.tags.map(t => `<span class="sc-tag">${escapeHTML(t)}</span>`).join('')}
+      <div class="expertise-tags">
+        ${(s.tags || []).map(t => `<span class="stack-tag">${escapeHTML(t)}</span>`).join('')}
       </div>
     `;
-    grid.appendChild(card);
-  });
-
-  document.querySelectorAll('.skill-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.skill-tab').forEach(t => {
-        t.classList.remove('active');
-        t.setAttribute('aria-pressed', 'false');
-      });
-      tab.classList.add('active');
-      tab.setAttribute('aria-pressed', 'true');
-      const filter = tab.dataset.filter;
-      document.querySelectorAll('.skill-card').forEach(card => {
-        const match = filter === 'all' || card.dataset.cat === filter;
-        card.classList.toggle('hidden', !match);
-      });
-    });
+    grid.appendChild(row);
   });
 }
 
-function createPaperCard(p) {
-  const card = document.createElement('div');
-  card.className = 'paper-card';
-  card.dataset.num = p.num;
+function createPaperCard(p, options = {}) {
+  const { isUpcoming = false } = options;
+  const statusVal = (p.status || (isUpcoming ? 'accepted' : 'published')).toLowerCase();
+  const card = document.createElement('article');
+  card.className = `paper-card${statusVal !== 'published' ? ' paper-card--upcoming' : ''}`;
+  card.dataset.num = p.num || '';
   card.dataset.title = (p.title || '').toLowerCase();
+  card.dataset.authors = (p.authors || '').toLowerCase();
   card.dataset.venue = (p.venue || '').toLowerCase();
+  card.dataset.venueShort = (p.venueShort || '').toLowerCase();
+  card.dataset.year = String(p.year || '');
+  card.dataset.domain = (p.domain || '').toLowerCase();
+  card.dataset.status = statusVal;
+  card.dataset.search = [
+    p.num,
+    p.title,
+    p.authors,
+    p.venue,
+    p.venueShort,
+    p.year,
+    p.publisher,
+    p.domain,
+    p.doi,
+    p.abstract,
+    p.methodology,
+    ...(p.models || []),
+  ].filter(Boolean).join(' ').toLowerCase();
 
-  const badgesHTML = p.badges.map(b => {
-    const cls = ['Published', 'CORE RANKED', 'First Author'].includes(b) ? 'paper-badge' : 'paper-badge review';
+  let statusBadgeHTML = '';
+  if (statusVal === 'accepted') {
+    statusBadgeHTML = '<span class="paper-badge paper-badge--accepted">Accepted (In Press)</span>';
+  } else if (statusVal === 'upcoming') {
+    statusBadgeHTML = '<span class="paper-badge paper-badge--upcoming">Upcoming</span>';
+  }
+
+  const badgesHTML = (p.badges || []).map(b => {
+    if (statusVal === 'accepted' && b.toLowerCase().includes('accepted')) return '';
+    const isPrimary = ['Published', 'CORE-B Ranked', 'First Author', 'IEEE'].includes(b);
+    const cls = isPrimary ? 'paper-badge' : 'paper-badge review';
     return `<span class="${cls}">${escapeHTML(b)}</span>`;
   }).join('');
 
   const linkHTML = p.link
     ? `<a href="${escapeHTML(p.link)}" target="_blank" rel="noopener noreferrer" class="paper-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> IEEE Xplore</a>`
-    : `<span class="paper-status-note">Indexing pending</span>`;
+    : `<span class="paper-status-note">${escapeHTML(p.ctaLabel || (statusVal === 'accepted' ? 'Accepted (In Press)' : 'Indexing pending'))}</span>`;
 
   const citeBtn = p.bibtex ? `
-    <button type="button" class="cite-btn open-bibtex-modal" data-num="${escapeHTML(p.num)}" title="View BibTeX citation">
+    <button type="button" class="cite-btn open-bibtex-modal" data-num="${escapeHTML(p.num)}" title="View and download BibTeX citation">
       <i class="fas fa-quote-left" aria-hidden="true"></i> BibTeX
     </button>
   ` : '';
@@ -174,10 +193,16 @@ function createPaperCard(p) {
     <div class="paper-idx">${escapeHTML(p.num)}</div>
     <div class="paper-body">
       <h3>${escapeHTML(p.title)}</h3>
+      ${p.authors ? `<p class="paper-authors">${escapeHTML(p.authors)}</p>` : ''}
+      ${p.abstract ? `<p class="paper-abstract">${escapeHTML(p.abstract)}</p>` : ''}
       <div class="paper-meta">
         <span class="paper-venue">${escapeHTML(p.venue)}</span>
+        ${p.year ? `<span class="paper-badge review">${escapeHTML(String(p.year))}</span>` : ''}
+        ${p.publisher ? `<span class="paper-badge review">${escapeHTML(p.publisher)}</span>` : ''}
+        ${p.domain ? `<span class="paper-badge review">${escapeHTML(p.domain)}</span>` : ''}
+        ${statusBadgeHTML}
         ${badgesHTML}
-        ${p.doi ? `<span class="paper-badge review">DOI: ${escapeHTML(p.doi)}</span>` : ''}
+        ${p.doi ? `<span class="paper-badge paper-badge--doi">DOI: ${escapeHTML(p.doi)}</span>` : ''}
       </div>
     </div>
     <div class="paper-actions">
@@ -198,7 +223,7 @@ function renderResearch() {
 
   list.innerHTML = '';
   PORTFOLIO_DATA.research.forEach(p => {
-    list.appendChild(createPaperCard(p));
+    list.appendChild(createPaperCard(p, { isUpcoming: false }));
   });
 }
 
@@ -208,78 +233,106 @@ function renderUpcomingResearch() {
   list.innerHTML = '';
 
   PORTFOLIO_DATA.upcomingResearch.forEach(p => {
-    const card = document.createElement('div');
-    card.className = 'paper-card paper-card--upcoming';
-    card.dataset.num = p.num;
-    card.dataset.title = (p.title || '').toLowerCase();
-    card.dataset.venue = (p.venue || '').toLowerCase();
-
-    const isAccepted = p.status === 'accepted';
-    const badgeClass = isAccepted ? 'badge-upcoming' : 'badge-upcoming badge-upcoming--amber';
-    const badgeLabel = isAccepted ? 'Accepted' : 'Under Review';
-    const extraBadgesHTML = (p.badges || []).map(b => `<span class="paper-badge">${escapeHTML(b)}</span>`).join('');
-    const statusLabel = p.ctaLabel || badgeLabel;
-
-    const citeBtn = p.bibtex ? `
-      <button type="button" class="cite-btn open-bibtex-modal" data-num="${escapeHTML(p.num)}" title="View BibTeX citation">
-        <i class="fas fa-quote-left" aria-hidden="true"></i> BibTeX
-      </button>
-    ` : '';
-
-    card.innerHTML = `
-      <div class="paper-idx">${escapeHTML(p.num)}</div>
-      <div class="paper-body">
-        <h3>${escapeHTML(p.title)}</h3>
-        <div class="paper-meta">
-          <span class="paper-venue">${escapeHTML(p.venue)}</span>
-          <span class="${badgeClass}">${escapeHTML(badgeLabel)}</span>
-          ${extraBadgesHTML}
-        </div>
-      </div>
-      <div class="paper-actions">
-        <span class="paper-status-note">${escapeHTML(statusLabel)}</span>
-        ${citeBtn}
-      </div>
-    `;
-    list.appendChild(card);
+    list.appendChild(createPaperCard(p, { isUpcoming: true }));
   });
 }
 
 function initResearchSearch() {
   const searchInput = document.getElementById('researchSearchInput');
+  const statusFilter = document.getElementById('researchStatusFilter');
+  const yearFilter = document.getElementById('researchYearFilter');
+  const venueFilter = document.getElementById('researchVenueFilter');
+  const domainFilter = document.getElementById('researchDomainFilter');
   const emptyState = document.getElementById('researchEmptyState');
+  const resultCount = document.getElementById('researchResultCount');
+  const publishedSection = document.getElementById('publishedResearchSection');
+  const publishedList = document.getElementById('researchList');
   const upcomingSection = document.getElementById('upcomingResearchSection');
-  const resetBtn = document.getElementById('resetResearchSearchBtn');
-  if (!searchInput) return;
+  const resetButtons = document.querySelectorAll('#resetResearchSearchBtn, #clearResearchEmptyBtn');
+  if (!searchInput && !statusFilter && !yearFilter && !venueFilter && !domainFilter) return;
+
+  const defaultEmptyTitle = emptyState?.querySelector('h3')?.textContent || 'No matching papers found';
+  const defaultEmptyDesc = emptyState?.querySelector('p')?.textContent || '';
 
   function filterResearch() {
-    const q = searchInput.value.trim().toLowerCase();
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    const statusVal = (statusFilter?.value || 'all').toLowerCase();
+    const yearVal = (yearFilter?.value || 'all').toLowerCase();
+    const venueVal = (venueFilter?.value || 'all').toLowerCase();
+    const domainVal = (domainFilter?.value || 'all').toLowerCase();
+
     const papers = document.querySelectorAll('#research .paper-card');
     let visibleTotal = 0;
+    let visiblePublished = 0;
     let visibleUpcoming = 0;
 
     papers.forEach(card => {
-      const title = card.dataset.title || '';
-      const venue = card.dataset.venue || '';
-      const num = card.dataset.num || '';
-      const matches = !q || title.includes(q) || venue.includes(q) || num.includes(q);
+      const searchStr = card.dataset.search || '';
+      const cardStatus = (card.dataset.status || '').toLowerCase();
+      const cardYear = (card.dataset.year || '').toLowerCase();
+      const cardVenueShort = (card.dataset.venueShort || '').toLowerCase();
+      const cardVenue = (card.dataset.venue || '').toLowerCase();
+      const cardDomain = (card.dataset.domain || '').toLowerCase();
+
+      const textMatch = !q || searchStr.includes(q);
+      const statusMatch = statusVal === 'all' || cardStatus === statusVal;
+      const yearMatch = yearVal === 'all' || cardYear === yearVal;
+      const venueMatch = venueVal === 'all' || cardVenueShort === venueVal || cardVenue.includes(venueVal);
+      const domainMatch = domainVal === 'all' || cardDomain === domainVal;
+
+      const matches = textMatch && statusMatch && yearMatch && venueMatch && domainMatch;
       card.classList.toggle('hidden', !matches);
       if (matches) {
         visibleTotal++;
         if (card.closest('#upcomingResearchList')) visibleUpcoming++;
+        else visiblePublished++;
       }
     });
 
+    if (publishedSection) publishedSection.classList.toggle('hidden', visiblePublished === 0);
+    else if (publishedList) publishedList.classList.toggle('hidden', visiblePublished === 0);
+
     if (upcomingSection) upcomingSection.classList.toggle('hidden', visibleUpcoming === 0);
-    if (emptyState) emptyState.classList.toggle('hidden', visibleTotal > 0);
+
+    if (resultCount) {
+      resultCount.textContent = `${visibleTotal} of ${papers.length} works (${visiblePublished} published, ${visibleUpcoming} accepted)`;
+    }
+
+    if (emptyState) {
+      emptyState.classList.toggle('hidden', visibleTotal > 0);
+      const emptyTitle = emptyState.querySelector('h3');
+      const emptyDesc = emptyState.querySelector('p');
+      if (visibleTotal === 0 && statusVal === 'upcoming') {
+        if (emptyTitle) emptyTitle.textContent = 'No upcoming manuscripts listed';
+        if (emptyDesc) emptyDesc.textContent = 'Currently 0 additional under-consideration manuscripts are listed beyond the 2 accepted ECCT 2026 Taylor & Francis book chapters.';
+      } else if (visibleTotal === 0) {
+        if (emptyTitle) emptyTitle.textContent = defaultEmptyTitle;
+        if (emptyDesc && defaultEmptyDesc) emptyDesc.textContent = defaultEmptyDesc;
+      }
+    }
   }
 
-  searchInput.addEventListener('input', filterResearch);
-  resetBtn?.addEventListener('click', () => {
-    searchInput.value = '';
+  function resetResearchFilters() {
+    if (searchInput) searchInput.value = '';
+    if (statusFilter) statusFilter.value = 'all';
+    if (yearFilter) yearFilter.value = 'all';
+    if (venueFilter) venueFilter.value = 'all';
+    if (domainFilter) domainFilter.value = 'all';
     filterResearch();
-    searchInput.focus();
+    searchInput?.focus();
+  }
+
+  searchInput?.addEventListener('input', filterResearch);
+  statusFilter?.addEventListener('change', filterResearch);
+  yearFilter?.addEventListener('change', filterResearch);
+  venueFilter?.addEventListener('change', filterResearch);
+  domainFilter?.addEventListener('change', filterResearch);
+
+  resetButtons.forEach(btn => {
+    btn.addEventListener('click', resetResearchFilters);
   });
+
+  filterResearch();
 }
 
 function getProjectBadge(project) {
@@ -512,7 +565,11 @@ function renderEducation() {
   if (!timeline || !window.PORTFOLIO_DATA?.education) return;
   timeline.innerHTML = '';
 
-  PORTFOLIO_DATA.education.forEach(e => {
+  const list = PORTFOLIO_DATA.education;
+  const primaryItems = list.filter((e, idx) => e.tier === 'primary' || (idx === 0 && !e.tier));
+  const secondaryItems = list.filter(e => !primaryItems.includes(e));
+
+  primaryItems.forEach(e => {
     const item = document.createElement('div');
     item.className = 'edu-item';
     const coursesHTML = (e.courses && e.courses.length)
@@ -520,10 +577,16 @@ function renderEducation() {
       : '';
     const descHTML = e.desc ? `<p class="edu-desc">${escapeHTML(e.desc)}</p>` : '';
     const majorHTML = (e.major && e.major.trim()) ? `<div class="edu-major">${escapeHTML(e.major)}</div>` : '';
+    const statusHTML = e.status
+      ? `<span class="edu-status-badge">Status: ${escapeHTML(e.status)}</span>`
+      : '';
 
     item.innerHTML = `
       <div class="edu-dot" aria-hidden="true"></div>
-      <div class="edu-year">${escapeHTML(e.year)}</div>
+      <div class="edu-year-row">
+        <div class="edu-year">${escapeHTML(e.year)}</div>
+        ${statusHTML}
+      </div>
       <h3>${escapeHTML(e.degree)}</h3>
       ${majorHTML}
       <div class="edu-institution">${escapeHTML(e.institution)}</div>
@@ -533,6 +596,43 @@ function renderEducation() {
     `;
     timeline.appendChild(item);
   });
+
+  if (secondaryItems.length) {
+    const existingSecondary = document.getElementById('previousEducation');
+    if (existingSecondary) existingSecondary.remove();
+
+    const details = document.createElement('details');
+    details.className = 'edu-secondary-disclosure';
+    details.id = 'previousEducation';
+    details.innerHTML = `
+      <summary class="edu-secondary-summary">
+        <span class="cw-disclosure-text">
+          <strong>Previous Academic Education</strong>
+          <span>${secondaryItems.length} completed credentials (HSC &amp; SSC)</span>
+        </span>
+        <span class="cw-disclosure-action">
+          <span>Inspect Records</span>
+          <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </span>
+      </summary>
+      <div class="edu-secondary-panel">
+        ${secondaryItems.map(e => `
+          <div class="edu-secondary-item">
+            <div class="edu-year-row">
+              <div class="edu-year">${escapeHTML(e.year)}</div>
+              ${e.status ? `<span class="edu-status-badge">Status: ${escapeHTML(e.status)}</span>` : ''}
+            </div>
+            <h3>${escapeHTML(e.degree)}</h3>
+            <div class="edu-institution">${escapeHTML(e.institution)}</div>
+            ${e.gpa ? `<div class="edu-gpa">${escapeHTML(e.gpa)}</div>` : ''}
+            ${e.desc ? `<p class="edu-desc">${escapeHTML(e.desc)}</p>` : ''}
+            ${(e.courses && e.courses.length) ? `<div class="edu-courses">${e.courses.map(c => `<span class="course-tag">${escapeHTML(c)}</span>`).join('')}</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    `;
+    timeline.insertAdjacentElement('afterend', details);
+  }
 }
 
 function renderExperience() {
@@ -540,30 +640,69 @@ function renderExperience() {
   if (!list || !window.PORTFOLIO_DATA?.experience) return;
   list.innerHTML = '';
 
+  const groupsOrder = [
+    { key: 'employment', index: '01', label: 'Employment' },
+    { key: 'research', index: '02', label: 'Research' },
+    { key: 'service', index: '03', label: 'Academic Service' },
+    { key: 'teaching', index: '04', label: 'Teaching' },
+  ];
+
+  const grouped = new Map();
+  groupsOrder.forEach(g => grouped.set(g.key, []));
+
   PORTFOLIO_DATA.experience.forEach(exp => {
-    const card = document.createElement('article');
-    card.className = 'exp-card';
-    const hlHTML = exp.highlights.map(h => `<li>${escapeHTML(h)}</li>`).join('');
-    card.innerHTML = `
-      <div class="exp-meta-col">
-        <div class="exp-header">
-          <div class="exp-icon ${escapeHTML(exp.colorClass)}" aria-hidden="true">
-            <i class="${escapeHTML(exp.icon)}"></i>
-          </div>
-          <div>
-            <h3 class="exp-role">${escapeHTML(exp.role)}</h3>
-            <span class="exp-type">${escapeHTML(exp.type)}</span>
-          </div>
-        </div>
-        <div class="exp-org">${escapeHTML(exp.org)}</div>
-        <div class="exp-period"><i class="fas fa-calendar-alt" aria-hidden="true"></i> ${escapeHTML(exp.period)}</div>
+    const key = exp.group || 'employment';
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(exp);
+  });
+
+  groupsOrder.forEach(meta => {
+    const items = grouped.get(meta.key) || [];
+    if (!items.length) return;
+    const groupLabel = items[0].groupLabel || meta.label;
+    const groupEl = document.createElement('section');
+    groupEl.className = 'exp-group';
+    groupEl.setAttribute('aria-label', groupLabel);
+
+    groupEl.innerHTML = `
+      <div class="exp-group-header">
+        <h3 class="exp-group-title">
+          <span class="exp-group-index">${escapeHTML(meta.index)}</span>
+          <span>${escapeHTML(groupLabel)}</span>
+        </h3>
+        <span class="exp-group-count">${items.length} ${items.length === 1 ? 'role' : 'roles'}</span>
       </div>
-      <div class="exp-body-col">
-        <p class="exp-desc">${escapeHTML(exp.desc)}</p>
-        <ul class="exp-highlights">${hlHTML}</ul>
-      </div>
+      <div class="exp-group-items"></div>
     `;
-    list.appendChild(card);
+
+    const itemsWrap = groupEl.querySelector('.exp-group-items');
+    items.forEach(exp => {
+      const card = document.createElement('article');
+      card.className = 'exp-card';
+      const hlHTML = (exp.highlights || []).map(h => `<li>${escapeHTML(h)}</li>`).join('');
+      card.innerHTML = `
+        <div class="exp-meta-col">
+          <div class="exp-header">
+            <div class="exp-icon ${escapeHTML(exp.colorClass || '')}" aria-hidden="true">
+              <i class="${escapeHTML(exp.icon || 'fas fa-briefcase')}"></i>
+            </div>
+            <div>
+              <h4 class="exp-role">${escapeHTML(exp.role)}</h4>
+              <span class="exp-type">${escapeHTML(exp.type || groupLabel)}</span>
+            </div>
+          </div>
+          <div class="exp-org">${escapeHTML(exp.org)}</div>
+          <div class="exp-period"><i class="fas fa-calendar-alt" aria-hidden="true"></i> ${escapeHTML(exp.period)}</div>
+        </div>
+        <div class="exp-body-col">
+          <p class="exp-desc">${escapeHTML(exp.desc)}</p>
+          <ul class="exp-highlights">${hlHTML}</ul>
+        </div>
+      `;
+      itemsWrap.appendChild(card);
+    });
+
+    list.appendChild(groupEl);
   });
 }
 
@@ -573,9 +712,9 @@ function renderCerts() {
   grid.innerHTML = '';
 
   const list = [...PORTFOLIO_DATA.certs];
-  list.forEach((c, idx) => {
+  list.forEach(c => {
     const card = document.createElement('div');
-    const isFeatured = Boolean(c.featured) || (idx === 0 && list.length % 2 === 1);
+    const isFeatured = Boolean(c.featured);
     const isImage = /\.(jpg|jpeg|png|gif|webp|svg)$/i.test(c.file);
     const btnLabel = isImage ? 'View Image' : 'Open PDF';
     card.className = `cert-card${isFeatured ? ' cert-card--featured' : ''}`;
@@ -699,6 +838,32 @@ function initProjectModal() {
 
     const stackHTML = (project.stack || []).map(s => `<span class="stack-tag">${escapeHTML(s)}</span>`).join('');
     const hlHTML = (project.highlights || []).map(h => `<li>${escapeHTML(h)}</li>`).join('');
+    const cs = project.caseStudy || null;
+    const caseStudyHTML = cs ? `
+      <div class="case-study-grid">
+        <div class="case-study-block">
+          <div class="case-study-label">Overview</div>
+          <p class="case-study-text">${escapeHTML(cs.overview)}</p>
+        </div>
+        <div class="case-study-block">
+          <div class="case-study-label">Problem Addressed</div>
+          <p class="case-study-text">${escapeHTML(cs.problem)}</p>
+        </div>
+        <div class="case-study-block">
+          <div class="case-study-label">Technical Solution</div>
+          <p class="case-study-text">${escapeHTML(cs.solution)}</p>
+        </div>
+        <div class="case-study-block">
+          <div class="case-study-label">Architecture</div>
+          <p class="case-study-text">${escapeHTML(cs.architecture)}</p>
+        </div>
+        ${cs.results ? `
+        <div class="case-study-block case-study-block--full">
+          <div class="case-study-label">Verified Results</div>
+          <p class="case-study-text">${escapeHTML(cs.results)}</p>
+        </div>` : ''}
+      </div>
+    ` : `<p class="pm-description">${escapeHTML(project.fullDesc || project.description)}</p>`;
 
     const modalLinks = [];
     if (project.demo) {
@@ -716,8 +881,8 @@ function initProjectModal() {
     content.innerHTML = `
       ${mediaHTML}
       <h3 class="pm-title" id="projectModalHeading">${escapeHTML(project.title)}</h3>
-      <div class="pm-stack">${stackHTML}</div>
-      <p class="pm-description">${escapeHTML(project.fullDesc || project.description)}</p>
+      <div class="pm-stack" aria-label="Technology stack">${stackHTML}</div>
+      ${caseStudyHTML}
       <div class="pm-highlights">
         <h4>Key Highlights</h4>
         <ul>${hlHTML}</ul>
@@ -801,10 +966,12 @@ function initBibtexModal() {
   const codeEl = document.getElementById('bibtexCode');
   const titleEl = document.getElementById('bibtexTitle');
   const copyBtn = document.getElementById('copyBibtexBtn');
+  const downloadBtn = document.getElementById('downloadBibtexBtn');
   const closeBtn = document.getElementById('closeBibtexModal');
   if (!modal || !codeEl) return;
 
   let currentBibtex = '';
+  let currentPaperNum = '';
   const dialog = setupModalDialog(modal);
 
   document.addEventListener('click', e => {
@@ -818,6 +985,7 @@ function initBibtexModal() {
     if (!paper || !paper.bibtex) return;
 
     currentBibtex = paper.bibtex;
+    currentPaperNum = paper.num || '';
     if (titleEl) titleEl.textContent = paper.title;
     codeEl.textContent = paper.bibtex;
     dialog.open(trigger);
@@ -825,11 +993,36 @@ function initBibtexModal() {
 
   copyBtn?.addEventListener('click', () => {
     if (!currentBibtex) return;
+    const notify = () => {
+      if (window.showToast) window.showToast('BibTeX citation copied to clipboard.', 'success');
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(currentBibtex).then(() => {
-        if (window.showToast) window.showToast('BibTeX citation copied to clipboard.', 'success');
-      }).catch(() => {});
+      navigator.clipboard.writeText(currentBibtex).then(notify).catch(() => {});
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = currentBibtex;
+      ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      notify();
     }
+  });
+
+  downloadBtn?.addEventListener('click', () => {
+    if (!currentBibtex) return;
+    const blob = new Blob([currentBibtex], { type: 'application/x-bibtex;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = currentPaperNum ? `citation-${currentPaperNum}.bib` : 'citation.bib';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    if (window.showToast) window.showToast('BibTeX (.bib) file downloaded.', 'success');
   });
 
   closeBtn?.addEventListener('click', dialog.close);
@@ -858,8 +1051,10 @@ function initCommandPalette() {
         const det = document.getElementById(openDetailsId);
         if (det && det.tagName === 'DETAILS') det.open = true;
       }
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-      else window.scrollTo({ top: 0, behavior: 'smooth' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        document.documentElement.getAttribute('data-reduce-motion') === 'true';
+      if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      else window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
       return;
     }
     const pageMap = {
@@ -882,9 +1077,9 @@ function initCommandPalette() {
     { title: 'Engineering Blog (7 Illustrated Posts)', page: 'blog', hash: '', icon: 'fas fa-newspaper', cat: 'Pages' },
     { title: 'About, Skills & Resume', page: 'about', hash: '', icon: 'fas fa-user', cat: 'Pages' },
     { title: 'Experience & Activities', page: 'about', hash: '#experience', icon: 'fas fa-briefcase', cat: 'Navigation' },
-    { title: 'Technical Skills Matrix', page: 'about', hash: '#skills', icon: 'fas fa-layer-group', cat: 'Navigation' },
+    { title: 'Expertise & Technical Skills (6 Domains)', page: 'about', hash: '#skills', icon: 'fas fa-layer-group', cat: 'Navigation' },
     { title: 'B.Sc. CSE Curriculum (32 courses)', page: 'about', hash: '#coursework', openDetailsId: 'coursework', icon: 'fas fa-book', cat: 'Navigation' },
-    { title: 'Licenses & Certifications (13)', page: 'about', hash: '#certifications', icon: 'fas fa-certificate', cat: 'Navigation' },
+    { title: 'Licenses & Certifications (12)', page: 'about', hash: '#certifications', icon: 'fas fa-certificate', cat: 'Navigation' },
     { title: 'Academic & Industry References (3)', page: 'about', hash: '#references', icon: 'fas fa-address-book', cat: 'Navigation' },
     { title: 'Resume PDF & Video Intro', page: 'about', hash: '#resume', icon: 'fas fa-file-pdf', cat: 'Navigation' },
     { title: 'Contact & Collaboration Form', page: 'contact', hash: '', icon: 'fas fa-paper-plane', cat: 'Pages' },
@@ -1612,14 +1807,117 @@ function renderPipelineExplorer() {
 }
 
 function renderHomeHighlights() {
+  const impactGrid = document.getElementById('homeImpactGrid');
+  if (impactGrid && impactGrid.children.length === 0 && window.PORTFOLIO_DATA?.impactStats) {
+    const stats = window.PORTFOLIO_DATA.impactStats;
+    const pad2 = n => String(n).padStart(2, '0');
+    const items = [
+      {
+        num: pad2(stats.publishedIeee ?? 7),
+        label: 'Published IEEE Papers',
+        sub: 'AICCSA, ECCE, RAAICON, ICCIT, FET',
+        accent: true,
+      },
+      {
+        num: pad2(stats.acceptedManuscripts ?? 2),
+        label: 'Accepted Manuscripts',
+        sub: 'ECCT 2026 (Taylor & Francis)',
+        accent: false,
+      },
+      {
+        num: pad2(stats.totalAuthored ?? 9),
+        label: 'Total Authored Works',
+        sub: `${stats.totalPublished ?? 7} Published + ${stats.acceptedManuscripts ?? 2} Accepted`,
+        accent: false,
+      },
+      {
+        num: pad2(stats.projectsCount ?? 25),
+        label: 'Engineering & Research Projects',
+        sub: 'CV, LLMs, AI Agents, ML & Systems',
+        accent: false,
+      },
+      {
+        num: pad2(stats.reviewVenues ?? 2),
+        label: 'Peer-Review Venues',
+        sub: (stats.reviewVenueNames || ['IEEE 3ICT 2025', 'IEEE FET 2026']).join(' & '),
+        accent: false,
+      },
+    ];
+    impactGrid.className = 'impact-grid';
+    impactGrid.innerHTML = items.map(item => `
+      <div class="impact-stat${item.accent ? ' impact-stat--accent' : ''}">
+        <span class="impact-num">${escapeHTML(item.num)}</span>
+        <span class="impact-label">${escapeHTML(item.label)}</span>
+        <span class="impact-sub">${escapeHTML(item.sub)}</span>
+      </div>
+    `).join('');
+  }
+
   const projGrid = document.getElementById('homeProjectsGrid');
   if (projGrid && window.PORTFOLIO_DATA?.projects) {
+    projGrid.className = 'home-projects-list';
     projGrid.innerHTML = '';
-    const sorted = [...PORTFOLIO_DATA.projects].sort(
-      (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
-    );
-    sorted.slice(0, 4).forEach(p => {
-      projGrid.appendChild(createProjectCard(p, { crossPage: true }));
+    const featured = PORTFOLIO_DATA.projects.filter(p => p.featuredHome === true);
+    featured.forEach((p, idx) => {
+      const row = document.createElement('article');
+      row.className = `home-project-row${idx === 0 ? ' home-project-row--lead' : ''}`;
+      const badge = getProjectBadge(p);
+      const idEnc = encodeURIComponent(p.id);
+      const title = escapeHTML(p.title);
+      const overview = escapeHTML(p.caseStudy?.overview || p.description);
+      const idxStr = String(idx + 1).padStart(2, '0');
+      const stackHTML = (p.stack || []).slice(0, 7).map(s => `<span class="stack-tag">${escapeHTML(s)}</span>`).join('');
+      const resultsHTML = p.caseStudy?.results
+        ? `<div class="project-impact">${escapeHTML(p.caseStudy.results)}</div>`
+        : '';
+
+      const mediaCol = p.image
+        ? `<a href="projects.html#project/${idEnc}" class="home-project-media" aria-label="Open ${title} case study">
+             <img src="${escapeHTML(p.image)}" alt="${title} screenshot or benchmark visual" width="800" height="500" loading="lazy" decoding="async">
+           </a>`
+        : `<div class="home-project-spec-plate">
+             <span class="home-project-idx">${idxStr} // ${escapeHTML(p.codeLabel || p.catLabel)}</span>
+             <span class="project-cat-chip">${escapeHTML(p.catLabel)}</span>
+             <span class="proj-avail-badge ${badge.cls}">
+               <i class="${badge.icon}" aria-hidden="true"></i>
+               <span>${escapeHTML(badge.label)}</span>
+             </span>
+           </div>`;
+
+      const metaInline = p.image
+        ? `<div class="featured-research-idx-row">
+             <span class="home-project-idx">${idxStr} // ${escapeHTML(p.catLabel)}</span>
+             <span class="proj-avail-badge ${badge.cls}">
+               <i class="${badge.icon}" aria-hidden="true"></i>
+               <span>${escapeHTML(badge.label)}</span>
+             </span>
+           </div>`
+        : '';
+
+      const demoBtn = p.demo
+        ? `<a href="${escapeHTML(p.demo)}" target="_blank" rel="noopener noreferrer" class="proj-btn primary"><i class="fas fa-external-link-alt" aria-hidden="true"></i> ${p.featured ? 'Open Live App' : 'Open API Docs'}</a>`
+        : '';
+      const caseBtn = `<a href="projects.html#project/${idEnc}" class="proj-btn${!p.demo ? ' primary' : ''}"><i class="fas fa-expand-alt" aria-hidden="true"></i> Case Study</a>`;
+      const ghBtn = p.github
+        ? `<a href="${escapeHTML(p.github)}" target="_blank" rel="noopener noreferrer" class="proj-btn"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a>`
+        : '';
+
+      row.innerHTML = `
+        ${mediaCol}
+        <div class="home-project-content${!p.image ? ' home-project-content--row' : ''}">
+          ${metaInline}
+          <h3>${title}</h3>
+          <p>${overview}</p>
+          ${resultsHTML}
+          <div class="project-stack">${stackHTML}</div>
+          <div class="project-footer">
+            ${demoBtn}
+            ${caseBtn}
+            ${ghBtn}
+          </div>
+        </div>
+      `;
+      projGrid.appendChild(row);
     });
   }
 
@@ -1632,12 +1930,82 @@ function renderHomeHighlights() {
   }
 
   const resList = document.getElementById('homeResearchList');
-  if (resList && window.PORTFOLIO_DATA?.research) {
+  if (resList && window.PORTFOLIO_DATA?.featuredResearch) {
+    resList.className = 'featured-research-list';
     resList.innerHTML = '';
-    PORTFOLIO_DATA.research.slice(0, 3).forEach(paper => {
-      resList.appendChild(createPaperCard(paper));
+    const allPapers = [...(PORTFOLIO_DATA.research || []), ...(PORTFOLIO_DATA.upcomingResearch || [])];
+
+    PORTFOLIO_DATA.featuredResearch.forEach(r => {
+      const item = document.createElement('article');
+      item.className = 'featured-research-item';
+      const isAccepted = (r.status || '').toLowerCase().includes('accepted');
+      const statusCls = isAccepted ? 'paper-badge paper-badge--accepted' : 'paper-badge';
+      const isExternal = /^https?:\/\//i.test(r.link || '');
+      const primaryNum = Array.isArray(r.paperNums) && r.paperNums.length === 1 ? r.paperNums[0] : null;
+      const matchedPaper = primaryNum ? allPapers.find(p => p.num === primaryNum && p.bibtex) : null;
+
+      const linkHTML = r.link
+        ? isExternal
+          ? `<a href="${escapeHTML(r.link)}" target="_blank" rel="noopener noreferrer" class="paper-link"><i class="fas fa-external-link-alt" aria-hidden="true"></i> IEEE Xplore</a>`
+          : `<a href="${escapeHTML(r.link)}" class="paper-link"><i class="fas fa-arrow-right" aria-hidden="true"></i> View Manuscript</a>`
+        : '';
+
+      const citeBtn = matchedPaper
+        ? `<button type="button" class="cite-btn open-bibtex-modal" data-num="${escapeHTML(matchedPaper.num)}" title="View and download BibTeX citation"><i class="fas fa-quote-left" aria-hidden="true"></i> BibTeX</button>`
+        : `<a href="research.html" class="cite-btn"><i class="fas fa-book-open" aria-hidden="true"></i> Publications Archive</a>`;
+
+      const figureHTML = r.figure
+        ? `<figure class="featured-research-figure">
+             <img src="${escapeHTML(r.figure)}" alt="${escapeHTML(r.figureAlt || r.title)}" width="640" height="400" loading="lazy" decoding="async">
+             ${r.figureCaption ? `<figcaption>${escapeHTML(r.figureCaption)}</figcaption>` : ''}
+           </figure>`
+        : '';
+
+      item.innerHTML = `
+        <div class="featured-research-meta">
+          <div class="featured-research-idx-row">
+            <span class="featured-research-num">${escapeHTML(r.num)}</span>
+            <span class="featured-research-domain">${escapeHTML(r.domain)}</span>
+          </div>
+          <div class="featured-research-venue">${escapeHTML(r.venue)}</div>
+          <div><span class="${statusCls}">${escapeHTML(r.status)}</span></div>
+          ${r.doi ? `<div class="featured-research-doi">DOI: ${escapeHTML(r.doi)}</div>` : ''}
+        </div>
+        <div class="featured-research-body${!r.figure ? ' featured-research-body--wide' : ''}">
+          <h3 class="featured-research-title">${escapeHTML(r.title)}</h3>
+          <p class="featured-research-abstract">${escapeHTML(r.abstract)}</p>
+          <p class="featured-research-method"><strong>Methodology</strong>${escapeHTML(r.methodology)}</p>
+          <div class="featured-research-models">
+            ${(r.models || []).map(m => `<span class="stack-tag">${escapeHTML(m)}</span>`).join('')}
+          </div>
+          <div class="featured-research-actions">
+            ${linkHTML}
+            ${citeBtn}
+          </div>
+        </div>
+        ${figureHTML}
+      `;
+      resList.appendChild(item);
     });
   }
+}
+
+function initDetailsHashExpansion() {
+  function expandFromHash() {
+    const hash = window.location.hash || '';
+    if (hash !== '#coursework' && hash !== '#previousEducation') return;
+    const det = document.getElementById(hash.slice(1));
+    if (!det || det.tagName !== 'DETAILS') return;
+    det.open = true;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.documentElement.getAttribute('data-reduce-motion') === 'true';
+    requestAnimationFrame(() => {
+      det.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
+
+  expandFromHash();
+  window.addEventListener('hashchange', expandFromHash);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1651,6 +2019,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHomeHighlights();
   renderPipelineExplorer();
   renderEducation();
+  initDetailsHashExpansion();
   renderExperience();
   renderCerts();
   renderReferences();

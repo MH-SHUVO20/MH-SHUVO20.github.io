@@ -115,6 +115,10 @@
             <pre class="bibtex-code-wrap"><code id="bibtexCode"></code></pre>
           </div>
           <div class="bibtex-modal-footer">
+            <button type="button" class="cta-secondary btn-download-bibtex" id="downloadBibtexBtn">
+              <i class="fas fa-download" aria-hidden="true"></i>
+              <span>Download .bib</span>
+            </button>
             <button type="button" class="cta-primary btn-copy-bibtex" id="copyBibtexBtn">
               <i class="fas fa-copy" aria-hidden="true"></i>
               <span>Copy BibTeX</span>

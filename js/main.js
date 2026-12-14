@@ -25,31 +25,31 @@
   if (!btn) return;
 
   function applyTheme(theme) {
-    const isLight = theme === 'light';
-    if (isLight) {
-      document.documentElement.setAttribute('data-theme', 'light');
+    const isDark = theme === 'dark';
+    if (isDark) {
+      document.documentElement.setAttribute('data-theme', 'dark');
     } else {
       document.documentElement.removeAttribute('data-theme');
     }
-    btn.innerHTML = isLight
+    btn.innerHTML = isDark
       ? '<i class="fas fa-sun" aria-hidden="true"></i>'
       : '<i class="fas fa-moon" aria-hidden="true"></i>';
-    btn.setAttribute('aria-pressed', String(isLight));
-    btn.setAttribute('aria-label', isLight ? 'Switch to dark color theme' : 'Switch to light color theme');
-    btn.title = isLight ? 'Switch to dark mode' : 'Switch to light mode';
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.setAttribute('aria-label', isDark ? 'Switch to light color theme' : 'Switch to dark color theme');
+    btn.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
   }
 
   const saved = localStorage.getItem('mhshuvo-theme');
-  const initial = saved === 'light' || saved === 'dark'
-    ? saved
-    : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  const initial = saved === 'dark' ? 'dark' : 'light';
   applyTheme(initial);
 
   btn.addEventListener('click', () => {
-    const isCurrentlyLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const next = isCurrentlyLight ? 'dark' : 'light';
+    const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isCurrentlyDark ? 'light' : 'dark';
     applyTheme(next);
-    localStorage.setItem('mhshuvo-theme', next);
+    try {
+      localStorage.setItem('mhshuvo-theme', next);
+    } catch (e) {}
   });
 })();
 
@@ -102,6 +102,7 @@
       subjEl.value = preset.subject;
       msgEl.value = preset.template;
       msgEl.classList.remove('error');
+      msgEl.removeAttribute('aria-invalid');
       const errMsg = document.getElementById('errMsg');
       if (errMsg) errMsg.textContent = '';
       if (charCount) charCount.textContent = `${msgEl.value.length} / 500`;
@@ -120,10 +121,17 @@
   const charCount = document.getElementById('charCount');
   if (!form) return;
 
+  const formInitTime = Date.now();
+
   msgEl?.addEventListener('input', () => {
     const len = msgEl.value.length;
     if (charCount) charCount.textContent = `${len} / 500`;
-    msgEl.classList.toggle('error', len > 500);
+    const overLimit = len > 500;
+    msgEl.classList.toggle('error', overLimit);
+    if (!overLimit && msgEl.value.trim() !== '') {
+      msgEl.removeAttribute('aria-invalid');
+      setErrorText('errMsg', '');
+    }
   });
 
   function setErrorText(id, text) {
@@ -133,57 +141,91 @@
 
   function validate() {
     let valid = true;
+    let firstInvalid = null;
     const name = document.getElementById('cName');
     const email = document.getElementById('cEmail');
     const msg = document.getElementById('cMsg');
 
-    if (name.value.trim() === '') {
-      name.classList.add('error');
+    if (!name || name.value.trim() === '') {
+      name?.classList.add('error');
+      name?.setAttribute('aria-invalid', 'true');
       setErrorText('errName', 'Name is required.');
       valid = false;
+      if (!firstInvalid) firstInvalid = name;
     } else {
       name.classList.remove('error');
+      name.removeAttribute('aria-invalid');
       setErrorText('errName', '');
     }
 
-    if (email.value.trim() === '') {
-      email.classList.add('error');
+    if (!email || email.value.trim() === '') {
+      email?.classList.add('error');
+      email?.setAttribute('aria-invalid', 'true');
       setErrorText('errEmail', 'Email is required.');
       valid = false;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+      if (!firstInvalid) firstInvalid = email;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
       email.classList.add('error');
+      email.setAttribute('aria-invalid', 'true');
       setErrorText('errEmail', 'Enter a valid email address.');
       valid = false;
+      if (!firstInvalid) firstInvalid = email;
     } else {
       email.classList.remove('error');
+      email.removeAttribute('aria-invalid');
       setErrorText('errEmail', '');
     }
 
-    if (msg.value.trim() === '') {
-      msg.classList.add('error');
+    if (!msg || msg.value.trim() === '') {
+      msg?.classList.add('error');
+      msg?.setAttribute('aria-invalid', 'true');
       setErrorText('errMsg', 'Message is required.');
       valid = false;
+      if (!firstInvalid) firstInvalid = msg;
     } else if (msg.value.trim().length > 500) {
       msg.classList.add('error');
+      msg.setAttribute('aria-invalid', 'true');
       setErrorText('errMsg', 'Please keep the message within 500 characters.');
       valid = false;
+      if (!firstInvalid) firstInvalid = msg;
     } else {
       msg.classList.remove('error');
+      msg.removeAttribute('aria-invalid');
       setErrorText('errMsg', '');
     }
 
+    if (firstInvalid && typeof firstInvalid.focus === 'function') {
+      firstInvalid.focus();
+    }
     return valid;
+  }
+
+  function showInlineError(html) {
+    if (errorTextEl) errorTextEl.innerHTML = html;
+    if (errorEl) errorEl.classList.add('show');
   }
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (successEl) successEl.classList.remove('show');
     if (errorEl) errorEl.classList.remove('show');
+
+    const botcheckEl = document.getElementById('cBotcheck') || form.querySelector('input[name="botcheck"]');
+    if (botcheckEl && botcheckEl.checked) {
+      showInlineError('Submission blocked by spam verification. Please email <a href="mailto:mdmehedihasanshuvo994@gmail.com">mdmehedihasanshuvo994@gmail.com</a> directly.');
+      return;
+    }
+
+    if (Date.now() - formInitTime < 1500) {
+      showInlineError('Please wait a moment before submitting the form, or email <a href="mailto:mdmehedihasanshuvo994@gmail.com">mdmehedihasanshuvo994@gmail.com</a> directly.');
+      return;
+    }
+
     if (!validate()) return;
 
     const name = document.getElementById('cName').value.trim();
     const email = document.getElementById('cEmail').value.trim();
-    const subject = document.getElementById('cSubject').value.trim();
+    const subject = (document.getElementById('cSubject')?.value || '').trim();
     const msg = document.getElementById('cMsg').value.trim();
 
     submitBtn.classList.add('loading');
@@ -215,10 +257,7 @@
         throw new Error(data.message || 'Submission failed');
       }
     } catch (err) {
-      if (errorTextEl) {
-        errorTextEl.innerHTML = 'Could not send via the web form right now. Please email <a href="mailto:mdmehedihasanshuvo994@gmail.com">mdmehedihasanshuvo994@gmail.com</a> directly.';
-      }
-      if (errorEl) errorEl.classList.add('show');
+      showInlineError('Could not send via the web form right now. Please email <a href="mailto:mdmehedihasanshuvo994@gmail.com">mdmehedihasanshuvo994@gmail.com</a> directly.');
       if (window.showToast) window.showToast('Message could not be sent. Please email directly.', 'error');
       console.error('Web3Forms error:', err);
     } finally {
@@ -251,7 +290,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     const target = document.querySelector(href);
     if (target) {
       e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        document.documentElement.getAttribute('data-reduce-motion') === 'true';
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
     }
   });
 });
